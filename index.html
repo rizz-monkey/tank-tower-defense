@@ -841,7 +841,7 @@
            Minden patch +0,01 (0.51, 0.52, ...), kivéve ha új tank
            kerül be, akkor +0,1 (például 0.5 után 0.6, a százados
            rész nullázódik). Minden módosításnál itt kell emelni. -->
-      <div class="version-tag" id="versionTag">Béta: 1.23</div>
+      <div class="version-tag" id="versionTag">Béta: 1.24</div>
       <p id="cardCountIntro">A saját 3D modelleid kártyaként kerülnek a csatatérre. Minden játékosnak egy hatalmas beton Flakturmja van. Törd át a három széles acélhíd valamelyikén, és rombold le az ellenség tornyát.</p>
       <p class="bridge-bonus-note"><b>Hídbónusz:</b> ha a három hídból legalább kettőt a csapatod tart, <b>+30% mana regenerációt</b> kaptok. Ugyanez az ellenségre is vonatkozik. Túlélő módban nincs hídbónusz.</p>
       <div class="row">
@@ -870,7 +870,7 @@
       <div class="mp-panel" role="group" aria-label="Multiplayer lobby">
         <h1>Multiplayer</h1>
         <p class="mp-note">1 vs 1 és 2 vs 2 minden felállásban: játékos játékos ellen, két játékos két bot ellen, vagy két játékos egy játékos és egy bot ellen. Üres helyet bot tölthet be. Telefonról, tabletről és gépről is lehet hostolni és csatlakozni.</p>
-        <p class="mp-note"><b>Fontos:</b> a csatlakozáshoz internet kell, mert két külön eszköz csak egy ingyenes internetes közvetítő segítségével találja meg egymást a rövid kódból. A meccset a host gépe futtatja, közvetlenül a játékosok között, saját szerver és fizetés nem kell. Az offline módok (1 vs 1, 2 vs 2, Túlélő) továbbra is internet nélkül működnek.</p>
+        <p class="mp-note"><b>Fontos:</b> a csatlakozáshoz internet kell, mert két külön eszköz csak egy ingyenes internetes közvetítő segítségével találja meg egymást a rövid kódból. A meccset a host gépe futtatja, saját szerver és fizetés nem kell. Ha valamelyik böngészőben a közvetlen WebRTC kapcsolat nem érhető el, a játék automatikusan MQTT tartalék kapcsolaton viszi át a multiplayer adatokat; ez működik, de valamivel lassabb lehet. Az offline módok (1 vs 1, 2 vs 2, Túlélő) továbbra is internet nélkül működnek.</p>
         <div class="mp-row">
           <label for="mpName">Neved:</label>
           <input class="mp-input" id="mpName" type="text" maxlength="16" value="Host" autocomplete="off">
@@ -932,7 +932,7 @@
         <div class="mp-status" id="mpStatus" role="status"></div>
         <details class="mp-manual">
           <summary>Manuális csatlakozás (tartalék, ha a közvetítők nem elérhetők)</summary>
-          <p class="mp-note">Ha minden ingyenes közvetítő kiesik, a kapcsolat kódcserével is felépíthető. A host meghívó kódot készít és elküldi a vendégnek, a vendég válasz kódot készít és visszaküldi, a host beilleszti. Minden vendéghez külön meghívó kell. Azonos helyi hálózaton (például otthoni Wi-Fi) ez internet nélkül is működhet.</p>
+          <p class="mp-note">Ha minden ingyenes közvetítő kiesik, a kapcsolat kódcserével is felépíthető. A host meghívó kódot készít és elküldi a vendégnek, a vendég válasz kódot készít és visszaküldi, a host beilleszti. Minden vendéghez külön meghívó kell. Azonos helyi hálózaton (például otthoni Wi-Fi) ez internet nélkül is működhet. A manuális kódcsere közvetlen WebRTC kapcsolatot használ; ha az valamelyik böngészőben nem érhető el, a fenti lobby kódos csatlakozás automatikus MQTT tartaléka használható helyette.</p>
           <div class="mp-grid">
             <section class="mp-box">
               <h2>Host: meghívó</h2>
@@ -18641,23 +18641,28 @@ document.querySelectorAll('.diff').forEach(b=>b.addEventListener('click',()=>{
   difficulty=+b.dataset.diff;
   document.querySelectorAll('.diff').forEach(x=>x.classList.toggle('active',x===b));
 }));
-/* ================= Multiplayer (Béta 1.08) =================
-   Host-authoritative WebRTC multiplayer, egy fájlban, külső
-   könyvtár nélkül. A host gépe futtatja a szimulációt, a vendégek
+/* ================= Multiplayer (Béta 1.08, tartalék: 1.24) =================
+   Host-authoritative multiplayer, egy fájlban, külső könyvtár
+   nélkül. A host gépe futtatja a szimulációt, a vendégek
    kártyalerakás-parancsot küldenek, a host állapot-snapshotot
-   sugároz (10 Hz), a vendég interpolálva jeleníti meg.
+   sugároz, a vendég interpolálva jeleníti meg.
    Őszinte korlát: rövid lobby kóddal két külön eszköz csak egy
-   internetes közvetítő (signaling) segítségével találja meg
-   egymást, ezért a csatlakozáshoz internet kell. A közvetítés
-   ingyenes nyilvános szolgáltatásokon megy, sorrendben tartalékkal:
-   1. PeerJS felhő (0.peerjs.com), 2. nyilvános MQTT brókerek.
+   internetes közvetítő segítségével találja meg egymást, ezért a
+   csatlakozáshoz internet kell. A közvetítés ingyenes nyilvános
+   szolgáltatásokon megy, sorrendben tartalékkal: 1. PeerJS felhő
+   (0.peerjs.com), 2. nyilvános MQTT brókerek.
+   Alapesetben a meccs adatai közvetlen WebRTC adatcsatornán
+   mennek. Ha az RTCPeerConnection objektum valamelyik oldalon
+   hiányzik, a konstruktor hibát ad, vagy a közvetlen kapcsolat
+   nem épül fel, ugyanaz a lobby kódos csatlakozás automatikusan
+   MQTT tartalék adatátvitelre vált, böngészőtől és attól
+   függetlenül, hogy a játék helyi HTML fájlból vagy Pagesről fut.
    Ha minden közvetítő kiesik, manuális kapcsolatcsere marad:
    meghívó és válasz kód másolás-beillesztéssel, ez azonos helyi
-   hálózaton internet nélkül is működhet. A meccs maga közvetlenül
-   a játékosok között fut (WebRTC), saját szerver nem kell.
-   Az offline módok (1 vs 1, 2 vs 2, Túlélő) továbbra is net és
-   külső könyvtár nélkül működnek: ez a kód csak a Multiplayer
-   megnyitásakor lép kapcsolatba a hálózattal. */
+   hálózaton internet nélkül is működhet, de WebRTC-t igényel.
+   Saját szerver nem kell. Az offline módok (1 vs 1, 2 vs 2,
+   Túlélő) továbbra is net és külső könyvtár nélkül működnek: ez a
+   kód csak a Multiplayer megnyitásakor lép kapcsolatba a hálózattal. */
 
 /* MP-PURE-BEGIN */
 const MP_CODE_ALPHABET='ABCDEFGHJKMNPQRSTUVWXYZ23456789'; /* félreérthető I, L, O, 0, 1 nélkül */
@@ -18740,7 +18745,15 @@ function mpMqttUtf8(str){
   return[bytes.length>>8,bytes.length&255,...bytes];
 }
 function mpMqttPacket(typeByte,body){
-  return new Uint8Array([typeByte,...mpMqttRemainingLength(body.length),...body]);
+  /* Nagy snapshotnál sem szabad spread-del csomagot építeni:
+     a böngésző argumentumkorlátja különben elronthatná a tartalék
+     adatátvitelt. Uint8Array.set minden méretnél biztonságos. */
+  const lenBytes=mpMqttRemainingLength(body.length);
+  const out=new Uint8Array(1+lenBytes.length+body.length);
+  out[0]=typeByte;
+  out.set(lenBytes,1);
+  out.set(body,1+lenBytes.length);
+  return out;
 }
 function mpMqttConnectPacket(clientId){
   const body=[...mpMqttUtf8('MQTT'),4,0x02,0,30,...mpMqttUtf8(clientId)];
@@ -18750,7 +18763,12 @@ function mpMqttSubscribePacket(packetId,topic){
   return mpMqttPacket(0x82,[packetId>>8,packetId&255,...mpMqttUtf8(topic),0]);
 }
 function mpMqttPublishPacket(topic,payload,retain){
-  const body=[...mpMqttUtf8(topic),...new TextEncoder().encode(payload)];
+  const topicBytes=new TextEncoder().encode(topic);
+  const payloadBytes=new TextEncoder().encode(payload);
+  const body=new Uint8Array(2+topicBytes.length+payloadBytes.length);
+  body[0]=topicBytes.length>>8;body[1]=topicBytes.length&255;
+  body.set(topicBytes,2);
+  body.set(payloadBytes,2+topicBytes.length);
   return mpMqttPacket(0x30|(retain?1:0),body);
 }
 function mpMqttParse(buffer){
@@ -18798,7 +18816,8 @@ const MP={
   peers:new Map(),guestConn:null,events:[],netUnits:new Map(),netProjs:new Map(),
   snapTimer:0,watchTimer:0,lastSnapAt:0,snapSeq:0,leaving:false,joining:false,
   sigPeerWs:null,sigMqtt:null,sigMqttBroker:'',presenceTimer:0,heartbeatTimer:0,
-  peerStatus:'',mqttStatus:'',status:'',manualPeer:null,manualGuestPc:null,
+  peerStatus:'',mqttStatus:'',transportNote:'',status:'',manualPeer:null,manualGuestPc:null,
+  relayClients:new Set(),mqttReconnects:0,lastRelayHintAt:0,
   lastPaused:null,lastTime:0
 };
 MP.session=mpRandomId();
@@ -18822,7 +18841,14 @@ const mpR2=v=>Math.round(v*100)/100;
 const mpR3=v=>Math.round(v*1000)/1000;
 function mpSend(dc,msg){
   if(!dc||dc.readyState!=='open')return false;
-  try{dc.send(JSON.stringify(msg));return true}catch(e){return false}
+  try{return dc.send(JSON.stringify(msg))!==false}catch(e){return false}
+}
+function mpTransportLabel(transport){
+  if(transport==='mqtt-relay')return'MQTT tartalék kapcsolat';
+  if(transport==='mqtt')return'közvetlen WebRTC kapcsolat MQTT közvetítéssel';
+  if(transport==='manual')return'közvetlen WebRTC kapcsolat manuális kódcserével';
+  if(transport==='peer')return'közvetlen WebRTC kapcsolat';
+  return'';
 }
 function mpBroadcast(msg){
   for(const peer of MP.peers.values())if(peer.dc)mpSend(peer.dc,msg);
@@ -18875,7 +18901,7 @@ function mpRender(){
   if(document.activeElement!==$('mpName'))$('mpName').value=MP.name;
   $('btnMultiplayer').classList.toggle('active',MP.active);
   $('mpCodeDisplay').textContent=MP.code||'------';
-  $('mpSigStatus').textContent=[MP.peerStatus,MP.mqttStatus].filter(Boolean).join(' · ');
+  $('mpSigStatus').textContent=[MP.peerStatus,MP.mqttStatus,MP.transportNote].filter(Boolean).join(' · ');
   $('mpStatus').textContent=MP.status||'';
   $('mpFormat1').classList.toggle('active',MP.format==='1v1');
   $('mpFormat2').classList.toggle('active',MP.format==='2v2');
@@ -18901,7 +18927,8 @@ function mpRender(){
       +(MP.inLobby&&i===MP.mySlot?' (te)':'');
     const sub=document.createElement('small');
     sub.textContent=slot.type==='guest'
-      ?(slot.connected?(slot.ready?'Kész':'Csatlakozva, még nem kész'):'Kapcsolat megszakadt')
+      ?(slot.connected?((slot.ready?'Kész':'Csatlakozva, még nem kész')
+        +(slot.transport?' · '+mpTransportLabel(slot.transport):'')):'Kapcsolat megszakadt')
       :slot.type==='host'?'A meccset a host gépe futtatja'
       :slot.type==='bot'?'Bot tölti be ezt a helyet'
       :'Játékos csatlakozhat ide, üresen bot tölti be';
@@ -18948,20 +18975,36 @@ function mpRender(){
   $('mpCopyCodeBtn').disabled=!MP.code;
 }
 
-/* ---------- WebRTC alap ---------- */
+/* ---------- WebRTC alap és MQTT tartalék adatcsatorna ---------- */
+function mpWebRtcAvailable(){
+  /* Nem elég a typeof ellenőrzés önmagában: egyes böngészőkben és
+     környezetekben az objektum hiányozhat, máshol a konstruktor
+     adhat hibát. A hívók ezért null értéket is kezelnek, és ilyenkor
+     automatikusan MQTT tartalékra váltanak, felhasználói beállítás
+     kérése nélkül. */
+  try{return typeof RTCPeerConnection==='function'}catch(e){return false}
+}
 function mpNewPc(onCandidate){
-  const pc=new RTCPeerConnection({iceServers:MP_ICE_SERVERS});
+  if(!mpWebRtcAvailable())return null;
+  let pc=null;
+  try{
+    pc=new RTCPeerConnection({iceServers:MP_ICE_SERVERS});
+  }catch(e){
+    return null;
+  }
   pc.onicecandidate=e=>{
     if(e.candidate&&onCandidate){
-      onCandidate(e.candidate.toJSON?e.candidate.toJSON()
-        :{candidate:e.candidate.candidate,sdpMid:e.candidate.sdpMid,sdpMLineIndex:e.candidate.sdpMLineIndex});
+      try{
+        onCandidate(e.candidate.toJSON?e.candidate.toJSON()
+          :{candidate:e.candidate.candidate,sdpMid:e.candidate.sdpMid,sdpMLineIndex:e.candidate.sdpMLineIndex});
+      }catch(err){/* jelöltküldési hiba nem állíthatja meg a csatlakozást */}
     }
   };
   return pc;
 }
 function mpWaitIceComplete(pc,timeoutMs){
   return new Promise(resolve=>{
-    if(pc.iceGatheringState==='complete'){resolve();return}
+    if(!pc||pc.iceGatheringState==='complete'){resolve();return}
     const timer=setTimeout(resolve,timeoutMs||4000);
     pc.addEventListener('icegatheringstatechange',()=>{
       if(pc.iceGatheringState==='complete'){clearTimeout(timer);resolve()}
@@ -18969,14 +19012,144 @@ function mpWaitIceComplete(pc,timeoutMs){
   });
 }
 async function mpAddCandidate(pc,cand,queue){
-  if(!cand)return;
+  if(!pc||!cand)return;
   if(!pc.remoteDescription){queue.push(cand);return}
   try{await pc.addIceCandidate(cand)}catch(e){}
 }
 async function mpFlushCandidates(pc,queue){
+  if(!pc){queue.length=0;return}
   while(queue.length){
     try{await pc.addIceCandidate(queue.shift())}catch(e){}
   }
+}
+function mpRelayRequiredError(message){
+  const err=new Error(message||'relay-required');
+  err.relayRequired=true;
+  return err;
+}
+/* MQTT felett futó, WebRTC adatcsatornát utánzó kapcsolat. Ugyanazt
+   a felületet adja, amit a játék többi része használ: readyState,
+   bufferedAmount, send, onmessage, onclose és close. A lobby,
+   ready, start és parancs üzenetek nyugtázottan, újraküldéssel
+   mennek; a snapshot nem, mert a következő úgyis felülírja. */
+function mpMakeRelayDc(opts){
+  let seq=0,closed=false,lastSeen=Date.now(),messageHandler=null;
+  const seen=new Set(),pending=new Map(),queued=[];
+  const dc={
+    readyState:'open',isRelay:true,onclose:null,
+    send(text){
+      if(closed||dc.readyState!=='open')return false;
+      let data;
+      try{data=JSON.parse(text)}catch(e){return false}
+      const reliable=!data||data.t!=='snap';
+      const env={kind:'relay-data',from:opts.from,to:opts.to||null,
+        seq:++seq,reliable,data};
+      if(reliable)pending.set(env.seq,{env,lastSent:Date.now(),firstSent:Date.now()});
+      return dc._publish(env);
+    },
+    close(){
+      dc._dispose(true,true);
+    },
+    _publish(env){
+      if(closed&&env.kind!=='relay-close')return false;
+      try{return opts.sendEnvelope(env)!==false}catch(e){return false}
+    },
+    _ack(ackedSeq){
+      dc._publish({kind:'relay-ack',from:opts.from,to:opts.to||null,seq:ackedSeq});
+    },
+    _deliver(text){
+      if(messageHandler)messageHandler({data:text});
+      else queued.push(text);
+    },
+    _receive(env){
+      if(!env||typeof env.kind!=='string')return;
+      lastSeen=Date.now();
+      if(env.kind==='relay-ack'){
+        pending.delete(env.seq);
+        return;
+      }
+      if(env.kind==='relay-ping'||env.kind==='relay-ready')return;
+      if(env.kind==='relay-close'){
+        dc._dispose(false,true);
+        return;
+      }
+      if(env.kind!=='relay-data'||!Number.isInteger(env.seq))return;
+      if(seen.has(env.seq)){
+        if(env.reliable)dc._ack(env.seq);
+        return;
+      }
+      seen.add(env.seq);
+      if(seen.size>2400){
+        /* Snapshotoknál a sorszám gyorsan nő; régi duplikátumokat
+           nem kell örökké őrizni. */
+        let remove=seen.size-1600;
+        for(const oldSeq of seen){
+          seen.delete(oldSeq);
+          if(--remove<=0)break;
+        }
+      }
+      if(env.reliable)dc._ack(env.seq);
+      try{dc._deliver(JSON.stringify(env.data))}catch(e){}
+    },
+    _transportClosed(){
+      dc._dispose(false,true);
+    },
+    _dispose(sendClose,notify){
+      if(closed)return;
+      closed=true;
+      dc.readyState='closed';
+      clearInterval(pingTimer);
+      clearInterval(retryTimer);
+      if(sendClose){
+        try{opts.sendEnvelope({kind:'relay-close',from:opts.from,to:opts.to||null})}catch(e){}
+      }
+      if(opts.closeTransport){
+        try{opts.closeTransport()}catch(e){}
+      }
+      if(notify&&dc.onclose){
+        try{dc.onclose()}catch(e){}
+      }
+    }
+  };
+  Object.defineProperty(dc,'bufferedAmount',{
+    get(){
+      try{return opts.bufferedAmount?opts.bufferedAmount()||0:0}catch(e){return 0}
+    }
+  });
+  Object.defineProperty(dc,'onmessage',{
+    get(){return messageHandler},
+    set(handler){
+      messageHandler=handler||null;
+      if(messageHandler&&queued.length){
+        const pendingMessages=queued.splice(0,queued.length);
+        for(const text of pendingMessages)messageHandler({data:text});
+      }
+    }
+  });
+  const pingTimer=setInterval(()=>{
+    if(closed)return;
+    if(Date.now()-lastSeen>45000){
+      dc._dispose(false,true);
+      return;
+    }
+    dc._publish({kind:'relay-ping',from:opts.from,to:opts.to||null});
+  },5000);
+  const retryTimer=setInterval(()=>{
+    if(closed)return;
+    const now=Date.now();
+    for(const [pendingSeq,item] of pending){
+      if(now-item.firstSent>30000){
+        pending.delete(pendingSeq);
+        dc._dispose(true,true);
+        return;
+      }
+      if(now-item.lastSent>=800){
+        item.lastSent=now;
+        dc._publish(item.env);
+      }
+    }
+  },400);
+  return dc;
 }
 
 /* ---------- PeerJS felhő közvetítő (saját kliens, könyvtár nélkül) ---------- */
@@ -18985,15 +19158,26 @@ function mpPeerWsUrl(id){
     +'&token='+mpRandomId()+'&version=1.5.4';
 }
 function mpPeerConnect(id,onMessage,onOpen,onError){
-  const ws=new WebSocket(mpPeerWsUrl(id));
-  let opened=false;
+  let ws=null;
+  try{
+    ws=new WebSocket(mpPeerWsUrl(id));
+  }catch(e){
+    if(onError)setTimeout(()=>onError(e),0);
+    return null;
+  }
+  let opened=false,errorSent=false;
+  const reportError=err=>{
+    if(errorSent)return;
+    errorSent=true;
+    if(onError)onError(err);
+  };
   ws.onmessage=e=>{
     let msg;try{msg=JSON.parse(e.data)}catch(err){return}
     if(msg.type==='OPEN'){opened=true;if(onOpen)onOpen();return}
-    onMessage(msg);
+    try{onMessage(msg)}catch(err){/* egy rossz signaling üzenet nem zárhatja le a lobbyt */}
   };
-  ws.onerror=()=>{if(onError)onError(new Error('peer-ws'))};
-  ws.onclose=()=>{if(!opened&&onError)onError(new Error('peer-close'))};
+  ws.onerror=()=>reportError(new Error('peer-ws'));
+  ws.onclose=()=>{if(!opened)reportError(new Error('peer-close'))};
   return ws;
 }
 function mpPeerSend(ws,msg){
@@ -19006,46 +19190,74 @@ function mpMqttConnect(url,onPublish){
     let ws;
     try{ws=new WebSocket(url,'mqtt')}catch(e){reject(e);return}
     ws.binaryType='arraybuffer';
-    let buffer=new Uint8Array(0),settled=false,packetId=1,pingTimer=0;
+    let buffer=new Uint8Array(0),settled=false,packetId=1,pingTimer=0,closed=false;
     const client={
+      onclose:null,
+      get readyState(){return ws.readyState},
+      get bufferedAmount(){return ws.bufferedAmount||0},
       publish(topic,payload,retain){
-        if(ws.readyState===1)ws.send(mpMqttPublishPacket(topic,payload,!!retain));
+        if(closed||ws.readyState!==1)return false;
+        try{ws.send(mpMqttPublishPacket(topic,payload,!!retain));return true}
+        catch(e){return false}
       },
       subscribe(topic){
-        if(ws.readyState===1)ws.send(mpMqttSubscribePacket(packetId++%65535||1,topic));
+        if(closed||ws.readyState!==1)return false;
+        try{ws.send(mpMqttSubscribePacket(packetId++%65535||1,topic));return true}
+        catch(e){return false}
       },
       close(){
+        if(closed)return;
+        closed=true;
         clearInterval(pingTimer);
         try{if(ws.readyState===1)ws.send(mpMqttPacket(0xe0,[]))}catch(e){}
         try{ws.close()}catch(e){}
       }
     };
-    const fail=err=>{if(!settled){settled=true;reject(err)}};
+    const fail=err=>{
+      if(!settled){settled=true;clearTimeout(timer);reject(err)}
+    };
     const timer=setTimeout(()=>{fail(new Error('mqtt-timeout'));try{ws.close()}catch(e){}},7000);
     ws.onopen=()=>{
-      ws.send(mpMqttConnectPacket('ttd-'+mpRandomId()));
+      try{ws.send(mpMqttConnectPacket('ttd-'+mpRandomId()))}
+      catch(e){fail(e)}
     };
     ws.onmessage=e=>{
-      const chunk=new Uint8Array(e.data);
+      let chunk;
+      try{chunk=new Uint8Array(e.data)}catch(err){return}
       const merged=new Uint8Array(buffer.length+chunk.length);
       merged.set(buffer);merged.set(chunk,buffer.length);
       const parsed=mpMqttParse(merged);buffer=parsed.rest;
       for(const pkt of parsed.packets){
         if(pkt.type===2){ /* CONNACK */
-          if(pkt.body[1]!==0){clearTimeout(timer);fail(new Error('mqtt-connack'));continue}
+          if(pkt.body[1]!==0){fail(new Error('mqtt-connack'));continue}
+          if(settled)continue;
           clearTimeout(timer);settled=true;
           pingTimer=setInterval(()=>{
-            if(ws.readyState===1)ws.send(mpMqttPacket(0xc0,[]));
+            if(ws.readyState===1){
+              try{ws.send(mpMqttPacket(0xc0,[]))}catch(e){}
+            }
           },20000);
           resolve(client);
         }else if(pkt.type===3){ /* PUBLISH */
           const parts=mpMqttPublishParts(pkt.body);
-          if(parts&&onPublish)onPublish(parts.topic,parts.payload);
+          if(parts&&onPublish){
+            try{onPublish(parts.topic,parts.payload)}catch(err){
+              /* Egy hibás üzenet nem bonthatja le a többi kapcsolatot. */
+            }
+          }
         }
       }
     };
-    ws.onerror=()=>fail(new Error('mqtt-ws'));
-    ws.onclose=()=>fail(new Error('mqtt-close'));
+    ws.onerror=()=>{
+      if(!settled)fail(new Error('mqtt-ws'));
+    };
+    ws.onclose=()=>{
+      clearInterval(pingTimer);
+      if(!settled)fail(new Error('mqtt-close'));
+      else if(!closed&&client.onclose){
+        try{client.onclose()}catch(e){}
+      }
+    };
   });
 }
 const mpMqttTopic=(code,part)=>'ttd1/'+code+'/'+part;
@@ -19063,8 +19275,12 @@ function mpCreateLobby(){
   MP.mySlot=0;MP.mirror=false;MP.localOrder=mpLocalOrder(MP.format,0);
   MP.map=mapTheme;MP.difficulty=difficulty;
   MP.code=mpMakeCode(mpCodeRng);
+  MP.transportNote=mpWebRtcAvailable()?'':'Közvetlen WebRTC ebben a böngészőben nem érhető el, MQTT tartalék lesz használva';
+  MP.mqttReconnects=0;
   mpInitSlots();
-  mpSetStatus('Lobby létrehozva, közvetítők kapcsolódnak...');
+  mpSetStatus(mpWebRtcAvailable()
+    ?'Lobby létrehozva, közvetítők kapcsolódnak...'
+    :'Lobby létrehozva. A közvetlen WebRTC kapcsolat ebben a böngészőben nem érhető el, ezért a vendégek automatikusan MQTT tartalék kapcsolaton csatlakoznak.');
   mpSigHostStart();
   mpRender();
 }
@@ -19085,8 +19301,11 @@ function mpSigHostStart(){
         sendAnswer:sdp=>mpPeerSend(ws,{type:'ANSWER',dst:msg.src,payload:{
           sdp,type:'data',connectionId:msg.payload.connectionId,browser:'ttd'}}),
         sendCandidate:cand=>mpPeerSend(ws,{type:'CANDIDATE',dst:msg.src,payload:{
-          candidate:cand,type:'data',connectionId:msg.payload.connectionId}})
-      });
+          candidate:cand,type:'data',connectionId:msg.payload.connectionId}}),
+        sendRelayRequired:()=>mpPeerSend(ws,{type:'ANSWER',dst:msg.src,payload:{
+          relay:true,reason:'webrtc-unavailable',type:'data',
+          connectionId:msg.payload.connectionId,browser:'ttd'}})
+      }).catch(()=>{});
     }else if(msg.type==='CANDIDATE'&&msg.payload){
       mpHostRouteCandidate('peer:'+msg.src,msg.payload.candidate);
     }
@@ -19098,7 +19317,12 @@ function mpSigHostStart(){
   MP.sigPeerWs=ws;
   clearInterval(MP.heartbeatTimer);
   MP.heartbeatTimer=setInterval(()=>mpPeerSend(MP.sigPeerWs,{type:'HEARTBEAT'}),15000);
-  mpMqttHostStart(code);
+  mpMqttHostStart(code).catch(()=>{
+    if(MP.role==='host'&&MP.code===code){
+      MP.mqttStatus='MQTT: nem elérhető';
+      mpRender();
+    }
+  });
 }
 async function mpMqttHostStart(code){
   for(const broker of MP_MQTT_BROKERS){
@@ -19106,8 +19330,9 @@ async function mpMqttHostStart(code){
     let presenceSeen=null;
     try{
       const client=await mpMqttConnect(broker,(topic,payload)=>{
-        if(MP.role!=='host'||MP.code!==code)return;
+        if(MP.role!=='host')return;
         if(topic===mpMqttTopic(code,'p')){
+          if(MP.code!==code)return;
           try{
             const p=JSON.parse(payload);
             if(p&&p.s&&p.s!==MP.session&&Date.now()-(p.t||0)<180000)presenceSeen=p;
@@ -19116,6 +19341,19 @@ async function mpMqttHostStart(code){
         }
         if(topic===mpMqttTopic(code,'h')){
           let msg;try{msg=JSON.parse(payload)}catch(e){return}
+          if(!msg||typeof msg.kind!=='string')return;
+          if(msg.kind==='relay-hello'){
+            /* Új vendég csak az aktuális lobby kódra csatlakozhat.
+               Már csatlakozott relay vendég adata kódváltás után is
+               érkezhet a régi topicra, azt lent külön kezeljük. */
+            if(MP.code===code)mpHostAcceptRelay(msg,client,code,broker);
+            return;
+          }
+          if(msg.kind.indexOf('relay-')===0){
+            mpHostRouteRelay(msg,client);
+            return;
+          }
+          if(MP.code!==code)return;
           if(msg.kind==='offer'){
             mpHostAcceptOffer({
               connKey:'mqtt:'+msg.session,session:msg.session,
@@ -19123,8 +19361,10 @@ async function mpMqttHostStart(code){
               sendAnswer:sdp=>client.publish(mpMqttTopic(code,'g/'+msg.session),
                 JSON.stringify({kind:'answer',sdp})),
               sendCandidate:cand=>client.publish(mpMqttTopic(code,'g/'+msg.session),
-                JSON.stringify({kind:'candidate',candidate:cand}))
-            });
+                JSON.stringify({kind:'candidate',candidate:cand})),
+              sendRelayRequired:()=>client.publish(mpMqttTopic(code,'g/'+msg.session),
+                JSON.stringify({kind:'relay-required',reason:'webrtc-unavailable'}))
+            }).catch(()=>{});
           }else if(msg.kind==='candidate'){
             mpHostRouteCandidate('mqtt:'+msg.session,msg.candidate);
           }
@@ -19132,9 +19372,38 @@ async function mpMqttHostStart(code){
       });
       if(MP.role!=='host'||MP.code!==code){client.close();return}
       MP.sigMqtt=client;MP.sigMqttBroker=broker;
+      client.onclose=()=>{
+        const relayPeers=[...MP.peers.values()].filter(peer=>
+          peer.transport==='mqtt-relay'&&peer.relayClient===client);
+        for(const peer of relayPeers){
+          if(peer.dc&&peer.dc._transportClosed)peer.dc._transportClosed();
+        }
+        MP.relayClients.delete(client);
+        if(MP.role==='host'&&MP.code===code&&MP.sigMqtt===client
+          &&(MP.inLobby||MP.inMatch)){
+          MP.sigMqtt=null;
+          if(MP.mqttReconnects<8){
+            MP.mqttReconnects++;
+            MP.mqttStatus='MQTT: kapcsolat megszakadt, újrakapcsolódás...';
+            mpRender();
+            setTimeout(()=>{
+              if(MP.role==='host'&&MP.code===code&&(MP.inLobby||MP.inMatch)&&!MP.sigMqtt){
+                mpMqttHostStart(code).catch(()=>{});
+              }
+            },1500);
+          }else{
+            MP.mqttStatus='MQTT: nem elérhető';
+            mpRender();
+          }
+        }
+      };
       client.subscribe(mpMqttTopic(code,'p'));
       await new Promise(r=>setTimeout(r,900));
-      if(MP.role!=='host'||MP.code!==code)return;
+      if(MP.role!=='host'||MP.code!==code){
+        if(MP.sigMqtt===client)MP.sigMqtt=null;
+        client.close();
+        return;
+      }
       if(presenceSeen){mpCodeCollision('mqtt');return}
       const publishPresence=()=>client.publish(mpMqttTopic(code,'p'),
         JSON.stringify({s:MP.session,t:Date.now()}),true);
@@ -19142,25 +19411,37 @@ async function mpMqttHostStart(code){
       clearInterval(MP.presenceTimer);
       MP.presenceTimer=setInterval(publishPresence,45000);
       client.subscribe(mpMqttTopic(code,'h'));
-      MP.mqttStatus='MQTT: kész';
+      MP.mqttStatus=mpWebRtcAvailable()?'MQTT: kész':'MQTT: kész, tartalék adatátvitel elérhető';
       mpRender();
       return;
     }catch(e){/* következő bróker */}
   }
   if(MP.role==='host'&&MP.code===code){
     MP.mqttStatus='MQTT: nem elérhető';
-    mpRender();
+    if(!mpWebRtcAvailable()){
+      MP.transportNote='MQTT tartalék sem érhető el';
+      mpSetStatus('A közvetlen WebRTC kapcsolat ebben a böngészőben nem érhető el, és az MQTT tartalék közvetítők sem válaszoltak. Ellenőrizd az internetkapcsolatot, majd hozz létre új lobbyt.');
+    }else mpRender();
   }
 }
 function mpSigHostStop(clearPresence=true,codeOverride){
   clearInterval(MP.heartbeatTimer);clearInterval(MP.presenceTimer);
   if(MP.sigPeerWs){try{MP.sigPeerWs.close()}catch(e){}MP.sigPeerWs=null}
   if(MP.sigMqtt){
+    const client=MP.sigMqtt;
     const clearCode=codeOverride||MP.code;
     if(clearPresence&&clearCode){
-      try{MP.sigMqtt.publish(mpMqttTopic(clearCode,'p'),'',true)}catch(e){}
+      try{client.publish(mpMqttTopic(clearCode,'p'),'',true)}catch(e){}
     }
-    MP.sigMqtt.close();MP.sigMqtt=null;
+    const relayInUse=[...MP.peers.values()].some(peer=>
+      peer.transport==='mqtt-relay'&&peer.relayClient===client
+      &&peer.dc&&peer.dc.readyState==='open');
+    if(relayInUse){
+      /* Kódváltáskor a már csatlakozott MQTT tartalék vendégek
+         maradnak; a régi kliens csak az ő adatforgalmukat viszi. */
+      MP.relayClients.add(client);
+    }else client.close();
+    MP.sigMqtt=null;
   }
 }
 function mpCodeCollision(transport){
@@ -19185,15 +19466,38 @@ function mpRegenerateCode(){
 }
 
 /* ---------- Host: vendég kapcsolat fogadása ---------- */
+function mpHostRelayHint(){
+  const now=Date.now();
+  MP.transportNote='MQTT tartalék adatátvitel aktív';
+  if(now-MP.lastRelayHintAt<5000){mpRender();return}
+  MP.lastRelayHintAt=now;
+  mpSetStatus('Vendég csatlakozik. A közvetlen WebRTC kapcsolat valamelyik böngészőben nem érhető el, ezért automatikusan MQTT tartalék kapcsolatra váltunk.');
+}
+function mpHostDetachPeer(peer){
+  if(!peer)return;
+  if(peer.dc)peer.dc.onclose=null;
+  MP.peers.delete(peer.connKey);
+  try{if(peer.dc)peer.dc.close()}catch(e){}
+  try{if(peer.pc)peer.pc.close()}catch(e){}
+}
 async function mpHostAcceptOffer(offer){
-  if(MP.role!=='host'||!MP.inLobby&&!MP.inMatch)return;
+  if(MP.role!=='host'||(!MP.inLobby&&!MP.inMatch))return;
+  if(!offer||!offer.session||!offer.sdp)return;
   const existing=[...MP.peers.values()].find(p=>p.session===offer.session&&p.dc&&p.dc.readyState==='open');
-  if(existing)return; /* másik közvetítőn már csatlakozott */
-  const old=MP.peers.get(offer.connKey);
-  if(old){try{old.pc.close()}catch(e){}}
+  if(existing)return; /* másik útvonalon már csatlakozott */
   const peer={pc:null,dc:null,slot:-1,name:offer.name,session:offer.session,
-    transport:offer.transport,candQueue:[],connKey:offer.connKey};
+    transport:offer.transport,candQueue:[],connKey:offer.connKey,pendingEvents:[]};
   peer.pc=mpNewPc(cand=>offer.sendCandidate(cand));
+  if(!peer.pc){
+    /* Ez volt a képernyőképen látható hiba helye: korábban itt
+       kezeletlen ReferenceError állította meg a csatlakozást.
+       Most a vendég jelzést kap, és MQTT relayre vált. */
+    mpHostRelayHint();
+    try{if(offer.sendRelayRequired)offer.sendRelayRequired()}catch(e){}
+    return;
+  }
+  const old=MP.peers.get(offer.connKey);
+  if(old&&old!==peer)mpHostDetachPeer(old);
   MP.peers.set(offer.connKey,peer);
   peer.pc.ondatachannel=e=>{
     peer.dc=e.channel;
@@ -19202,7 +19506,7 @@ async function mpHostAcceptOffer(offer){
   peer.pc.onconnectionstatechange=()=>{
     const st=peer.pc.connectionState;
     if((st==='failed'||st==='closed')&&(!peer.dc||peer.dc.readyState!=='open')){
-      MP.peers.delete(offer.connKey);
+      if(MP.peers.get(offer.connKey)===peer)MP.peers.delete(offer.connKey);
     }
   };
   try{
@@ -19212,13 +19516,69 @@ async function mpHostAcceptOffer(offer){
     await peer.pc.setLocalDescription(answer);
     offer.sendAnswer(peer.pc.localDescription);
   }catch(e){
-    MP.peers.delete(offer.connKey);
+    if(MP.peers.get(offer.connKey)===peer)MP.peers.delete(offer.connKey);
     try{peer.pc.close()}catch(err){}
+    mpHostRelayHint();
+    try{if(offer.sendRelayRequired)offer.sendRelayRequired()}catch(err){}
   }
 }
 function mpHostRouteCandidate(connKey,cand){
   const peer=MP.peers.get(connKey);
-  if(peer)mpAddCandidate(peer.pc,cand,peer.candQueue);
+  if(peer)mpAddCandidate(peer.pc,cand,peer.candQueue).catch(()=>{});
+}
+function mpHostAcceptRelay(hello,client,code,broker){
+  if(MP.role!=='host'||(!MP.inLobby&&!MP.inMatch))return;
+  const session=hello&&typeof hello.session==='string'?hello.session:'';
+  if(!session||session.length>64||session===MP.session)return;
+  const connKey='relay:'+session;
+  const existingRelay=MP.peers.get(connKey);
+  if(existingRelay&&existingRelay.dc&&existingRelay.dc.readyState==='open'){
+    existingRelay.relayClient=client;
+    client.publish(mpMqttTopic(code,'g/'+session),JSON.stringify({
+      kind:'relay-ready',from:MP.session,to:session,relay:true}));
+    return;
+  }
+  const existingAny=[...MP.peers.values()].find(peer=>peer.session===session);
+  const preservedSlot=existingAny?existingAny.slot:-1;
+  if(existingAny)mpHostDetachPeer(existingAny);
+  const peer={
+    pc:null,dc:null,slot:preservedSlot,
+    name:mpCleanName(hello.name,'Vendég'),session,
+    transport:'mqtt-relay',candQueue:[],connKey,pendingEvents:[],
+    relayClient:client,relayBroker:broker,relayCode:code
+  };
+  peer.dc=mpMakeRelayDc({
+    from:MP.session,to:session,
+    sendEnvelope:env=>{
+      const activeClient=peer.relayClient||client;
+      return activeClient.publish(
+        mpMqttTopic(peer.relayCode,'g/'+session),JSON.stringify(env));
+    },
+    bufferedAmount:()=>(peer.relayClient||client).bufferedAmount||0
+    /* A host MQTT kliense közös, ezért relay dc zárásakor nem
+       szabad lezárni: más vendégek és a signaling is használja. */
+  });
+  peer.pc={connectionState:'connected',close:()=>peer.dc.close()};
+  MP.peers.set(connKey,peer);
+  mpHostWireDc(peer);
+  if(preservedSlot>=0&&MP.slots[preservedSlot]){
+    MP.slots[preservedSlot].connected=true;
+    MP.slots[preservedSlot].transport='mqtt-relay';
+    MP.slots[preservedSlot].name=peer.name;
+  }
+  client.publish(mpMqttTopic(code,'g/'+session),JSON.stringify({
+    kind:'relay-ready',from:MP.session,to:session,relay:true}));
+  MP.transportNote='MQTT tartalék adatátvitel aktív';
+  mpSetStatus(peer.name+' MQTT tartalék kapcsolaton csatlakozik...');
+  mpRender();
+}
+function mpHostRouteRelay(env,client){
+  if(!env||typeof env.from!=='string')return;
+  const peer=MP.peers.get('relay:'+env.from);
+  if(!peer||!peer.dc||!peer.dc._receive)return;
+  if(env.to&&env.to!==MP.session)return;
+  peer.relayClient=client;
+  peer.dc._receive(env);
 }
 function mpHostWireDc(peer){
   peer.dc.onmessage=e=>{
@@ -19236,14 +19596,17 @@ function mpHostAssignSlot(peer){
     return false;
   }
   peer.slot=slot;
-  MP.slots[slot]={type:'guest',name:peer.name,ready:false,connected:true,session:peer.session};
+  MP.slots[slot]={type:'guest',name:peer.name,ready:false,connected:true,
+    session:peer.session,transport:peer.transport};
   mpBroadcastLobby();
+  mpSetStatus(peer.name+' csatlakozott ('+mpTransportLabel(peer.transport)+').');
   mpRender();
   return true;
 }
 function mpLobbyMessage(yourSlot){
   return{t:'lobby',code:MP.code,format:MP.format,map:MP.map,difficulty:MP.difficulty,
-    yourSlot,slots:MP.slots.map(s=>({type:s.type,name:s.name,ready:s.ready,connected:s.connected}))};
+    yourSlot,slots:MP.slots.map(s=>({type:s.type,name:s.name,ready:s.ready,
+      connected:s.connected,transport:s.transport||null}))};
 }
 function mpBroadcastLobby(){
   for(const peer of MP.peers.values()){
@@ -19334,16 +19697,47 @@ async function mpJoinWithCode(){
   ensureAudio();
   MP.name=mpCleanName($('mpName').value,'Vendég');
   MP.joining=true;
-  mpSetStatus('Csatlakozás a(z) '+code+' lobbyhoz PeerJS-en át...');
   try{
-    const conn=await mpGuestAttemptPeer(code,7000).catch(()=>null);
-    if(conn){mpGuestConnected(conn,code);return}
-    for(const broker of MP_MQTT_BROKERS){
-      mpSetStatus('PeerJS nem válaszolt, próbálkozás MQTT közvetítőn át...');
-      const mqttConn=await mpGuestAttemptMqtt(code,broker,6000).catch(()=>null);
-      if(mqttConn){mpGuestConnected(mqttConn,code);return}
+    let conn=null;
+    let relayOnly=!mpWebRtcAvailable();
+    if(relayOnly){
+      MP.transportNote='Közvetlen WebRTC ebben a böngészőben nem érhető el, MQTT tartalék lesz használva';
+      mpSetStatus('Csatlakozás a(z) '+code+' lobbyhoz MQTT tartalék kapcsolaton...');
+    }else{
+      MP.transportNote='';
+      mpSetStatus('Csatlakozás a(z) '+code+' lobbyhoz közvetlen kapcsolattal...');
+      try{
+        conn=await mpGuestAttemptPeer(code,6500);
+      }catch(e){
+        if(e&&e.relayRequired)relayOnly=true;
+      }
+      if(!conn&&!relayOnly){
+        for(const broker of MP_MQTT_BROKERS){
+          mpSetStatus('A PeerJS útvonal nem sikerült, próbálkozás MQTT közvetítőn át közvetlen kapcsolattal...');
+          try{
+            conn=await mpGuestAttemptMqtt(code,broker,5000);
+          }catch(e){
+            conn=null;
+          }
+          if(conn)break;
+        }
+      }
     }
-    mpSetStatus('Nem sikerült csatlakozni. Ellenőrizd a kódot, hogy a host lobbyja nyitva van-e, vagy használd lent a manuális csatlakozást.');
+    if(!conn){
+      mpSetStatus(relayOnly
+        ?'Csatlakozás a(z) '+code+' lobbyhoz MQTT tartalék kapcsolaton...'
+        :'A közvetlen kapcsolat nem épült fel, próbálkozás MQTT tartalék kapcsolattal...');
+      conn=await mpGuestAttemptMqttRelayAny(code,8000);
+    }
+    if(conn){
+      mpGuestConnected(conn,code);
+      return;
+    }
+    mpSetStatus(mpWebRtcAvailable()
+      ?'Nem sikerült csatlakozni: a közvetlen és az MQTT tartalék útvonal sem válaszolt. Ellenőrizd a kódot, az internetkapcsolatot, és hogy a host lobbyja nyitva van-e.'
+      :'Nem sikerült csatlakozni: az MQTT tartalék közvetítők sem válaszoltak. Ellenőrizd a kódot, az internetkapcsolatot, és hogy a host lobbyja nyitva van-e.');
+  }catch(e){
+    mpSetStatus('Nem sikerült csatlakozni. Ellenőrizd a kódot és az internetkapcsolatot, majd próbáld újra.');
   }finally{
     MP.joining=false;mpRender();
   }
@@ -19351,142 +19745,380 @@ async function mpJoinWithCode(){
 function mpGuestAttemptPeer(code,timeoutMs){
   return new Promise((resolve,reject)=>{
     const guestId='ttd1-g-'+mpRandomId();
-    const candQueue=[];let settled=false,ws=null;
+    const candQueue=[];
+    let settled=false,ws=null,hostSeen=false;
     const pc=mpNewPc(cand=>{
       mpPeerSend(ws,{type:'CANDIDATE',dst:'ttd1-'+code,payload:{
         candidate:cand,type:'data',connectionId:'dc_'+MP.session}});
     });
-    const dc=pc.createDataChannel('ttd',{ordered:true});
+    if(!pc){
+      reject(mpRelayRequiredError('webrtc-unavailable'));
+      return;
+    }
+    let dc=null;
+    try{
+      dc=pc.createDataChannel('ttd',{ordered:true});
+    }catch(e){
+      try{pc.close()}catch(err){}
+      reject(mpRelayRequiredError('webrtc-unavailable'));
+      return;
+    }
     const fail=err=>{
-      if(settled)return;settled=true;
+      if(settled)return;settled=true;clearTimeout(timer);
       try{pc.close()}catch(e){}
       if(ws)try{ws.close()}catch(e){}
       reject(err);
     };
-    const timer=setTimeout(()=>fail(new Error('peer-timeout')),timeoutMs);
+    const timer=setTimeout(()=>fail(hostSeen
+      ?mpRelayRequiredError('peer-direct-timeout')
+      :new Error('peer-timeout')),timeoutMs);
     dc.onopen=()=>{
       if(settled)return;settled=true;clearTimeout(timer);
       if(ws)try{ws.close()}catch(e){}
       resolve({pc,dc,transport:'peer'});
     };
     pc.onconnectionstatechange=()=>{
-      if(pc.connectionState==='failed')fail(new Error('peer-ice'));
+      if(pc.connectionState==='failed'){
+        fail(hostSeen?mpRelayRequiredError('peer-ice'):new Error('peer-ice'));
+      }
     };
-    ws=mpPeerConnect(guestId,async msg=>{
+    ws=mpPeerConnect(guestId,msg=>{
       if(msg.type==='ANSWER'&&msg.payload){
-        try{
-          await pc.setRemoteDescription(msg.payload.sdp);
-          await mpFlushCandidates(pc,candQueue);
-        }catch(e){fail(e)}
+        hostSeen=true;
+        if(msg.payload.relay){
+          fail(mpRelayRequiredError('host-webrtc-unavailable'));
+          return;
+        }
+        (async()=>{
+          try{
+            await pc.setRemoteDescription(msg.payload.sdp);
+            await mpFlushCandidates(pc,candQueue);
+          }catch(e){
+            fail(mpRelayRequiredError('peer-answer'));
+          }
+        })();
       }else if(msg.type==='CANDIDATE'&&msg.payload){
-        mpAddCandidate(pc,msg.payload.candidate,candQueue);
+        hostSeen=true;
+        mpAddCandidate(pc,msg.payload.candidate,candQueue).catch(()=>{});
       }else if(msg.type==='EXPIRE'){
         fail(new Error('peer-expire'));
       }
-    },async()=>{
-      try{
-        const offer=await pc.createOffer();
-        await pc.setLocalDescription(offer);
-        mpPeerSend(ws,{type:'OFFER',dst:'ttd1-'+code,payload:{
-          sdp:pc.localDescription,type:'data',connectionId:'dc_'+MP.session,
-          label:'ttd',reliable:true,serialization:'json',
-          metadata:{name:MP.name,session:MP.session},browser:'ttd'}});
-      }catch(e){fail(e)}
+    },()=>{
+      (async()=>{
+        try{
+          const offer=await pc.createOffer();
+          await pc.setLocalDescription(offer);
+          mpPeerSend(ws,{type:'OFFER',dst:'ttd1-'+code,payload:{
+            sdp:pc.localDescription,type:'data',connectionId:'dc_'+MP.session,
+            label:'ttd',reliable:true,serialization:'json',
+            metadata:{name:MP.name,session:MP.session},browser:'ttd'}});
+        }catch(e){
+          fail(mpRelayRequiredError('peer-offer'));
+        }
+      })();
     },fail);
   });
 }
-function mpGuestAttemptMqtt(code,broker,timeoutMs){
-  return new Promise(async(resolve,reject)=>{
-    const candQueue=[];let settled=false,client=null;
-    const pc=mpNewPc(cand=>{
-      if(client)client.publish(mpMqttTopic(code,'h'),
-        JSON.stringify({kind:'candidate',session:MP.session,candidate:cand}));
-    });
-    const dc=pc.createDataChannel('ttd',{ordered:true});
+function mpGuestAttemptMqttRelay(code,broker,timeoutMs){
+  return new Promise((resolve,reject)=>{
+    let settled=false,client=null,dc=null,helloTimer=0;
+    const clearTimers=()=>{
+      clearTimeout(timer);
+      clearInterval(helloTimer);
+    };
     const fail=err=>{
-      if(settled)return;settled=true;
-      try{pc.close()}catch(e){}
+      if(settled)return;settled=true;clearTimers();
+      if(dc)dc._dispose(true,false);
+      else if(client)client.close();
+      reject(err);
+    };
+    const succeed=()=>{
+      if(settled)return;settled=true;clearTimers();
+      resolve({
+        pc:{connectionState:'connected',close:()=>dc.close()},
+        dc,transport:'mqtt-relay',broker
+      });
+    };
+    const timer=setTimeout(()=>fail(new Error('mqtt-relay-timeout')),timeoutMs);
+    mpMqttConnect(broker,(topic,payload)=>{
+      if(topic!==mpMqttTopic(code,'g/'+MP.session))return;
+      let msg;try{msg=JSON.parse(payload)}catch(e){return}
+      if(!dc||!msg||typeof msg.kind!=='string')return;
+      if(msg.kind==='relay-ready'){
+        dc._receive(msg);
+        succeed();
+      }else if(msg.kind.indexOf('relay-')===0){
+        dc._receive(msg);
+      }
+    }).then(c=>{
+      client=c;
+      if(settled){client.close();return}
+      dc=mpMakeRelayDc({
+        from:MP.session,to:null,
+        sendEnvelope:env=>client.publish(
+          mpMqttTopic(code,'h'),JSON.stringify(env)),
+        closeTransport:()=>client.close(),
+        bufferedAmount:()=>client.bufferedAmount||0
+      });
+      client.onclose=()=>{
+        if(!settled)fail(new Error('mqtt-relay-close'));
+        else dc._transportClosed();
+      };
+      client.subscribe(mpMqttTopic(code,'g/'+MP.session));
+      const hello=()=>client.publish(mpMqttTopic(code,'h'),JSON.stringify({
+        kind:'relay-hello',session:MP.session,name:MP.name,relay:true,v:2}));
+      hello();
+      helloTimer=setInterval(hello,700);
+    }).catch(fail);
+  });
+}
+function mpGuestAttemptMqttRelayAny(code,timeoutMs){
+  /* A host csak az egyik brókeren van, de előre nem tudjuk, melyiken.
+     Párhuzamos próbálkozással nem kell brókerenként végigvárni a
+     timeoutot; az első sikeres kapcsolat nyer, a többi bezárul. */
+  return new Promise(resolve=>{
+    let done=false,remaining=MP_MQTT_BROKERS.length;
+    if(!remaining){resolve(null);return}
+    MP_MQTT_BROKERS.forEach(broker=>{
+      mpGuestAttemptMqttRelay(code,broker,timeoutMs).then(conn=>{
+        if(!done){
+          done=true;
+          resolve(conn);
+        }else{
+          try{conn.dc.close()}catch(e){}
+        }
+      }).catch(()=>{
+        remaining--;
+        if(remaining===0&&!done){
+          done=true;
+          resolve(null);
+        }
+      });
+    });
+  });
+}
+function mpGuestAttemptMqtt(code,broker,timeoutMs){
+  if(!mpWebRtcAvailable()){
+    return mpGuestAttemptMqttRelay(code,broker,timeoutMs);
+  }
+  return new Promise((resolve,reject)=>{
+    const candQueue=[];
+    let settled=false,client=null,pc=null,dc=null,relayDc=null;
+    let hostSeen=false,pcFailed=false,helloTimer=0,relayTimer=0;
+    const clearTimers=()=>{
+      clearTimeout(timer);
+      clearTimeout(relayTimer);
+      clearInterval(helloTimer);
+    };
+    const disposeRelay=sendClose=>{
+      if(!relayDc)return;
+      const oldRelayDc=relayDc;
+      relayDc=null;
+      oldRelayDc._dispose(sendClose,false);
+    };
+    const fail=err=>{
+      if(settled)return;settled=true;clearTimers();
+      disposeRelay(true);
+      try{if(pc)pc.close()}catch(e){}
       if(client)client.close();
       reject(err);
     };
-    const timer=setTimeout(()=>fail(new Error('mqtt-timeout')),timeoutMs);
-    dc.onopen=()=>{
-      if(settled)return;settled=true;clearTimeout(timer);
-      if(client)client.close();
-      resolve({pc,dc,transport:'mqtt'});
+    const succeed=conn=>{
+      if(settled)return;settled=true;clearTimers();
+      if(conn.transport==='mqtt-relay'){
+        try{if(pc)pc.close()}catch(e){}
+      }else{
+        disposeRelay(true);
+        if(client)client.close();
+      }
+      resolve(conn);
     };
-    pc.onconnectionstatechange=()=>{
-      if(pc.connectionState==='failed')fail(new Error('mqtt-ice'));
+    const startRelay=()=>{
+      if(settled||relayDc||!client)return;
+      hostSeen=true;
+      clearTimeout(timer);
+      MP.transportNote='MQTT tartalék adatátvitel';
+      mpSetStatus('A közvetlen WebRTC kapcsolat nem épült fel, váltás MQTT tartalék kapcsolatra...');
+      relayDc=mpMakeRelayDc({
+        from:MP.session,to:null,
+        sendEnvelope:env=>client.publish(
+          mpMqttTopic(code,'h'),JSON.stringify(env)),
+        closeTransport:()=>client.close(),
+        bufferedAmount:()=>client.bufferedAmount||0
+      });
+      const hello=()=>client.publish(mpMqttTopic(code,'h'),JSON.stringify({
+        kind:'relay-hello',session:MP.session,name:MP.name,relay:true,v:2}));
+      hello();
+      helloTimer=setInterval(hello,700);
+      relayTimer=setTimeout(()=>fail(new Error('mqtt-relay-timeout')),8000);
     };
-    try{
-      client=await mpMqttConnect(broker,async(topic,payload)=>{
-        if(topic!==mpMqttTopic(code,'g/'+MP.session))return;
-        let msg;try{msg=JSON.parse(payload)}catch(e){return}
-        if(msg.kind==='answer'){
+    const timer=setTimeout(()=>{
+      if(hostSeen)startRelay();
+      else fail(new Error('mqtt-timeout'));
+    },timeoutMs);
+    pc=mpNewPc(cand=>{
+      if(client)client.publish(mpMqttTopic(code,'h'),
+        JSON.stringify({kind:'candidate',session:MP.session,candidate:cand}));
+    });
+    if(!pc){
+      pcFailed=true;
+    }else{
+      try{
+        dc=pc.createDataChannel('ttd',{ordered:true});
+      }catch(e){
+        pcFailed=true;
+      }
+      if(dc){
+        dc.onopen=()=>succeed({pc,dc,transport:'mqtt',broker});
+      }
+      pc.onconnectionstatechange=()=>{
+        if(pc.connectionState==='failed'){
+          pcFailed=true;
+          if(hostSeen)startRelay();
+        }
+      };
+    }
+    mpMqttConnect(broker,(topic,payload)=>{
+      if(topic!==mpMqttTopic(code,'g/'+MP.session))return;
+      let msg;try{msg=JSON.parse(payload)}catch(e){return}
+      if(!msg||typeof msg.kind!=='string')return;
+      if(msg.kind==='relay-required'){
+        startRelay();
+        return;
+      }
+      if(msg.kind==='relay-ready'&&relayDc){
+        relayDc._receive(msg);
+        const connectedRelayDc=relayDc;
+        succeed({
+          pc:{connectionState:'connected',close:()=>connectedRelayDc.close()},
+          dc:connectedRelayDc,transport:'mqtt-relay',broker
+        });
+        return;
+      }
+      if(relayDc&&msg.kind.indexOf('relay-')===0){
+        relayDc._receive(msg);
+        return;
+      }
+      if(msg.kind==='answer'){
+        hostSeen=true;
+        if(pcFailed||!pc){
+          startRelay();
+          return;
+        }
+        (async()=>{
           try{
             await pc.setRemoteDescription(msg.sdp);
             await mpFlushCandidates(pc,candQueue);
-          }catch(e){fail(e)}
-        }else if(msg.kind==='candidate'){
-          mpAddCandidate(pc,msg.candidate,candQueue);
-        }
-      });
+          }catch(e){
+            pcFailed=true;
+            startRelay();
+          }
+        })();
+      }else if(msg.kind==='candidate'){
+        hostSeen=true;
+        if(pc)mpAddCandidate(pc,msg.candidate,candQueue).catch(()=>{});
+        if(pcFailed)startRelay();
+      }
+    }).then(async c=>{
+      client=c;
       if(settled){client.close();return}
+      client.onclose=()=>{
+        if(!settled)fail(new Error('mqtt-close'));
+        else if(relayDc)relayDc._transportClosed();
+      };
       client.subscribe(mpMqttTopic(code,'g/'+MP.session));
-      const offer=await pc.createOffer();
-      await pc.setLocalDescription(offer);
-      client.publish(mpMqttTopic(code,'h'),JSON.stringify({
-        kind:'offer',session:MP.session,name:MP.name,sdp:pc.localDescription}));
-    }catch(e){fail(e)}
+      if(pcFailed||!pc){
+        startRelay();
+        return;
+      }
+      try{
+        const offer=await pc.createOffer();
+        await pc.setLocalDescription(offer);
+        if(settled)return;
+        client.publish(mpMqttTopic(code,'h'),JSON.stringify({
+          kind:'offer',session:MP.session,name:MP.name,sdp:pc.localDescription}));
+      }catch(e){
+        pcFailed=true;
+        startRelay();
+      }
+    }).catch(fail);
   });
 }
 function mpGuestConnected(conn,code){
   MP.role='guest';MP.active=true;MP.inLobby=true;MP.inMatch=false;MP.matchOver=false;
   MP.code=code;MP.ready=false;MP.mySlot=-1;
   MP.guestConn=conn;
+  MP.transportNote=conn.transport==='mqtt-relay'
+    ?'MQTT tartalék adatátvitel aktív':'';
   conn.dc.onmessage=e=>{
     let msg;try{msg=JSON.parse(e.data)}catch(err){return}
     mpGuestOnHostMessage(msg);
   };
   conn.dc.onclose=()=>mpGuestHostDisconnected();
   mpSend(conn.dc,{t:'hello',name:MP.name,session:MP.session});
-  mpSetStatus('Csatlakozva, lobby adatok érkeznek...');
+  mpSetStatus('Csatlakozva ('+mpTransportLabel(conn.transport)+'), lobby adatok érkeznek...');
   mpRender();
 }
 
 /* ---------- Manuális kapcsolatcsere tartalék ---------- */
 async function mpManualHostInvite(){
   ensureAudio();
+  if(!mpWebRtcAvailable()){
+    if(MP.role!=='host'||!MP.inLobby)mpCreateLobby();
+    else mpRender();
+    mpSetStatus('A manuális kódcsere közvetlen WebRTC kapcsolatot igényel, ami ebben a böngészőben nem érhető el. A lobby kódot küldd el a vendégnek: a csatlakozás automatikusan MQTT tartalék kapcsolaton történik.');
+    return;
+  }
   if(MP.role!=='host'||!MP.inLobby){
     MP.name=mpCleanName($('mpName').value,'Host');
     MP.role='host';MP.active=true;MP.inLobby=true;MP.inMatch=false;MP.matchOver=false;
     MP.mySlot=0;MP.mirror=false;MP.localOrder=mpLocalOrder(MP.format,0);
     MP.map=mapTheme;MP.difficulty=difficulty;
     if(!MP.code)MP.code=mpMakeCode(mpCodeRng);
+    MP.transportNote='';
+    MP.mqttReconnects=0;
     mpInitSlots();
-    MP.peerStatus='Közvetítő nélkül, manuális mód';
-    MP.mqttStatus='';
+    /* A manuális meghívó mellett a lobby kódos signaling is aktív
+       marad. Így az a vendég is be tud lépni MQTT tartalékon,
+       akinél a közvetlen WebRTC kapcsolat nem érhető el. */
+    mpSigHostStart();
   }
   const peer={pc:null,dc:null,slot:-1,name:'Vendég',session:'manual-'+mpRandomId(),
-    transport:'manual',candQueue:[],connKey:'manual:'+mpRandomId()};
+    transport:'manual',candQueue:[],connKey:'manual:'+mpRandomId(),pendingEvents:[]};
   peer.pc=mpNewPc(null);
-  peer.dc=peer.pc.createDataChannel('ttd',{ordered:true});
-  MP.manualPeer=peer;
-  MP.peers.set(peer.connKey,peer);
-  mpHostWireDc(peer);
-  const offer=await peer.pc.createOffer();
-  await peer.pc.setLocalDescription(offer);
-  await mpWaitIceComplete(peer.pc,4000);
-  const invite=mpB64Encode(JSON.stringify({v:1,kind:'invite',code:MP.code,
-    format:MP.format,map:MP.map,difficulty:MP.difficulty,
-    sdp:peer.pc.localDescription}));
-  $('mpManualInvite').value=invite;
-  mpSetStatus('Meghívó kód kész. Küldd el a vendégnek, a válasz kódját illeszd be alá.');
+  if(!peer.pc){
+    mpSetStatus('A közvetlen WebRTC kapcsolat ebben a böngészőben nem érhető el. Használd a lobby kódos csatlakozást, az automatikusan MQTT tartalékra vált.');
+    return;
+  }
+  try{
+    peer.dc=peer.pc.createDataChannel('ttd',{ordered:true});
+    MP.manualPeer=peer;
+    MP.peers.set(peer.connKey,peer);
+    mpHostWireDc(peer);
+    const offer=await peer.pc.createOffer();
+    await peer.pc.setLocalDescription(offer);
+    await mpWaitIceComplete(peer.pc,4000);
+    const invite=mpB64Encode(JSON.stringify({v:1,kind:'invite',code:MP.code,
+      format:MP.format,map:MP.map,difficulty:MP.difficulty,
+      sdp:peer.pc.localDescription}));
+    $('mpManualInvite').value=invite;
+    mpSetStatus('Meghívó kód kész. Küldd el a vendégnek, a válasz kódját illeszd be alá.');
+  }catch(e){
+    MP.peers.delete(peer.connKey);
+    if(MP.manualPeer===peer)MP.manualPeer=null;
+    try{peer.pc.close()}catch(err){}
+    mpSetStatus('A manuális meghívó nem készíthető el ebben a böngészőben. Használd a lobby kódos csatlakozást, az automatikusan MQTT tartalékra vált.');
+  }
   mpRender();
 }
 async function mpManualHostAccept(){
   const peer=MP.manualPeer;
-  if(!peer){mpSetStatus('Előbb készíts meghívó kódot.');return}
+  if(!peer||!peer.pc){
+    mpSetStatus(mpWebRtcAvailable()
+      ?'Előbb készíts meghívó kódot.'
+      :'A manuális kódcsere ebben a böngészőben nem használható. A vendég a lobby kóddal, MQTT tartalék kapcsolaton csatlakozhat.');
+    return;
+  }
   try{
     const data=JSON.parse(mpB64Decode($('mpManualAnswer').value));
     if(data.kind!=='answer'||!data.sdp)throw new Error('bad');
@@ -19495,29 +20127,52 @@ async function mpManualHostAccept(){
     await peer.pc.setRemoteDescription(data.sdp);
     mpSetStatus('Válasz elfogadva, kapcsolat épül...');
   }catch(e){
-    mpSetStatus('A válasz kód nem olvasható. Ellenőrizd, hogy teljes kódot illesztettél-e be.');
+    mpSetStatus('A válasz kód nem olvasható vagy a kapcsolat nem építhető fel. Ellenőrizd, hogy teljes kódot illesztettél-e be, vagy használd a lobby kódos csatlakozást.');
   }
 }
 async function mpManualGuestAnswer(){
   ensureAudio();
   MP.name=mpCleanName($('mpName').value,'Vendég');
+  let data=null;
   try{
-    const data=JSON.parse(mpB64Decode($('mpManualInviteIn').value));
+    data=JSON.parse(mpB64Decode($('mpManualInviteIn').value));
     if(data.kind!=='invite'||!data.sdp)throw new Error('bad');
-    const pc=mpNewPc(null);
+  }catch(e){
+    mpSetStatus('A meghívó kód nem olvasható. Ellenőrizd, hogy teljes kódot illesztettél-e be.');
+    return;
+  }
+  if(!mpWebRtcAvailable()){
+    const code=mpNormalizeCode(data.code||'');
+    if(mpValidCode(code)){
+      $('mpJoinCode').value=code;
+      mpSetStatus('A manuális kódcsere közvetlen WebRTC kapcsolatot igényel, ami ebben a böngészőben nem érhető el. A meghívóban lévő lobby kóddal automatikusan MQTT tartalék kapcsolaton csatlakozol...');
+      await mpJoinWithCode();
+    }else{
+      mpSetStatus('A manuális kódcsere közvetlen WebRTC kapcsolatot igényel, ami ebben a böngészőben nem érhető el. Kérd el a host lobby kódját, azzal automatikusan MQTT tartalék kapcsolaton csatlakozhatsz.');
+    }
+    return;
+  }
+  const pc=mpNewPc(null);
+  if(!pc){
+    mpSetStatus('A közvetlen WebRTC kapcsolat ebben a böngészőben nem érhető el. Kérd el a host lobby kódját, azzal automatikusan MQTT tartalék kapcsolaton csatlakozhatsz.');
+    return;
+  }
+  try{
     MP.manualGuestPc=pc;
+    pc.ondatachannel=e=>{
+      mpGuestConnected({pc,dc:e.channel,transport:'manual'},data.code||'MANUAL');
+    };
     await pc.setRemoteDescription(data.sdp);
     const answer=await pc.createAnswer();
     await pc.setLocalDescription(answer);
     await mpWaitIceComplete(pc,4000);
     $('mpManualAnswerOut').value=mpB64Encode(JSON.stringify({v:1,kind:'answer',
       name:MP.name,session:MP.session,sdp:pc.localDescription}));
-    pc.ondatachannel=e=>{
-      mpGuestConnected({pc,dc:e.channel,transport:'manual'},data.code||'MANUAL');
-    };
     mpSetStatus('Válasz kód kész. Küldd vissza a hostnak, utána automatikusan csatlakozol.');
   }catch(e){
-    mpSetStatus('A meghívó kód nem olvasható. Ellenőrizd, hogy teljes kódot illesztettél-e be.');
+    if(MP.manualGuestPc===pc)MP.manualGuestPc=null;
+    try{pc.close()}catch(err){}
+    mpSetStatus('A manuális kapcsolat nem építhető fel ebben a böngészőben. Kérd el a host lobby kódját, azzal automatikusan MQTT tartalék kapcsolaton csatlakozhatsz.');
   }
 }
 
@@ -19682,8 +20337,31 @@ function mpBroadcastSnapshot(){
   MP.snapSeq++;
   for(const peer of MP.peers.values()){
     if(!peer.dc||peer.dc.readyState!=='open'||peer.slot<0)continue;
-    if(peer.dc.bufferedAmount>262144)continue; /* torlódásnál képkocka kihagyása */
-    mpSend(peer.dc,mpBuildSnapshot(peer.slot));
+    const relay=peer.transport==='mqtt-relay'||peer.dc.isRelay;
+    if(relay&&!peer.pendingEvents)peer.pendingEvents=[];
+    /* MQTT tartaléknál 5 Hz snapshot elég az interpolációhoz, és
+       sokkal kisebb terhelés a nyilvános brókernek, mint 10 Hz.
+       A kihagyott ütem eseményeit nem dobjuk el, a következő
+       snapshot viszi őket. */
+    if(relay&&MP.snapSeq%2===1){
+      peer.pendingEvents.push(...MP.events);
+      if(peer.pendingEvents.length>160)peer.pendingEvents.splice(0,peer.pendingEvents.length-160);
+      continue;
+    }
+    const bufferedLimit=relay?131072:262144;
+    if(peer.dc.bufferedAmount>bufferedLimit){
+      if(relay){
+        peer.pendingEvents.push(...MP.events);
+        if(peer.pendingEvents.length>160)peer.pendingEvents.splice(0,peer.pendingEvents.length-160);
+      }
+      continue; /* torlódásnál képkocka kihagyása */
+    }
+    const snap=mpBuildSnapshot(peer.slot);
+    if(relay&&peer.pendingEvents.length){
+      snap.events=[...peer.pendingEvents,...MP.events];
+      peer.pendingEvents=[];
+    }
+    mpSend(peer.dc,snap);
   }
   MP.events=[];
 }
@@ -19738,7 +20416,9 @@ function mpGuestOnHostMessage(msg){
       document.body.classList.add('menu-open');
       document.body.classList.remove('result-open');
     }
-    mpSetStatus('Lobbyban vagy. Helyed: '+(msg.yourSlot+1)+'.');
+    mpSetStatus('Lobbyban vagy. Helyed: '+(msg.yourSlot+1)+'.'
+      +(MP.guestConn&&MP.guestConn.transport
+        ?' Kapcsolat: '+mpTransportLabel(MP.guestConn.transport)+'.':''));
     mpRender();
   }else if(msg.t==='start'){
     mpGuestStartMatch(msg);
@@ -19778,7 +20458,7 @@ function mpGuestOnHostMessage(msg){
     setTimeout(()=>{MP.expectClose=false},800);
     mpCleanupConnection();
     MP.active=false;MP.role=null;MP.inLobby=false;MP.inMatch=false;MP.matchOver=false;
-    MP.slots=[];MP.code='';
+    MP.slots=[];MP.code='';MP.transportNote='';
     mpSetStatus(msg.msg||'A csatlakozás elutasítva.');
     mpRender();
   }
@@ -20197,17 +20877,23 @@ function mpSendDeploy(card,handIndex,localX,localZ){
 /* ---------- Kilépés, visszavágó, kapcsolatbontás ---------- */
 function mpCleanupConnection(){
   clearInterval(MP.snapTimer);clearInterval(MP.watchTimer);
-  mpSigHostStop();
   for(const peer of MP.peers.values()){
+    if(peer.dc)peer.dc.onclose=null;
     try{if(peer.dc)peer.dc.close()}catch(e){}
-    try{peer.pc.close()}catch(e){}
+    try{if(peer.pc)peer.pc.close()}catch(e){}
   }
   MP.peers.clear();
   if(MP.guestConn){
-    try{MP.guestConn.dc.close()}catch(e){}
-    try{MP.guestConn.pc.close()}catch(e){}
+    if(MP.guestConn.dc)MP.guestConn.dc.onclose=null;
+    try{if(MP.guestConn.dc)MP.guestConn.dc.close()}catch(e){}
+    try{if(MP.guestConn.pc)MP.guestConn.pc.close()}catch(e){}
     MP.guestConn=null;
   }
+  mpSigHostStop();
+  for(const client of MP.relayClients){
+    try{client.close()}catch(e){}
+  }
+  MP.relayClients.clear();
   MP.manualPeer=null;MP.manualGuestPc=null;
 }
 function mpLeaveIfActive(){
@@ -20221,7 +20907,7 @@ function mpLeaveIfActive(){
   setTimeout(()=>{
     mpCleanupConnection();
     MP.active=false;MP.role=null;MP.inLobby=false;MP.inMatch=false;MP.matchOver=false;
-    MP.slots=[];MP.code='';MP.peerStatus='';MP.mqttStatus='';MP.status='';
+    MP.slots=[];MP.code='';MP.peerStatus='';MP.mqttStatus='';MP.transportNote='';MP.status='';
     MP.leaving=false;
     $('btnMultiplayer').classList.remove('active');
     mpRender();
@@ -20236,7 +20922,7 @@ function mpGuestHostDisconnected(reason){
   const wasInMatch=MP.inMatch&&!MP.matchOver;
   mpCleanupConnection();
   MP.active=false;MP.role=null;MP.inLobby=false;MP.inMatch=false;MP.matchOver=false;
-  MP.slots=[];MP.code='';
+  MP.slots=[];MP.code='';MP.transportNote='';
   $('mpOverlay').hidden=true;
   showModeSelector();
   showToast(reason||(wasInMatch
@@ -20277,12 +20963,12 @@ $('btnMultiplayer').addEventListener('click',mpOpenOverlay);
 $('startMultiplayer').addEventListener('click',e=>askConfirm('Multiplayer?','Lobbyt hozhatsz létre vagy 6 karakteres kóddal csatlakozhatsz. A csatlakozáshoz internet kell.','Igen, multiplayer',()=>mpOpenOverlay(),e.currentTarget));
 $('mpCloseBtn').addEventListener('click',()=>{ensureAudio();mpCloseOverlay()});
 $('mpCreateBtn').addEventListener('click',mpCreateLobby);
-$('mpJoinBtn').addEventListener('click',mpJoinWithCode);
+$('mpJoinBtn').addEventListener('click',()=>{mpJoinWithCode().catch(()=>mpSetStatus('Nem sikerült csatlakozni. Próbáld újra.'))});
 $('mpJoinCode').addEventListener('input',e=>{
   e.target.value=mpNormalizeCode(e.target.value);
 });
 $('mpJoinCode').addEventListener('keydown',e=>{
-  if(e.key==='Enter')mpJoinWithCode();
+  if(e.key==='Enter')mpJoinWithCode().catch(()=>mpSetStatus('Nem sikerült csatlakozni. Próbáld újra.'));
 });
 $('mpCopyCodeBtn').addEventListener('click',()=>{
   if(MP.code)mpCopyText(MP.code,'Lobby kód másolva: '+MP.code);
@@ -20331,13 +21017,13 @@ $('mpReadyBtn').addEventListener('click',()=>{
 });
 $('mpStartBtn').addEventListener('click',e=>askConfirm('Meccs indítása?','A multiplayer meccs minden játékosnál elindul.','Igen, induljon',()=>mpStartMatchHost(),e.currentTarget));
 $('mpLeaveBtn').addEventListener('click',mpLeaveToMenu);
-$('mpManualHostBtn').addEventListener('click',mpManualHostInvite);
+$('mpManualHostBtn').addEventListener('click',()=>{mpManualHostInvite().catch(()=>mpSetStatus('A manuális meghívó nem készíthető el. Használd a lobby kódos csatlakozást.'))});
 $('mpManualCopyInviteBtn').addEventListener('click',()=>{
   const v=$('mpManualInvite').value;
   if(v)mpCopyText(v,'Meghívó kód másolva');
 });
-$('mpManualAcceptBtn').addEventListener('click',mpManualHostAccept);
-$('mpManualGuestBtn').addEventListener('click',mpManualGuestAnswer);
+$('mpManualAcceptBtn').addEventListener('click',()=>{mpManualHostAccept().catch(()=>mpSetStatus('A válasz kód nem fogadható el. Használd a lobby kódos csatlakozást.'))});
+$('mpManualGuestBtn').addEventListener('click',()=>{mpManualGuestAnswer().catch(()=>mpSetStatus('A manuális válasz nem készíthető el. Használd a lobby kódos csatlakozást.'))});
 $('mpManualCopyAnswerBtn').addEventListener('click',()=>{
   const v=$('mpManualAnswerOut').value;
   if(v)mpCopyText(v,'Válasz kód másolva');
