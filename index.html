@@ -27,9 +27,9 @@
   .btn:hover{border-color:var(--blue)}
   .btn.primary{background:#0369a1;border-color:#38bdf8}
   .btn.active{background:#0369a1;border-color:var(--blue);color:#fff}
-  .stage{position:relative;width:min(1240px,100%);margin:0 auto}
+  .stage{position:relative;width:min(77.5rem,100%);margin:0 auto}
   .arena-wrap{position:relative;overflow:hidden;background:#9fb4c2;border-bottom:2px solid #46525f}
-  canvas#arena{display:block;width:100%;height:min(72dvh,760px);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+  canvas#arena{display:block;width:100%;height:min(72dvh,47.5rem);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
   canvas#arena:active{cursor:grabbing}
   .zoom-controls{display:flex;gap:.35rem;pointer-events:auto}
   .zoom-controls button{width:2.6rem;height:2.6rem;flex:none;padding:0;border-radius:50%;border:1px solid #ffffff55;background:rgba(10,15,20,.78);color:#fff;font-family:"Chakra Petch","Segoe UI",system-ui,sans-serif;font-size:1.15rem;font-weight:700;line-height:1;white-space:nowrap}
@@ -387,7 +387,7 @@
   .dock-sticky{position:sticky;bottom:0;z-index:7}
   .control-bar{display:flex;justify-content:space-between;align-items:flex-end;gap:.4rem;padding:.4rem .6rem;pointer-events:none}
   .dock{background:linear-gradient(180deg,rgba(26,34,44,.9),rgba(18,24,31,.94));border-top:1px solid var(--line);box-shadow:0 -10px 28px #000a;padding:.4rem .7rem calc(.45rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .dock-inner{max-width:1240px;margin:0 auto;position:relative}
+  .dock-inner{max-width:77.5rem;margin:0 auto;position:relative}
   .hand-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
   .hand-head h2{margin:0;font-family:"Chakra Petch","Segoe UI",system-ui,sans-serif;font-size:1rem;letter-spacing:.05em}
   .cards-toggle{min-height:1.9rem;border-radius:99px;border:1px solid #ffffff38;background:rgba(10,15,20,.72);color:#fff;font-weight:700;font-size:.82rem;padding:.16rem .65rem}
@@ -411,7 +411,7 @@
      limitjelvényeknek, valamint a kiválasztott kártya felugrásának ad
      helyet, így azok sem fedik a "Kártyáid" / "Következő" sort és a
      manát, amik a ragadós dokkban mindig látszanak. */
-  .hand{display:flex;gap:.5rem;max-width:860px;margin:0 auto;height:12.7rem;padding:.6rem .45rem .28rem;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#4b5866 transparent}
+  .hand{display:flex;gap:.5rem;max-width:53.75rem;margin:0 auto;height:12.7rem;padding:.6rem .45rem .28rem;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#4b5866 transparent}
   .hand::-webkit-scrollbar{height:.35rem}
   .hand::-webkit-scrollbar-thumb{background:#4b5866;border-radius:99px}
   .gcard{position:relative;flex:1 0 calc((100% - 1.65rem)/4);min-width:5.4rem;text-align:left;background:linear-gradient(180deg,#30452a,#1e2e1c 55%,#162114);border:2px solid #63754c;border-radius:.7rem;padding:.35rem .4rem .45rem;color:var(--text);display:flex;flex-direction:column;gap:.18rem;transition:transform .12s,border-color .12s,box-shadow .12s}
@@ -447,7 +447,7 @@
   .hint b{color:var(--gold)}
   /* Az alsó térköz a ragadós kártyadokk magassága: így az utolsó
      leírás alja is felgörgethető a dokk fölé, nem takarja ki. */
-  .below{max-width:1240px;margin:0 auto;padding:.8rem .8rem 21rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.8rem;align-items:start}
+  .below{max-width:77.5rem;margin:0 auto;padding:.8rem .8rem 21rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.8rem;align-items:start}
   .detail{scroll-margin-bottom:21rem}
   .card-box{background:var(--panel);border:1px solid var(--line);border-radius:.8rem;padding:.7rem}
   .card-box h2{margin:0 0 .5rem;font-family:"Chakra Petch","Segoe UI",system-ui,sans-serif;font-size:1rem;letter-spacing:.05em}
@@ -581,6 +581,200 @@
     .zoom-controls button{width:2.05rem;height:2.05rem;font-size:.95rem}
     .zoom-controls #zoomReset{width:2.75rem;font-size:.75rem}
   }
+  /* ===== Belső renderfelbontás választó (PC, Béta 1.23) =====
+     Csak a 3D vászon belső képpontjait állítja, a felület mérete
+     és a képarány változatlan. Érintőképernyőn (telefon, tablet)
+     nem jelenik meg: ott az automatikus, tájoláshoz igazodó
+     felbontás fut. */
+  .settings-panel{width:17.5rem;max-width:92vw;max-height:min(calc(100dvh - 9rem),44rem);overflow-y:auto;overscroll-behavior:contain}
+  .settings-panel .setting-row{min-height:2.2rem;padding:.3rem .1rem}
+  .settings-panel .sound-credit{font-size:.7rem;line-height:1.38}
+  .setting-row.res-row{flex-direction:column;align-items:stretch;gap:.4rem}
+  .res-choice{display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem}
+  .res-choice button{min-height:2rem;padding:.22rem .15rem;border-radius:.55rem;border:1px solid #ffffff44;background:rgba(255,255,255,.08);color:#fff;font-weight:700;font-size:.8rem;white-space:nowrap}
+  .res-choice button.active{background:#0369a1;border-color:#7dd3fc}
+  .res-note b{color:#e0f2fe;font-variant-numeric:tabular-nums}
+  @media (pointer:coarse){
+    .setting-row.res-row,.res-note{display:none}
+  }
+  @media (max-width:1150px){
+    .bridge-status{font-size:.72rem;padding:.05rem .42rem;gap:.3rem}
+    .bridge-status .bridge-full{display:none}
+    .bridge-status .bridge-short{display:inline}
+  }
+  /* ===== Tájoláshoz igazodó elrendezés (Béta 1.23) =====
+     Fekvő telefonon és tableten, valamint álló tableten a játék
+     pontosan egy képernyőmagasságot tölt ki: vékony felső sáv,
+     csatatér, alatta kompakt kártyadokk, átfedés és görgetés
+     nélkül. A dokk magassága rögzített (--dock-h), a csatatér a
+     maradék helyet kapja, ezért elfordításkor minden azonnal a
+     helyére kerül, játék közben is. A leírások a játék alatt
+     továbbra is elérhetők görgetéssel. */
+  @media (orientation:landscape) and (max-height:900px),
+         (orientation:landscape) and (pointer:coarse) and (max-height:1150px),
+         (orientation:portrait) and (pointer:coarse) and (min-width:600px){
+    body{--dock-h:11.15rem}
+    body.cards-collapsed{--dock-h:5.25rem}
+    body.menu-open,body.result-open,body.upgrade-open{--dock-h:8.65rem}
+    body.menu-open.cards-collapsed,body.result-open.cards-collapsed,body.upgrade-open.cards-collapsed{--dock-h:2.75rem}
+    .topbar{height:2.4rem;padding:.25rem max(.6rem,env(safe-area-inset-right,0px)) .25rem max(.6rem,env(safe-area-inset-left,0px));flex-wrap:nowrap;overflow:hidden;gap:.35rem}
+    .topbar .btn{min-height:1.9rem;padding:.18rem .6rem;font-size:.88rem;white-space:nowrap;flex:0 1 auto}
+    .stage{width:min(77.5rem,100%)}
+    .arena-wrap{height:calc(100dvh - 2.4rem - var(--dock-h) - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));min-height:0}
+    canvas#arena{height:100%}
+    .dock-sticky{position:static}
+    .control-bar{height:2.5rem;padding:.3rem max(.6rem,env(safe-area-inset-right,0px)) .15rem max(.6rem,env(safe-area-inset-left,0px));align-items:center}
+    .tool-pill{min-height:2rem;padding:.22rem .65rem;font-size:.85rem}
+    .zoom-controls button{width:2.1rem;height:2.1rem;font-size:1rem}
+    .zoom-controls #zoomReset{width:2.9rem;font-size:.78rem}
+    .settings-panel,.stats-panel{max-height:calc(100dvh - 13rem);overflow-y:auto}
+    .dock{padding:.3rem max(.6rem,env(safe-area-inset-right,0px)) calc(.4rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) max(.6rem,env(safe-area-inset-left,0px))}
+    .dock-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,42%);grid-template-rows:2.05rem 5.9rem;column-gap:1rem;align-items:center}
+    body.cards-collapsed .dock-inner{grid-template-rows:2.05rem 0}
+    .hand-head{grid-column:1;grid-row:1;min-width:0}
+    .hand-head h2{display:block;font-size:.95rem}
+    .next-chip{font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+    .cards-toggle{flex:none;min-height:1.8rem;font-size:.8rem;padding:.12rem .55rem}
+    .mana-wrap{grid-column:2;grid-row:1;margin:0;min-width:0}
+    .mana-head{font-size:.88rem;gap:.5rem;align-items:center}
+    .mana-label{flex-wrap:nowrap;min-width:0}
+    .bridge-status{min-width:0;overflow:hidden}
+    .bridge-status .bridge-full{display:none}
+    .bridge-status .bridge-short{display:inline;overflow:hidden;text-overflow:ellipsis}
+    .mana-head .val{flex:none;white-space:nowrap}
+    .mana-bar{height:.6rem;margin-top:.14rem}
+    .hand{grid-column:1/-1;grid-row:2;height:5.9rem;max-width:none;margin:0;padding:.55rem .35rem .25rem;gap:.45rem}
+    /* Vízszintes kártya: balra a kép, jobbra név és két oszlopos
+       statisztika, így a kártyasáv alacsony marad és a csatatér
+       kapja a magasságot. */
+    .gcard{display:grid;grid-template-columns:minmax(3.4rem,22%) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:.45rem;row-gap:.08rem;flex:1 0 calc((100% - 1.35rem)/4);min-width:0;padding:.3rem .4rem;border-radius:.6rem}
+    .gcard .art{grid-row:1/3;height:100%;min-height:3.1rem;border-radius:.45rem}
+    .gcard .nm{flex:none;font-size:.8rem;line-height:1.12;min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .gcard .stats{display:grid;grid-template-columns:1fr 1fr;column-gap:.65rem;font-size:.64rem;line-height:1.28;letter-spacing:0}
+    .gcard .stats .s-cal{display:none}
+    .gcard .role{display:none}
+    .gcard .cost{width:1.45rem;height:1.45rem;font-size:.82rem;top:-.4rem;left:-.3rem}
+    .gcard .limit-badge{font-size:.62rem;padding:.02rem .32rem;top:-.4rem;right:-.2rem}
+    .hint{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + .25rem);width:max-content;max-width:min(36rem,46vw);margin:0;padding:.26rem .75rem;border-radius:.8rem;background:rgba(10,15,20,.88);border:1px solid #ffffff2e;color:#dbe4ec;font-size:.8rem;line-height:1.28;text-align:center;pointer-events:none;z-index:6}
+    body.cards-collapsed .hint{display:block}
+    body.menu-open .hint,body.result-open .hint,body.upgrade-open .hint{display:none}
+    .hud-top{padding:.4rem max(.6rem,env(safe-area-inset-right,0px)) .4rem max(.6rem,env(safe-area-inset-left,0px));gap:.45rem}
+    .basechip{padding:.28rem .55rem}
+    .basechip .who{font-size:.88rem}
+    .clock{font-size:1.12rem;padding:.22rem .6rem}
+    .mp-panel{width:min(44rem,100%)}
+    .tutorial-panel{width:min(30rem,94%)}
+    .unit-card,.unit-card.many-guns,.unit-card.tower{width:min(22rem,94%)}
+    #menuOverlay{gap:.42rem;padding:.6rem .8rem .8rem}
+    .below{padding-bottom:2.5rem}
+    .detail{scroll-margin-bottom:1rem}
+  }
+  @media (orientation:landscape) and (max-width:1050px),
+         (orientation:portrait) and (pointer:coarse) and (max-width:1050px){
+    .topbar .mode-label,.topbar .spacer{display:none}
+  }
+  @media (orientation:portrait) and (pointer:coarse) and (min-width:600px) and (max-width:760px){
+    .topbar .btn{font-size:.74rem;padding:.15rem .35rem}
+  }
+  /* Fekvő telefon (alacsony képernyő): a kártyák oldalsó panelbe
+     kerülnek, így a csatatér magas és közel 3:2 arányú marad,
+     nem vékony sáv a dokk fölött. A panel szükség esetén belül
+     görgethető, a csatatér sosem takaródik ki. */
+  @media (orientation:landscape) and (max-height:520px){
+    .stage{display:grid;grid-template-columns:minmax(0,1fr) clamp(18.5rem,40vw,23rem);grid-template-rows:calc(100dvh - 2.4rem) auto;width:min(77.5rem,100%)}
+    .arena-wrap{grid-column:1;grid-row:1;height:auto;min-height:0}
+    .dock-sticky{grid-column:2;grid-row:1;height:100%;overflow-y:auto;overscroll-behavior:contain;background:#141a21;border-left:1px solid var(--line)}
+    .below{grid-column:1/-1;grid-row:2}
+    .topbar .btn{font-size:.8rem;padding:.15rem .48rem}
+    .control-bar{height:auto;min-height:2.2rem;flex-wrap:nowrap;gap:.3rem;padding:.3rem max(.45rem,env(safe-area-inset-right,0px)) .16rem .45rem}
+    .tool-pill{min-height:1.9rem;padding:.18rem .42rem;font-size:.72rem;white-space:nowrap}
+    .gear-btn{gap:.28rem}
+    .gear-btn svg{width:14px;height:14px}
+    .zoom-controls{gap:.22rem;flex:none}
+    .zoom-controls button{width:1.85rem;height:1.85rem;font-size:.92rem}
+    .zoom-controls #zoomReset{width:2.4rem;font-size:.72rem}
+    /* A Beállítások és Statisztika panel a panel tetejéről nyílva
+       felfelé kilógna a képernyőről: ilyenkor rögzített helyen,
+       a jobb felső sarokban jelenik meg, belül görgethetően. */
+    .settings-panel,.stats-panel{position:fixed;left:auto;right:max(.5rem,env(safe-area-inset-right,0px));top:2.9rem;bottom:auto;z-index:40;width:min(17.5rem,92vw);max-height:calc(100dvh - 3.4rem);overflow-y:auto;padding:.5rem .7rem .6rem}
+    .setting-row{min-height:2.25rem;font-size:.92rem;padding:.32rem .1rem}
+    .dock{padding:.32rem max(.5rem,env(safe-area-inset-right,0px)) calc(.4rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) .5rem}
+    .dock-inner{display:flex;flex-direction:column;gap:.32rem}
+    body.cards-collapsed .dock-inner{grid-template-rows:none}
+    .hand-head{width:100%}
+    .hand-head h2{display:none}
+    .next-chip{flex:1 1 auto;font-size:.78rem}
+    .mana-wrap{width:100%}
+    .mana-head{font-size:.8rem}
+    .hand{display:grid;grid-template-columns:1fr 1fr;gap:.42rem;height:auto;overflow:visible;padding:.5rem .25rem .2rem;width:100%}
+    .gcard{display:flex;flex-direction:column;gap:.08rem;min-width:0;padding:.24rem .32rem .28rem}
+    .gcard .art{height:1.35rem;min-height:0;width:100%;flex:none}
+    .gcard .nm{font-size:.7rem}
+    .gcard .stats{font-size:.58rem;line-height:1.16;column-gap:.5rem}
+    .gcard .cost{width:1.3rem;height:1.3rem;font-size:.74rem;top:-.35rem;left:-.25rem}
+    .hint{position:static;transform:none;width:auto;max-width:none;margin:.15rem 0 0;padding:.3rem .55rem;font-size:.74rem}
+    body.cards-collapsed .hint{display:block}
+    /* Szűk csatatér-HUD, mint álló telefonon: a nevek és az óra
+       saját oszlopukban maradnak, átfedés nélkül. */
+    .hud-top{padding:.3rem .4rem;gap:.3rem;grid-template-columns:minmax(0,.8fr) auto minmax(0,1.2fr)}
+    .basechip{padding:.2rem .36rem;border-radius:.5rem;max-width:100%}
+    .basechip.right{justify-self:stretch}
+    .basechip .who{font-size:clamp(.6rem,1.9vw,.76rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .basechip .who small{font-size:.64rem}
+    #playerTowerLabel,#enemyTowerLabel,.tower-dash{display:none}
+    .hpbar{height:.4rem;margin-top:.15rem}
+    .clock{font-size:.98rem;padding:.14rem .42rem;border-radius:.5rem;min-width:4.7rem;max-width:10rem}
+    .clock small{display:none}
+    .clock small.kills{display:block;font-size:.6rem;line-height:1.15;white-space:nowrap}
+    .clock small.match-info{display:block;font-size:.6rem;letter-spacing:0;line-height:1.2;white-space:normal}
+    .fps-meter{top:3.7rem;left:.45rem}
+    .weather-chip{top:3.7rem}
+    .survival-hud{left:.4rem;top:3.7rem;padding:.34rem .5rem;max-width:72%}
+    .survival-hud .sv-title{font-size:.88rem}
+    .survival-hud .sv-line{font-size:.76rem}
+    .survival-hud .sv-start{min-height:2rem;font-size:.85rem;padding:.25rem .5rem}
+    /* Menük és panelek az alacsony csatatérhez igazítva. */
+    #menuOverlay{gap:.34rem;padding:.45rem .6rem .6rem}
+    #menuOverlay h1{font-size:1.35rem}
+    #menuOverlay .version-tag{font-size:.8rem;padding:.1rem .65rem}
+    #cardCountIntro{display:none}
+    #menuOverlay .menu-note.mp-menu-note{display:none}
+    #menuOverlay .bridge-bonus-note{font-size:.8rem;padding:.32rem .55rem;max-width:96%}
+    #menuOverlay .big-btn{font-size:.9rem;padding:.42rem .75rem}
+    #menuOverlay .diff-row{font-size:.88rem;gap:.32rem}
+    #menuOverlay .diff-row .btn{padding:.26rem .55rem;font-size:.86rem;min-height:2rem}
+    .overlay{gap:.42rem;padding:.55rem}
+    .overlay h1{font-size:1.4rem}
+    .overlay p{font-size:.88rem}
+    .mp-grid{grid-template-columns:1fr}
+    .mp-panel{padding:.6rem .65rem .8rem}
+    #upgradeOverlay{gap:.4rem;padding:.5rem .5rem calc(.5rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #upgradeOverlay h1{font-size:1.25rem}
+    #upgradeOverlay p{font-size:.85rem}
+    #upgradeOverlay .upgrade-grid{gap:.45rem;width:100%}
+    .upgrade-card{min-height:0;padding:.48rem .55rem;gap:.15rem}
+    .upgrade-card .uc-title{font-size:.96rem}
+    .upgrade-card .uc-desc{font-size:.8rem;line-height:1.3}
+    .upgrade-card .uc-vis{font-size:.76rem}
+    #resultOverlay{padding:.5rem .6rem calc(.5rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #resultOverlay h1{font-size:1.4rem}
+    .result-stats{font-size:.85rem;padding:.42rem .7rem .5rem}
+    .tutorial-panel{bottom:.4rem;padding:.55rem .7rem}
+    .tutorial-panel h2{font-size:1rem}
+    .tutorial-panel p{font-size:.88rem;line-height:1.35;margin-bottom:.5rem}
+    .pause-panel{padding:.8rem .9rem .9rem}
+    .pause-panel h1{font-size:1.45rem}
+    .pause-btn{min-height:2.7rem;font-size:1.02rem;margin-top:.45rem}
+  }
+  @media (orientation:landscape) and (max-width:720px){
+    .topbar .btn{font-size:.72rem;padding:.14rem .34rem}
+  }
+  /* Nagy kijelző (4K, 8K 1-es DPR-rel): a játék és a felület
+     arányosan nő a kijelzővel, a belső felbontás natív marad,
+     nem kicsi, középre zárt ablakban fut. */
+  @media (min-width:2200px){html{font-size:20px}}
+  @media (min-width:3000px){html{font-size:24px}}
+  @media (min-width:5000px){html{font-size:32px}}
 </style>
 </head>
 <body class="menu-open hp-off reload-off">
@@ -647,7 +841,7 @@
            Minden patch +0,01 (0.51, 0.52, ...), kivéve ha új tank
            kerül be, akkor +0,1 (például 0.5 után 0.6, a százados
            rész nullázódik). Minden módosításnál itt kell emelni. -->
-      <div class="version-tag" id="versionTag">Béta: 1.22</div>
+      <div class="version-tag" id="versionTag">Béta: 1.23</div>
       <p id="cardCountIntro">A saját 3D modelleid kártyaként kerülnek a csatatérre. Minden játékosnak egy hatalmas beton Flakturmja van. Törd át a három széles acélhíd valamelyikén, és rombold le az ellenség tornyát.</p>
       <p class="bridge-bonus-note"><b>Hídbónusz:</b> ha a három hídból legalább kettőt a csapatod tart, <b>+30% mana regenerációt</b> kaptok. Ugyanez az ellenségre is vonatkozik. Túlélő módban nincs hídbónusz.</p>
       <div class="row">
@@ -837,6 +1031,10 @@
           <div class="setting-row" role="group" aria-label="FPS lock csatában"><span>FPS lock (csata)</span><span class="fps-choice" id="fpsChoice">
             <button type="button" data-fps="30">30</button><button type="button" data-fps="60" class="active">60</button><button type="button" data-fps="90">90</button><button type="button" data-fps="120">120</button>
           </span></div>
+          <div class="setting-row res-row" role="group" aria-label="Belső renderfelbontás"><span>Renderfelbontás (PC)</span><span class="res-choice" id="resChoice">
+            <button type="button" data-res="auto" class="active">Automatikus</button><button type="button" data-res="1280x720">1280×720</button><button type="button" data-res="1600x900">1600×900</button><button type="button" data-res="1920x1080">1920×1080</button><button type="button" data-res="2560x1440">2560×1440</button><button type="button" data-res="3840x2160">3840×2160</button><button type="button" data-res="7680x4320">7680×4320</button>
+          </span></div>
+          <div class="sound-credit res-note">Automatikus: natív felbontás a kijelzőhöz igazodva, akár 8K monitoron is. A választott méret plafon: a vászon képarányát megtartva illeszkedik bele, a kijelzőnél nagyobb választás natív felbontáson fut, torzítás nélkül. A választás mentődik és azonnal alkalmazódik. Jelenlegi belső felbontás: <b id="resActual">-</b></div>
           <div class="sound-credit">A menü mindig 30 FPS lockkal fut, a választott FPS lock csak csatára vonatkozik.</div>
           <div class="sound-credit">Lövés-, lepattanás-, páncéltalálat- és motorhangok: <a href="https://freesound.org/people/qubodup/sounds/239135/" target="_blank" rel="noopener">qubodup</a>, <a href="https://freesound.org/people/cedarstudios/sounds/148840/" target="_blank" rel="noopener">cedarstudios</a>, <a href="https://freesound.org/people/Anthousai/sounds/406493/" target="_blank" rel="noopener">Anthousai</a>, <a href="https://freesound.org/people/newagesoup/sounds/337838/" target="_blank" rel="noopener">newagesoup</a> és <a href="https://freesound.org/people/ReadeOnly/sounds/186934/" target="_blank" rel="noopener">ReadeOnly</a> valódi felvételei, CC0 licenc, űrméret és távolság szerint keverve.</div>
         </div>
@@ -880,6 +1078,7 @@
       <ul>
         <li><b>Túlélő mód:</b> 15 hullám érkezik a három hídon át a saját Flakturmod ellen, egyre erősebb összeállításban, az 5., 10. és 15. hullámban boss kísérettel, a végén Landkreuzer P. 1000 Ratte. Nincs ellenséges Flakturm: a saját tornyod és a négy kártyád védi a hidakat, a mobil tankjaid a hídfők előtt formációban, térközökkel állnak fel és homlokkal várják az ellenséget. Alap mana regen mellett minden kilövésért és minden kivédett hullámért manajutalmat kapsz, de a mana szűkös: nem lehet tankokkal elárasztani a pályát. Hullámok között szünetben három Flakturm-fejlesztés közül választhatsz egyet: páncéllemezek és több HP, nagyobb saroklövegek 88 mm-ről 105, majd 128 mm-re, nagyobb fő löveg, hosszabb lőtáv, gyorsabb mana regen vagy javítás. A fejlesztés a modellen is látszik. Ha a Flakturmod elesik, vége a játéknak; ha mind a 15 hullámot kivéded, győztél. A nehézség az ellenségek számát és erejét, a pálya a festést és a terepet adja.</li>
         <li><b>Multiplayer:</b> a Multiplayer gombbal lobbyt hozhatsz létre (host) vagy 6 karakteres kóddal csatlakozhatsz egy meglévő lobbyhoz, telefonról, tabletről és gépről is. Formátum 1 vs 1 vagy 2 vs 2, minden felállásban: játékos játékos ellen, két játékos két bot ellen, két játékos egy játékos és egy bot ellen, az üres helyeket bot töltheti be. A pályát és a bot nehézségét a host választja, a vendégek Kész jelzése után a host indítja a meccset. A csatlakozáshoz internet kell, mert két külön eszköz csak egy ingyenes internetes közvetítő (PeerJS felhő, tartalékként nyilvános MQTT brókerek) segítségével találja meg egymást a rövid kódból. Saját szerver és fizetés nem kell: a meccset a host gépe futtatja, a vendégek kártyalerakás-parancsot küldenek, a host állapotot sugároz vissza. Ha minden közvetítő kiesik, a lobby alján manuális kapcsolatcsere is van meghívó és válasz kóddal, ez azonos helyi hálózaton internet nélkül is működhet. Ha egy vendég meccs közben kiesik, a helyét bot veszi át. Ha a host lép ki, a meccs véget ér. Az offline módok (1 vs 1, 2 vs 2, Túlélő) továbbra is internet és külső könyvtár nélkül működnek.</li>
+        <li><b>Tájolás és felbontás:</b> telefonon és tableten a játék automatikusan igazodik álló és fekvő nézethez, elfordításkor játék közben is: fekvő telefonon a kártyák oldalsó panelbe kerülnek, tableten a csatatér és a kártyasáv együtt pontosan egy képernyőre fér, átfedés nélkül. PC-n a Beállításokban belső renderfelbontás is választható (Automatikus, 1280×720, 1600×900, 1920×1080, 2560×1440, 3840×2160, 7680×4320): az Automatikus natív felbontást ad a kijelzőhöz igazodva, akár 8K monitoron is, a kijelzőnél nagyobb választás natív felbontáson fut torzítás nélkül, a választás mentődik és játék közben is azonnal alkalmazódik.</li>
         <li>Válassz kártyát a kezedből, majd koppints vagy kattints a saját (bal oldali, zöldessárgával jelölt) lerakási zónádra. Ha a zónán kívülre kattintasz, az egység akkor is lerakódik: a kattintásoddal egy vonalban, a zóna legközelebbi pontjára kerül, tehát például a híd felé túl messzire kattintva a zóna elejére, ugyanabba a sávba, oldalra kikattintva pedig a zóna oldalélére. Egységet nem rakhatsz másik egységbe: köztük mindig kell egy kis távolság, a botokra is ez vonatkozik. A zóna széles, és a hídhoz közelebb ér, így a Flak ágyúk előrébb téve a hidat és a túlpart elejét is fedezik, a tankok pedig hamarabb érnek a hídhoz. Védelmi lövegből (Flakzwilling 40, Flak 40, Flak 41) korlát nélkül, bármennyi lehet egyszerre lent, a botokra is ez vonatkozik. Önjáró lövegből (Conqueror GC, T92 HMC, Bat.-Châtillon 155 58) játékosonként legfeljebb 3 lehet egyszerre lent, a botokra is ez vonatkozik. A kártyasáv kompakt és áttetsző, a Kártyák gombbal összecsukható, hogy a csatatérből minél több látszódjon; mobilon a csatatér a képernyő nagy részét kitölti.</li>
         <li>Az önjáró lövegek (arty) hátul maradnak, nem mennek előre a híd felé, és indirekt ívben az egész pályát belövik igazi tüzérségi gránáttal. A becsapódás nagy robbanással területre sebez: a közeli ellenségek mind sebződnek, távolság szerint csökkenő mértékben, a földön pedig megperzselt kráter marad, ami lassan elhalványul. A Conqueror GC 234 mm-es tarackja átlag 1000-et, a T92 HMC 240 mm-es tarackja átlag 1100-at sebez, de az újratöltésük hosszú (46, illetve 49 másodperc). A francia Bat.-Châtillon 155 58 táras: 3 lövedék van a tárában, lövedékenként átlag 680-at sebez, táron belül 10 másodpercenként lő, a kiürült tár újratöltése 52 másodperc, tornya körbefordul és gyors. Mindhárom páncélja vékony, és menet közben nem lőnek. Nem mozgásképtelenek: újratöltés közben tolatva hátrafelé mozognak a saját térfél hátulja felé, a löveget az ellenség felé tartva, így távolságot tartanak, és nem várják meg álló helyzetben, amíg a közeledő ellenség lőtávon belülre ér és kilövi őket. Mindig a pálya leghátsó sávjában, egymástól elszórva állnak be biztonságban, nem torlódnak egymás mellé: lerakás után is először oda állnak be, és ellenség nélkül is ott maradnak, a lerakási pontra nem mennek vissza előre. Ha hátrafelé menekülve betöltenek, nem pazarolják el a töltött időt a hátramenetre: 1,5 másodpercre megállnak, és csak ezután lőnek (közeledő ellenségre elsőként), lövés után pedig újabb 1,5 másodpercet állva várnak, mielőtt újra elindulnának: utána az újratöltés alatt folytatják a hátramenetet és újra távolságot tartanak, fenyegetéskor pedig oldalra térnek ki a közeledő ellenség elől. Oldalra mozgáskor az egész testük oldalra fordul és úgy haladnak, tolatáskor pedig a testük a menetirány vonalába fordul: a lánctalpuk egy vonalban van a haladás irányával, az elejük az ellenség felé néz, és úgy tolatnak hátra, sosem féloldalasan vagy oldalra csúszva. A Flakturmot sosem lövik, és a szórás sem sebzi a tornyot, akkor sem, ha közvetlenül mellette álló ellenségre csapódik be a lövedék: a tornyot csak a tankok és a Flak ágyúk tudják lerombolni.</li>
         <li>Minden játékosnak pontosan egy Flakturmja van: hatalmas, második világháborús beton légvédelmi torony, mint a bécsiek. 1 vs 1-ben egy-egy, 2 vs 2-ben mind a négy játékosnak egy-egy. A győzelemhez az ellenség összes Flakturmját le kell rombolni 1 órán (60 percen) belül, az óra 60:00-ról számol vissza.</li>
@@ -13727,6 +13926,50 @@ function applyWeatherVisuals(){
     }else chip.hidden=true;
   }
 }
+/* Multiplayer szinkron (Béta 1.23): a pályaeseményt csak a host
+   sorsolja és időzíti. A host minden snapshotban elküldi a típust,
+   az eltelt és hátralévő időt meg a hatás erősségét (intensity),
+   a vendég ebből állítja be ugyanazt az állapotot. A jelzés (chip
+   és toast), a vizuális réteg, a köd és sötétítés, valamint a
+   lőtáv- és sebességtényező mind ebből az állapotból származik,
+   így vendégnél is egyezik a hosttal. Két snapshot között a
+   vendég helyi órája továbbviszi az eseményt, de újat nem indít
+   és nem is zár le: a következő snapshot mindig felülírja a host
+   pontos értékeivel. */
+function weatherSnapshot(){
+  const r3=v=>Math.round(v*1000)/1000;
+  if(!weather.type)return{type:null,t:0,dur:0,left:0,intensity:0};
+  return{type:weather.type,t:r3(weather.t),dur:r3(weather.dur),
+    left:r3(Math.max(0,weather.dur-weather.t)),intensity:r3(weather.intensity)};
+}
+function applyWeatherSnapshot(w){
+  if(!w||typeof w!=='object')return false;
+  const type=w.type===null||w.type===undefined?null:w.type;
+  if(type!==null&&!WEATHER_DEFS[type])return false;
+  const num=v=>typeof v==='number'&&isFinite(v)?v:0;
+  const prev=weather.type;
+  if(type){
+    const t=Math.max(0,num(w.t)),left=Math.max(0,num(w.left));
+    weather.type=type;weather.t=t;
+    weather.dur=left>0||t>0?t+left:Math.max(0,num(w.dur));
+    weather.intensity=clamp(num(w.intensity),0,1);
+    weather.lastType=type;
+  }else{
+    weather.type=null;weather.t=0;weather.dur=0;weather.intensity=0;
+  }
+  weather.nextAt=Infinity; /* vendégnél nincs saját sorsolás */
+  if(prev!==type){
+    if(type){const d=WEATHER_DEFS[type];showToast('Pályaesemény: '+d.name+' - '+d.effect)}
+    else showToast('Pályaesemény vége: '+WEATHER_DEFS[prev].name);
+  }
+  applyWeatherVisuals();
+  return true;
+}
+function tickGuestWeather(dt){
+  if(!weather.type||!S||!S.running||S.paused||S.over)return;
+  weather.t=Math.min(weather.dur,weather.t+dt);
+  weather.intensity=clamp(Math.min(1,weather.t/5,(weather.dur-weather.t)/5),0,1);
+}
 const isArty=u=>!!(u.card&&u.card.artillery);
 const artyElevRad=(dist,card)=>clamp((30+Math.min(dist,220)*.09)*Math.PI/180,0,(card.gunElev||45)*Math.PI/180);
 function artyTarget(u){
@@ -16167,22 +16410,75 @@ function updatePuffs(dt){
 /* ================= Kamera és render ================= */
 let camEye=[0,43,58],camTarget=[0,0,-1],camFov=42,camNear=6,parallax=0,parallaxTarget=0;
 let camZoom=1.18,camPanX=0,camPanZ=0; /* alapból közelebb, két ujjal tovább zoomolható */
-/* Finom dinamikus felbontás, képminőség elsőbbséggel: csak 85-100%
-   között mozog, egyszerre legfeljebb 2,5 százalékpontot, hosszú
-   hiszterézissel. A vászon átméretezése önmagában is egy képkockányi
-   villanás, a fehér havon pedig az újramintázás is szikrázik, ezért
-   csak tartósan lassú futásnál lép le, és csak hosszú gyors szakasz
-   után lép vissza. Egy-egy hosszabb képkocka (robbanás, értesítés,
+/* Finom dinamikus felbontás csak érintőképernyőn (telefon, tablet),
+   képminőség elsőbbséggel: csak 85-100% között mozog, egyszerre
+   legfeljebb 2,5 százalékpontot, hosszú hiszterézissel. PC-n nincs
+   dinamikus csökkentés: az Automatikus pontosan natív, a fix
+   választás pontosan a választott plafonhoz igazodik. A vászon
+   átméretezése önmagában is egy képkockányi villanás, a fehér havon
+   pedig az újramintázás is szikrázik, ezért érintőképernyőn is csak
+   tartósan lassú futásnál lép le, és csak hosszú gyors szakasz után
+   lép vissza. Egy-egy hosszabb képkocka (robbanás, értesítés,
    lapváltás) sosem vált át. */
 let renderScale=1,frameEma=16.7,lastScaleChange=0;
+/* Belső renderfelbontás (Robi, Béta 1.23): alapból Automatikus,
+   vagyis natív, a kijelző képpontjaihoz igazodva, PC-n akár 8K
+   monitoron is, felső korlát nélkül. PC-n a Beállításokban fix
+   felbontás is választható: a vászon belső képpontjai ilyenkor
+   a választott mérethez igazodnak, de sosem lépik túl a natív
+   méretet és sosem torzulnak, mert a skálázás minden irányban
+   azonos, a képarány a vászon képaránya marad. A felület mérete,
+   a kamera és az egér/érintés koordinátái (CSS képpontban
+   számolódnak) ettől függetlenek. A választás ezen az eszközön
+   mentődik, és a gombnyomás pillanatában, játék közben is azonnal
+   átírja a vászon belső képpontméretét (canvas.width/height),
+   nem csak mentődik. PC-n sem dinamikus, sem szoftveres GL miatti
+   csökkentés nem írja felül. Telefonon és tableten a választó nem
+   jelenik meg, ott az automatikus, tájoláshoz igazodó felbontás
+   fut, 1,5-ös DPR plafonnal a teljesítményért. */
+const RES_CHOICES=['auto','1280x720','1600x900','1920x1080','2560x1440','3840x2160','7680x4320'];
+let renderResChoice='auto';
+try{
+  const saved=localStorage.getItem('ttd-render-resolution');
+  if(RES_CHOICES.includes(saved))renderResChoice=saved;
+}catch(e){/* tároló nélkül Automatikus marad */}
+function setRenderResChoice(choice){
+  if(!RES_CHOICES.includes(choice))choice='auto';
+  renderResChoice=choice;
+  renderScale=1;frameEma=16.7;lastScaleChange=performance.now();
+  try{localStorage.setItem('ttd-render-resolution',choice)}catch(e){}
+  resize();
+}
+let resActualText='';
 function resize(){
   const r=cv.getBoundingClientRect();
-  const dpr=Math.min(window.devicePixelRatio||1,isSoftwareGL?.65:coarse?1.5:1.75)*renderScale; /* telefonon 1,5-es plafon: kb. 27%-kal kevesebb képpont, mint 1,75-nél */
-  const w=Math.max(2,Math.round(r.width*dpr)),h=Math.max(2,Math.round(r.height*dpr));
+  if(r.width<2||r.height<2)return;
+  const nativeDpr=window.devicePixelRatio||1;
+  let scale;
+  if(renderResChoice!=='auto'&&!coarse){
+    const parts=renderResChoice.split('x');
+    /* A választott felbontás a belső képpontok plafonja mindkét
+       irányban, a natív méretet sosem lépjük túl. */
+    scale=Math.min(Number(parts[0])/r.width,Number(parts[1])/r.height,nativeDpr);
+  }else if(coarse)scale=Math.min(nativeDpr,1.5)*renderScale; /* telefonon/tableten 1,5-es plafon: kb. 27%-kal kevesebb képpont, mint 1,75-nél */
+  else scale=nativeDpr; /* PC Automatikus: pontosan natív, akár 8K kijelzőn is, dinamikus csökkentés nélkül */
+  if(isSoftwareGL&&coarse)scale=Math.min(scale,.65*renderScale); /* szoftveres renderelésnél csak érintőképernyőn alacsonyabb belső felbontás; PC-n a választás dönt */
+  /* A grafikus kártya viewport-korlátját sosem lépjük túl. */
+  const maxDims=gl.getParameter(gl.MAX_VIEWPORT_DIMS);
+  if(maxDims&&maxDims[0]>0)scale=Math.min(scale,maxDims[0]/r.width,maxDims[1]/r.height);
+  scale=Math.max(.1,scale);
+  const w=Math.max(2,Math.round(r.width*scale)),h=Math.max(2,Math.round(r.height*scale));
   if(cv.width!==w)cv.width=w;
   if(cv.height!==h)cv.height=h;
+  const label=cv.width+'×'+cv.height;
+  if(label!==resActualText){
+    resActualText=label;
+    const el=document.getElementById('resActual');
+    if(el)el.textContent=label;
+  }
 }
 function adaptRenderScale(now,dtMs){
+  if(!coarse)return; /* PC-n az Automatikus natív marad, a fix választás sem skálázódik dinamikusan */
   if(dtMs<4||dtMs>120)return; /* egyedi belassulás nem számít */
   frameEma=frameEma*.97+dtMs*.03;
   if(frameEma>30&&renderScale>.85&&now-lastScaleChange>4000){
@@ -16192,6 +16488,46 @@ function adaptRenderScale(now,dtMs){
   }
 }
 window.addEventListener('resize',resize);
+/* DPR-váltás követése: másik, eltérő skálázású monitorra húzva az
+   ablakot a vászon CSS mérete változatlan maradhat, ezért a natív
+   belső felbontást ilyenkor is újra kell számolni. */
+let dprQuery=null;
+function watchDpr(){
+  if(!window.matchMedia)return;
+  dprQuery=window.matchMedia('(resolution: '+(window.devicePixelRatio||1)+'dppx)');
+  const onChange=()=>{resize();watchDpr()};
+  if(dprQuery.addEventListener)dprQuery.addEventListener('change',onChange,{once:true});
+  else if(dprQuery.addListener)dprQuery.addListener(onChange);
+}
+watchDpr();
+/* Tájolásváltás és ablakméret-változás azonnali követése (Béta
+   1.23): a vászon CSS méretét a ResizeObserver figyeli, így
+   elfordításkor, böngészősáv megjelenésekor vagy a kártyasáv
+   összecsukásakor a belső felbontás és a kamera képaránya
+   mindig a tényleges mérethez igazodik, játék közben is. Az
+   orientationchange és a visualViewport események tartalékok
+   olyan böngészőkre, ahol a méret csak késve áll be. Meccs
+   közben elfordítva a nézet visszaugrik a csatatérre, hogy a
+   játék ne a leírásoknál maradjon; menüben nem görgetünk. */
+let resizeQueued=false;
+function queueResize(){
+  if(resizeQueued)return;
+  resizeQueued=true;
+  requestAnimationFrame(()=>{resizeQueued=false;resize()});
+}
+if(window.ResizeObserver)new ResizeObserver(queueResize).observe(cv);
+function onOrientationChange(){
+  queueResize();
+  setTimeout(queueResize,60);
+  setTimeout(()=>{
+    queueResize();
+    if(S&&S.running&&!S.over)window.scrollTo(0,0);
+  },280);
+}
+window.addEventListener('orientationchange',onOrientationChange);
+if(window.visualViewport)window.visualViewport.addEventListener('resize',queueResize);
+if(screen.orientation&&screen.orientation.addEventListener)
+  screen.orientation.addEventListener('change',onOrientationChange);
 function cameraVP(){
   const asp=cv.width/cv.height;
   camZoom=clamp(camZoom,1,15);
@@ -16219,9 +16555,20 @@ function cameraVP(){
      azelőtt landscape magasság 120/sq, hátra 166,5/sq (kb. 35,8
      fok), portréban back=+18, up=+12, camTarget z=-1+camPanZ. */
   const back=asp<1?19:0,up=asp<1?12:0;
+  /* Szélső képarányoknál (Béta 1.23) a kamera alapnézetben
+     hátrébb lép, a nézőszög megtartásával: keskeny álló
+     telefonon így a Flakturmok és a lerakási zóna közeli sávja
+     sem lóg ki oldalt, nagyon széles, alacsony fekvő nézetben
+     pedig a közeli sáv nem vágódik le alul. Zoomoláskor a
+     hátralépés fokozatosan megszűnik, közeli nézetben a kamera
+     ugyanaz, mint eddig. */
+  let fitK=1;
+  if(asp<.78)fitK=clamp(.78/asp,1,1.18);
+  else if(asp>2.1)fitK=clamp(asp/2.1,1,1.35);
+  fitK=1+(fitK-1)*clamp(1.6/camZoom,0,1);
   const px=camZoom<1.35?parallax:0;
   camTarget=[camPanX+px*.4,0,-1+camPanZ];
-  camEye=[camTarget[0]+px,(111+up)/sq,camTarget[2]+(172+back)/sq]; /* 300 hosszú, 130,5 széles pálya, távolabbról indul a kamera, hogy 1x-en kiférjen; 15x-en a tank ugyanakkora, mint a régi pályán 10x-en */
+  camEye=[camTarget[0]+px,(111+up)*fitK/sq,camTarget[2]+(172+back)*fitK/sq]; /* 300 hosszú, 130,5 széles pálya, távolabbról indul a kamera, hogy 1x-en kiférjen; 15x-en a tank ugyanakkora, mint a régi pályán 10x-en */
   /* Közeli vágósík méterekben, zoomhoz igazítva (1x: 66 m, 4,3x: 32 m,
      15x: 17 m): a kamera sosem kerül ennél közelebb semmihez. A talaj
      legközelebbi pontja a kamera alatti pont, az a kamera magassága
@@ -16375,14 +16722,21 @@ function project(VP,x,y,z,rect){
 }
 /* Címke elhelyezése DOM-írás csak változáskor: a pozíció transformmal
    megy (nincs layout), a csíkok és szövegek cache-elt értékkel. */
-function placeTag(ent,p,tagScale,hpPct,reloadPct,rTxt,rColor,hpTxt){
+function placeTag(ent,p,tagScale,hpPct,reloadPct,rTxt,rColor,hpTxt,rectW){
   const st=ent._tagSt||(ent._tagSt={});
   if(!p){
     if(st.disp!=='none'){ent.tag.style.display='none';st.disp='none'}
     return;
   }
   if(st.disp!=='block'){ent.tag.style.display='block';st.disp='block'}
-  const tx=Math.round(p[0]*2)/2,ty=Math.round(p[1]*2)/2;
+  /* A címke az egység felett marad, de keskeny csatatéren (fekvő
+     telefon oldalsó panellel) a szélén álló Flakturm címkéje nem
+     vágódhat le: csak annyit csúszik befelé, amennyi a teljes
+     láthatósághoz kell. */
+  let tx=p[0];
+  if(rectW>140)tx=clamp(tx,54*tagScale,rectW-54*tagScale);
+  tx=Math.round(tx*2)/2;
+  const ty=Math.round(p[1]*2)/2;
   if(st.x!==tx||st.y!==ty||st.sc!==tagScale){
     st.x=tx;st.y=ty;st.sc=tagScale;
     ent.tag.style.transform='translate3d('+tx+'px,'+ty+'px,0) translate(-50%,-100%) scale('+tagScale+')';
@@ -16398,9 +16752,10 @@ function placeTag(ent,p,tagScale,hpPct,reloadPct,rTxt,rColor,hpTxt){
 function updateTags(VP){
   if(!S)return;
   const tagScale=clamp(.72+camZoom*.22,.85,1.35),rect=cv.getBoundingClientRect();
-  /* A címke mindig pontosan a fej fölött marad: nincs a képernyő szélére
-     szorítva. Ha az egység a képernyőn kívülre esik, a címkéje elrejtődik.
-     A vászon méretét képkockánként egyszer kérdezzük le, nem címkénként. */
+  /* A címke a fej fölött marad, csak a csatatér szélén csúszik
+     annyit befelé, hogy ne vágódjon le (Béta 1.23). Ha az egység
+     a képernyőn kívülre esik, a címkéje elrejtődik. A vászon
+     méretét képkockánként egyszer kérdezzük le, nem címkénként. */
   const onScreen=p=>!!p&&p[0]>=0&&p[0]<=rect.width&&p[1]>=0&&p[1]<=rect.height;
   for(const u of S.units){
     const p=project(VP,u.x,GROUND_Y+u.height+.55,u.z,rect);
@@ -16408,7 +16763,7 @@ function updateTags(VP){
     const pips=u.card&&u.card.magazine?' '+'●'.repeat(u.magLeft)+'○'.repeat(u.card.magazine-u.magLeft):u.barrels>1?' '+'●'.repeat(u.barrelsLoaded)+'○'.repeat(u.barrels-u.barrelsLoaded):'';
     placeTag(u,p,tagScale,u.hp/u.maxHp*100,reloadProgress(u),
       u.fireT>0?'Ég!':reloadSecText(u),u.fireT>0?'#fb923c':'',
-      Math.ceil(u.hp)+' HP'+pips);
+      Math.ceil(u.hp)+' HP'+pips,rect.width);
   }
   for(const s of S.structures){
     if(s.dead){if(s.tag)placeTag(s,null);continue}
@@ -16418,7 +16773,7 @@ function updateTags(VP){
     const cornerPips=(s.cornerGuns||[]).map(g=>g.readyBarrels.length&&g.cooldown<=0?'●':'○').join('');
     placeTag(s,p,tagScale,s.hp/s.maxHp*100,reloadProgress(s),
       reloadSecText(s),'',
-      Math.ceil(s.hp)+' HP '+'●'.repeat(s.barrelsLoaded)+'○'.repeat(s.barrels-s.barrelsLoaded)+'|'+cornerPips);
+      Math.ceil(s.hp)+' HP '+'●'.repeat(s.barrelsLoaded)+'○'.repeat(s.barrels-s.barrelsLoaded)+'|'+cornerPips,rect.width);
   }
   for(const f of S.floaters){
     let p=project(VP,f.x,f.y,f.z,rect);
@@ -17441,12 +17796,17 @@ function renderUnitCard(VP,rect){
      belül görgethető, így a Ratte hosszú leírásának az alja is
      elérhető, nem vágódik le. */
   let maxBottom=rect.height-6;
+  /* Csak a csatatérrel ténylegesen átfedő dokk/tipp korlátoz:
+     fekvő telefonon a dokk oldalsó panelben van, az nem takarja
+     a csatatér alját. */
   const dock=document.querySelector('.dock-sticky');
   if(dock){const dr=dock.getBoundingClientRect();
-    if(dr.top>rect.top&&dr.top<rect.bottom)maxBottom=Math.min(maxBottom,dr.top-rect.top-6)}
+    if(dr.top>rect.top&&dr.top<rect.bottom&&dr.left<rect.right&&dr.right>rect.left)
+      maxBottom=Math.min(maxBottom,dr.top-rect.top-6)}
   const hintEl=$('hint');
   if(hintEl&&hintEl.offsetParent!==null){const hr=hintEl.getBoundingClientRect();
-    if(hr.top>rect.top&&hr.top<rect.bottom)maxBottom=Math.min(maxBottom,hr.top-rect.top-6)}
+    if(hr.top>rect.top&&hr.top<rect.bottom&&hr.left<rect.right&&hr.right>rect.left)
+      maxBottom=Math.min(maxBottom,hr.top-rect.top-6)}
   card.style.maxHeight=Math.max(120,maxBottom-12)+'px';
   if(sig!==unitCardSig){
     const keepScroll=card.scrollTop;
@@ -18069,6 +18429,8 @@ function applySettings(){
   if(settings.fpsShow&&fpsMeasured>0)$('fpsMeter').textContent=fpsMeasured+' FPS';
   document.querySelectorAll('#fpsChoice button').forEach(b=>
     b.classList.toggle('active',Number(b.dataset.fps)===settings.fpsLock));
+  document.querySelectorAll('#resChoice button').forEach(b=>
+    b.classList.toggle('active',b.dataset.res===renderResChoice));
   updateEngineSounds(0,true);
 }
 function toggleSetting(key){settings[key]=!settings[key];applySettings()}
@@ -18099,6 +18461,10 @@ $('setEngine').addEventListener('click',()=>{ensureAudio();toggleSetting('engine
 $('setFpsShow').addEventListener('click',()=>{ensureAudio();toggleSetting('fpsShow')});
 document.querySelectorAll('#fpsChoice button').forEach(b=>
   b.addEventListener('click',()=>{ensureAudio();settings.fpsLock=Number(b.dataset.fps);applySettings()}));
+/* Renderfelbontás (PC): azonnal alkalmazódik, játék közben is,
+   és mentődik ezen az eszközön. */
+document.querySelectorAll('#resChoice button').forEach(b=>
+  b.addEventListener('click',()=>{ensureAudio();setRenderResChoice(b.dataset.res);applySettings()}));
 document.addEventListener('click',e=>{
   if(e.target.closest('#pauseOverlay'))return; /* pause menüben a beállítások nem záródnak kattintásra */
   if(!e.target.closest('.arena-tools')){
@@ -19282,6 +19648,7 @@ function mpBuildSnapshot(forSlot){
   const snap={
     t:'snap',time:mpR2(S.time),paused:!!S.paused,over:!!S.over,
     kills:S.kills.slice(),bridges:S.bridges.map(b=>b.owner),
+    weather:weatherSnapshot(), /* pályaesemény: típus, hátralévő idő, erősség */
     mana:S.players.map(p=>mpR2(p.mana)),
     me:me?{hand:me.hand.slice(),deckNext:me.deck[0]}:null,
     units:S.units.filter(u=>!u.dead).map(mpUnitSnapshot),
@@ -19439,6 +19806,7 @@ function mpApplySnapshot(snap){
   S.paused=!!snap.paused;
   $('btnPause').textContent=S.paused?'Szünet (host)':'Szünet';
   if(pauseMenuOpen)refreshPauseMenu();
+  if(snap.weather)applyWeatherSnapshot(snap.weather); /* időjárás és napszak a hosttól */
   if(prevTime<MANA_DOUBLE_AT&&S.time>=MANA_DOUBLE_AT&&mode!=='survival'){
     showToast('2x mana regen! Mostantól dupla ütemben töltődik a mana.');
   }
@@ -19657,6 +20025,7 @@ function mpOrientGuestProj(p){
 /* Vendég képkocka: interpoláció és modellanimáció, szimuláció nélkül. */
 function mpGuestTick(dt){
   if(!S)return;
+  tickGuestWeather(dt); /* pályaesemény helyi órája snapshotok között */
   const blend=1-Math.exp(-dt*12);
   for(const u of S.units){
     u.shotT+=dt;
@@ -20011,7 +20380,7 @@ function frame(now){
     fpsFrames=0;fpsWindowStart=now;
     if(settings.fpsShow)$('fpsMeter').textContent=fpsMeasured+' FPS';
   }
-  if(battle&&settings.fpsLock>=60)adaptRenderScale(now,dtMs); /* 30-as locknál a 33 ms-os képkocka nem lassú futás */
+  if(battle&&coarse&&settings.fpsLock>=60&&renderResChoice==='auto')adaptRenderScale(now,dtMs); /* dinamikus skálázás csak érintőképernyőn; 30-as locknál a 33 ms-os képkocka nem lassú futás; PC-n natív vagy a fix választás fut */
   try{
     parallax+=(parallaxTarget-parallax)*Math.min(1,dt*3);
     /* A rázkódás mindig lecseng, szünetben és meccs vége után is,
