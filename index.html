@@ -152,8 +152,16 @@
   .result-stats .rs-row b{color:#fff;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
   .result-stats .rs-row.total{color:#fff;font-weight:700}
   .overlay .row{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
-  #menuOverlay{gap:.55rem}
-  #menuOverlay p{font-size:.98rem}
+  #menuOverlay{gap:.5rem;justify-content:flex-start;overflow-y:auto;padding-top:.7rem;padding-bottom:1rem}
+  #menuOverlay p{font-size:.95rem}
+  @media (max-height:920px){
+    #menuOverlay{gap:.38rem}
+    #menuOverlay h1{font-size:clamp(1.4rem,4vw,2rem)}
+    #menuOverlay p{font-size:.88rem;line-height:1.3}
+    #menuOverlay .big-btn{font-size:1rem;padding:.48rem 1rem}
+    #menuOverlay .menu-note{display:none}
+    #menuOverlay .menu-note.mp-menu-note{display:block;font-size:.82rem!important}
+  }
   .btn.survival-btn{background:#7c2d12;border-color:#fb923c;color:#fff}
   .btn.survival-btn:hover{border-color:#fbbf24}
   /* Túlélő mód hullám-HUD: hullámszám, hátralévő ellenség, jutalom
@@ -165,6 +173,47 @@
   .survival-hud .sv-line b{color:#fff;font-variant-numeric:tabular-nums}
   .survival-hud .sv-start{margin-top:.35rem;width:100%;background:#7c2d12;border-color:#fb923c;color:#fff}
   .survival-hud .sv-start[hidden]{display:none}
+  /* Multiplayer lobby: kód, helyek, kész állapot, manuális tartalék.
+     A szövegmezőkben kivételesen lehet szöveget kijelölni és
+     beilleszteni, a játék többi felületén továbbra sem. */
+  .btn.mp-btn{background:#164e63;border-color:#22d3ee;color:#fff}
+  .btn.mp-btn:hover{border-color:#67e8f9}
+  #mpOverlay{justify-content:flex-start;overflow-y:auto;z-index:8;background:linear-gradient(180deg,rgba(8,12,16,.72),rgba(8,12,16,.9));padding:.8rem .7rem calc(.8rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .mp-panel{width:min(44rem,96vw);background:rgba(13,19,26,.94);border:1px solid #22d3ee66;border-radius:.9rem;padding:.8rem .9rem 1rem;text-align:left;box-shadow:0 14px 36px #000b}
+  .mp-panel h1{font-size:clamp(1.35rem,4.5vw,2rem);text-align:center}
+  .mp-panel p{font-size:.92rem;max-width:none}
+  .mp-note{color:#cbd5e1;font-weight:600;line-height:1.4;margin:.45rem 0}
+  .mp-note b{color:#67e8f9}
+  .mp-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.6rem}
+  .mp-box{background:rgba(255,255,255,.045);border:1px solid #ffffff24;border-radius:.75rem;padding:.65rem .7rem}
+  .mp-box h2{margin:0 0 .45rem;font-family:"Chakra Petch","Segoe UI",system-ui,sans-serif;font-size:1rem;letter-spacing:.04em;color:var(--gold)}
+  .mp-row{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;margin:.45rem 0}
+  .mp-row label{font-weight:700;color:#dbe4ec}
+  .mp-input,.mp-select,.mp-textarea{background:#0b1118;color:#fff;border:1px solid #475569;border-radius:.55rem;padding:.45rem .6rem;font-family:inherit;font-weight:700;font-size:1rem;-webkit-user-select:text;user-select:text}
+  .mp-input:focus,.mp-select:focus,.mp-textarea:focus{outline:2px solid #22d3ee;border-color:#22d3ee}
+  #mpName{width:min(14rem,60vw)}
+  #mpJoinCode{width:8.5rem;text-transform:uppercase;letter-spacing:.22em;text-align:center;font-family:"Chakra Petch","Segoe UI",system-ui,sans-serif;font-size:1.15rem}
+  .mp-code{font-family:"Chakra Petch","Segoe UI",system-ui,sans-serif;font-size:clamp(1.7rem,7vw,2.5rem);font-weight:700;letter-spacing:.28em;color:#67e8f9;text-align:center;background:#0b1118;border:1px dashed #22d3ee88;border-radius:.7rem;padding:.35rem .2rem .35rem .5rem;margin:.4rem 0}
+  .mp-status{font-weight:700;color:#fde68a;min-height:1.35em;line-height:1.35;margin:.4rem 0}
+  .mp-sig{font-weight:600;color:#94a3b8;font-size:.86rem;line-height:1.35}
+  .mp-slots{display:flex;flex-direction:column;gap:.45rem;margin:.55rem 0}
+  .mp-slot{display:flex;align-items:center;gap:.6rem;background:rgba(255,255,255,.05);border:1px solid #ffffff22;border-radius:.65rem;padding:.45rem .6rem}
+  .mp-dot{width:.95rem;height:.95rem;border-radius:50%;flex:none;border:2px solid #ffffff88}
+  .mp-slot-main{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+  .mp-slot-main b{color:#fff;overflow-wrap:anywhere}
+  .mp-slot-main small{color:#a7b3bf;font-weight:600}
+  .mp-mini{min-height:2rem;padding:.25rem .6rem;font-size:.88rem;flex:none}
+  .mp-textarea{width:100%;min-height:4.2rem;font-size:.78rem;font-weight:600;resize:vertical;word-break:break-all}
+  .mp-manual{margin-top:.7rem;border-top:1px solid #ffffff22;padding-top:.55rem}
+  .mp-manual summary{cursor:pointer;font-weight:700;color:#67e8f9;padding:.3rem 0}
+  .mp-actions{display:flex;gap:.55rem;flex-wrap:wrap;justify-content:center;margin-top:.7rem}
+  .mp-actions .big-btn{flex:1 1 10rem}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+  @media (max-width:640px){
+    .mp-grid{grid-template-columns:1fr}
+    .mp-panel{padding:.65rem .6rem .8rem}
+    .mp-slot{padding:.4rem .45rem}
+  }
   /* Hullámok közötti Flakturm-fejlesztés választása: a játék ilyenkor
      szünetel, három kártya közül egy választható. */
   #upgradeOverlay{justify-content:flex-start;overflow-y:auto;z-index:9;background:linear-gradient(180deg,rgba(8,12,16,.68),rgba(8,12,16,.88));padding:.8rem .7rem calc(.8rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -326,9 +375,9 @@
        felső sáv alatt (legalább 70 százalék, gyakorlatilag az egész),
        a kompakt, áttetsző kártyasáv alul lebeg fölötte, vízszintesen
        görgethető és a Kártyák gombbal összecsukható. */
-    .topbar{gap:.18rem;padding:.3rem .32rem;flex-wrap:nowrap;overflow:hidden}
+    .topbar{gap:.12rem;padding:.3rem .25rem;flex-wrap:nowrap;overflow:hidden}
     .topbar .mode-label,.topbar .spacer{display:none}
-    .topbar .btn{padding:.18rem .34rem;font-size:.72rem;white-space:nowrap;min-height:1.95rem;flex:0 1 auto}
+    .topbar .btn{padding:.16rem .24rem;font-size:.64rem;letter-spacing:-.02em;white-space:nowrap;min-height:1.95rem;flex:0 1 auto}
     canvas#arena{height:calc(100dvh - 2.55rem)}
     /* Mobilon a jobb kártya sem tartalom-szélességű: kitölti a saját
        oszlopát, és sosem lóg át a középső kártyára. A jobb név
@@ -426,6 +475,7 @@
   <button class="btn" id="btn1v1" type="button">1 vs 1</button>
   <button class="btn" id="btn2v2" type="button">2 vs 2</button>
   <button class="btn survival-btn" id="btnSurvival" type="button">Túlélő</button>
+  <button class="btn mp-btn" id="btnMultiplayer" type="button">Multiplayer</button>
   <button class="btn" id="btnPause" type="button">Szünet</button>
   <button class="btn" id="btnSound" type="button">Hang: be</button>
   <button class="btn" id="btnRestart" type="button">Új meccs</button>
@@ -461,12 +511,13 @@
            Minden patch +0,01 (0.51, 0.52, ...), kivéve ha új tank
            kerül be, akkor +0,1 (például 0.5 után 0.6, a százados
            rész nullázódik). Minden módosításnál itt kell emelni. -->
-      <div class="version-tag" id="versionTag">Béta: 1.07</div>
+      <div class="version-tag" id="versionTag">Béta: 1.08</div>
       <p id="cardCountIntro">A saját 3D modelleid kártyaként kerülnek a csatatérre. Minden játékosnak egy hatalmas beton Flakturmja van. Törd át a három széles acélhíd valamelyikén, és rombold le az ellenség tornyát.</p>
       <div class="row">
         <button class="btn primary big-btn" id="start1v1" type="button">1 vs 1 bot ellen</button>
         <button class="btn primary big-btn" id="start2v2" type="button">2 vs 2 bot csapattárssal</button>
         <button class="btn big-btn survival-btn" id="startSurvival" type="button">Túlélő mód - 15 hullám</button>
+        <button class="btn big-btn mp-btn" id="startMultiplayer" type="button">Multiplayer - lobby kóddal</button>
       </div>
       <div class="diff-row">Nehézség:
         <button class="btn diff" data-diff="0" type="button">Könnyű</button>
@@ -481,6 +532,101 @@
       </div>
       <p class="menu-note" style="font-size:.92rem">2 vs 2-ben Nova bot a csapattársad, mindenkinek saját Flakturmja van.</p>
       <p class="menu-note" style="font-size:.92rem">Túlélő módban 15 hullámot kell kivédened a Flakturmoddal és a kártyáiddal. Killért és hullám végén manát kapsz, hullámok között látható Flakturm-fejlesztést választasz. A pálya és a nehézség itt is számít.</p>
+      <p class="menu-note mp-menu-note" style="font-size:.92rem">Multiplayerben rövid lobby kóddal csatlakozhattok egymáshoz 1 vs 1 és 2 vs 2 felállásban, játékos és bot helyekkel is. A csatlakozáshoz internet kell, a meccset a host gépe futtatja. Az offline módok internet nélkül is működnek.</p>
+    </div>
+    <div class="overlay" id="mpOverlay" hidden>
+      <div class="mp-panel" role="group" aria-label="Multiplayer lobby">
+        <h1>Multiplayer</h1>
+        <p class="mp-note">1 vs 1 és 2 vs 2 minden felállásban: játékos játékos ellen, két játékos két bot ellen, vagy két játékos egy játékos és egy bot ellen. Üres helyet bot tölthet be. Telefonról, tabletről és gépről is lehet hostolni és csatlakozni.</p>
+        <p class="mp-note"><b>Fontos:</b> a csatlakozáshoz internet kell, mert két külön eszköz csak egy ingyenes internetes közvetítő segítségével találja meg egymást a rövid kódból. A meccset a host gépe futtatja, közvetlenül a játékosok között, saját szerver és fizetés nem kell. Az offline módok (1 vs 1, 2 vs 2, Túlélő) továbbra is internet nélkül működnek.</p>
+        <div class="mp-row">
+          <label for="mpName">Neved:</label>
+          <input class="mp-input" id="mpName" type="text" maxlength="16" value="Host" autocomplete="off">
+        </div>
+        <div class="mp-grid">
+          <section class="mp-box" id="mpHostSetup">
+            <h2>Hostolás</h2>
+            <div class="mp-row" id="mpFormatRow">
+              <span style="font-weight:700;color:#dbe4ec">Formátum:</span>
+              <button class="btn" id="mpFormat1" type="button">1 vs 1</button>
+              <button class="btn active" id="mpFormat2" type="button">2 vs 2</button>
+            </div>
+            <div class="mp-row">
+              <label for="mpMapSel">Pálya:</label>
+              <select class="mp-select" id="mpMapSel">
+                <option value="mezo">Mező</option>
+                <option value="havas">Havas</option>
+                <option value="sivatag">Sivatag</option>
+                <option value="vulkani">Vulkáni</option>
+              </select>
+              <label for="mpDiffSel">Bot nehézség:</label>
+              <select class="mp-select" id="mpDiffSel">
+                <option value="0">Könnyű</option>
+                <option value="1" selected>Normál</option>
+                <option value="2">Nehéz</option>
+              </select>
+            </div>
+            <button class="btn primary big-btn" id="mpCreateBtn" type="button" style="width:100%">Lobby létrehozása</button>
+            <p class="mp-note">A pályát és a bot nehézséget a host választja, a vendégek a lobbyban látják.</p>
+          </section>
+          <section class="mp-box" id="mpJoinSetup">
+            <h2>Csatlakozás kóddal</h2>
+            <div class="mp-row">
+              <label for="mpJoinCode">Lobby kód:</label>
+              <input class="mp-input" id="mpJoinCode" type="text" maxlength="6" placeholder="ABC234" autocomplete="off" autocapitalize="characters">
+              <button class="btn primary" id="mpJoinBtn" type="button">Csatlakozás</button>
+            </div>
+            <p class="mp-note">Nyisd meg ezt az oldalt (vagy a játék HTML fájlt), írd be a hosttól kapott 6 karakteres kódot, és automatikusan bekerülsz a lobbyba.</p>
+          </section>
+        </div>
+        <section class="mp-box" id="mpLobbyBox" hidden style="margin-top:.7rem">
+          <h2>Lobby</h2>
+          <div class="mp-code" id="mpCodeDisplay">------</div>
+          <div class="mp-row" style="justify-content:center">
+            <button class="btn" id="mpCopyCodeBtn" type="button">Kód másolása</button>
+            <button class="btn" id="mpRegenBtn" type="button">Új kód generálása</button>
+          </div>
+          <div class="mp-sig" id="mpSigStatus"></div>
+          <div class="mp-slots" id="mpSlots"></div>
+          <p class="mp-note" id="mpStartHint"></p>
+          <div class="mp-actions">
+            <button class="btn primary big-btn" id="mpStartBtn" type="button">Meccs indítása</button>
+            <button class="btn primary big-btn" id="mpReadyBtn" type="button">Kész vagyok</button>
+            <button class="btn big-btn" id="mpLeaveBtn" type="button">Kilépés a lobbyból</button>
+          </div>
+        </section>
+        <div class="mp-status" id="mpStatus" role="status"></div>
+        <details class="mp-manual">
+          <summary>Manuális csatlakozás (tartalék, ha a közvetítők nem elérhetők)</summary>
+          <p class="mp-note">Ha minden ingyenes közvetítő kiesik, a kapcsolat kódcserével is felépíthető. A host meghívó kódot készít és elküldi a vendégnek, a vendég válasz kódot készít és visszaküldi, a host beilleszti. Minden vendéghez külön meghívó kell. Azonos helyi hálózaton (például otthoni Wi-Fi) ez internet nélkül is működhet.</p>
+          <div class="mp-grid">
+            <section class="mp-box">
+              <h2>Host: meghívó</h2>
+              <button class="btn" id="mpManualHostBtn" type="button">Meghívó kód készítése</button>
+              <textarea class="mp-textarea" id="mpManualInvite" readonly placeholder="Itt jelenik meg a meghívó kód" aria-label="Meghívó kód"></textarea>
+              <div class="mp-row">
+                <button class="btn" id="mpManualCopyInviteBtn" type="button">Meghívó másolása</button>
+              </div>
+              <label for="mpManualAnswer" style="font-weight:700;color:#dbe4ec">Vendég válasz kódja:</label>
+              <textarea class="mp-textarea" id="mpManualAnswer" placeholder="Illeszd be a vendég válasz kódját" aria-label="Vendég válasz kódja"></textarea>
+              <button class="btn primary" id="mpManualAcceptBtn" type="button">Válasz elfogadása</button>
+            </section>
+            <section class="mp-box">
+              <h2>Vendég: válasz</h2>
+              <label for="mpManualInviteIn" style="font-weight:700;color:#dbe4ec">Host meghívó kódja:</label>
+              <textarea class="mp-textarea" id="mpManualInviteIn" placeholder="Illeszd be a host meghívó kódját" aria-label="Host meghívó kódja"></textarea>
+              <button class="btn" id="mpManualGuestBtn" type="button">Válasz kód készítése</button>
+              <textarea class="mp-textarea" id="mpManualAnswerOut" readonly placeholder="Itt jelenik meg a válasz kód" aria-label="Válasz kód"></textarea>
+              <div class="mp-row">
+                <button class="btn" id="mpManualCopyAnswerBtn" type="button">Válasz másolása</button>
+              </div>
+            </section>
+          </div>
+        </details>
+        <div class="mp-actions">
+          <button class="btn big-btn" id="mpCloseBtn" type="button">Vissza a menübe</button>
+        </div>
+      </div>
     </div>
     <div class="overlay" id="upgradeOverlay" hidden>
       <h1 id="upgradeTitle">Hullám kivédve</h1>
@@ -554,6 +700,7 @@
       <summary>Hogyan kell játszani?</summary>
       <ul>
         <li><b>Túlélő mód:</b> 15 hullám érkezik a három hídon át a saját Flakturmod ellen, egyre erősebb összeállításban, az 5., 10. és 15. hullámban boss kísérettel, a végén Landkreuzer P. 1000 Ratte. Nincs ellenséges Flakturm: a saját tornyod és a négy kártyád védi a hidakat, a mobil tankjaid a hídfőknél állnak fel. Alap mana regen mellett minden kilövésért és minden kivédett hullámért manajutalmat kapsz. Hullámok között szünetben három Flakturm-fejlesztés közül választhatsz egyet: páncéllemezek és több HP, nagyobb saroklövegek 88 mm-ről 105, majd 128 mm-re, nagyobb fő löveg, hosszabb lőtáv, gyorsabb mana regen vagy javítás. A fejlesztés a modellen is látszik. Ha a Flakturmod elesik, vége a játéknak; ha mind a 15 hullámot kivéded, győztél. A nehézség az ellenségek számát és erejét, a pálya a festést és a terepet adja.</li>
+        <li><b>Multiplayer:</b> a Multiplayer gombbal lobbyt hozhatsz létre (host) vagy 6 karakteres kóddal csatlakozhatsz egy meglévő lobbyhoz, telefonról, tabletről és gépről is. Formátum 1 vs 1 vagy 2 vs 2, minden felállásban: játékos játékos ellen, két játékos két bot ellen, két játékos egy játékos és egy bot ellen, az üres helyeket bot töltheti be. A pályát és a bot nehézségét a host választja, a vendégek Kész jelzése után a host indítja a meccset. A csatlakozáshoz internet kell, mert két külön eszköz csak egy ingyenes internetes közvetítő (PeerJS felhő, tartalékként nyilvános MQTT brókerek) segítségével találja meg egymást a rövid kódból. Saját szerver és fizetés nem kell: a meccset a host gépe futtatja, a vendégek kártyalerakás-parancsot küldenek, a host állapotot sugároz vissza. Ha minden közvetítő kiesik, a lobby alján manuális kapcsolatcsere is van meghívó és válasz kóddal, ez azonos helyi hálózaton internet nélkül is működhet. Ha egy vendég meccs közben kiesik, a helyét bot veszi át. Ha a host lép ki, a meccs véget ér. Az offline módok (1 vs 1, 2 vs 2, Túlélő) továbbra is internet és külső könyvtár nélkül működnek.</li>
         <li>Válassz kártyát a kezedből, majd koppints vagy kattints a saját (bal oldali, zöldessárgával jelölt) lerakási zónádra. Ha a zónán kívülre kattintasz, az egység akkor is lerakódik: a kattintásoddal egy vonalban, a zóna legközelebbi pontjára kerül, tehát például a híd felé túl messzire kattintva a zóna elejére, ugyanabba a sávba, oldalra kikattintva pedig a zóna oldalélére. Egységet nem rakhatsz másik egységbe: köztük mindig kell egy kis távolság, a botokra is ez vonatkozik. A zóna széles, és a hídhoz közelebb ér, így a Flak ágyúk előrébb téve a hidat és a túlpart elejét is fedezik, a tankok pedig hamarabb érnek a hídhoz. Védelmi lövegből (Flakzwilling 40, Flak 40, Flak 41) korlát nélkül, bármennyi lehet egyszerre lent, a botokra is ez vonatkozik. Önjáró lövegből (Conqueror GC, T92 HMC, Bat.-Châtillon 155 58) játékosonként legfeljebb 3 lehet egyszerre lent, a botokra is ez vonatkozik. A kártyasáv kompakt és áttetsző, a Kártyák gombbal összecsukható, hogy a csatatérből minél több látszódjon; mobilon a csatatér a képernyő nagy részét kitölti.</li>
         <li>Az önjáró lövegek (arty) hátul maradnak, nem mennek előre a híd felé, és indirekt ívben az egész pályát belövik igazi tüzérségi gránáttal. A becsapódás nagy robbanással területre sebez: a közeli ellenségek mind sebződnek, távolság szerint csökkenő mértékben, a földön pedig megperzselt kráter marad, ami lassan elhalványul. A Conqueror GC 234 mm-es tarackja átlag 1000-et, a T92 HMC 240 mm-es tarackja átlag 1100-at sebez, de az újratöltésük hosszú (46, illetve 49 másodperc). A francia Bat.-Châtillon 155 58 táras: 3 lövedék van a tárában, lövedékenként átlag 680-at sebez, táron belül 10 másodpercenként lő, a kiürült tár újratöltése 52 másodperc, tornya körbefordul és gyors. Mindhárom páncélja vékony, és menet közben nem lőnek. Nem mozgásképtelenek: újratöltés közben tolatva hátrafelé mozognak a saját térfél hátulja felé, a löveget az ellenség felé tartva, így távolságot tartanak, és nem várják meg álló helyzetben, amíg a közeledő ellenség lőtávon belülre ér és kilövi őket. Mindig a pálya leghátsó sávjában, egymástól elszórva állnak be biztonságban, nem torlódnak egymás mellé: lerakás után is először oda állnak be, és ellenség nélkül is ott maradnak, a lerakási pontra nem mennek vissza előre. Ha hátrafelé menekülve betöltenek, nem pazarolják el a töltött időt a hátramenetre: 1,5 másodpercre megállnak, és csak ezután lőnek (közeledő ellenségre elsőként), lövés után pedig újabb 1,5 másodpercet állva várnak, mielőtt újra elindulnának: utána az újratöltés alatt folytatják a hátramenetet és újra távolságot tartanak, fenyegetéskor pedig oldalra térnek ki a közeledő ellenség elől. Oldalra mozgáskor az egész testük oldalra fordul és úgy haladnak, tolatáskor pedig a testük a menetirány vonalába fordul: a lánctalpuk egy vonalban van a haladás irányával, az elejük az ellenség felé néz, és úgy tolatnak hátra, sosem féloldalasan vagy oldalra csúszva. A Flakturmot sosem lövik, és a szórás sem sebzi a tornyot, akkor sem, ha közvetlenül mellette álló ellenségre csapódik be a lövedék: a tornyot csak a tankok és a Flak ágyúk tudják lerombolni.</li>
         <li>Minden játékosnak pontosan egy Flakturmja van: hatalmas, második világháborús beton légvédelmi torony, mint a bécsiek. 1 vs 1-ben egy-egy, 2 vs 2-ben mind a négy játékosnak egy-egy. A győzelemhez az ellenség összes Flakturmját le kell rombolni 1 órán (60 percen) belül, az óra 60:00-ról számol vissza.</li>
@@ -9940,6 +10087,7 @@ function buildRubble(x,z){
 
 /* ================= Meccs állapot ================= */
 let S=null,mode="1v1",difficulty=1,selected=-1,detailId=CARDS.length?CARDS[0].id:"",soundOn=true,audioCtx=null,masterGain=null;const lastSnd={};
+let netSeq=0,localPlayerIdx=0; /* multiplayer: hálózati egységazonosító és a helyi játékos helye */
 let shake=0,toastTimer=0,showcase=[],thumbs={},menuTime=0;
 const wrap=$('arenaWrap');
 
@@ -10331,11 +10479,16 @@ function clearMatchViews(){
   if(deployZone)deployZone.vis=false; /* újraindításkor nem maradhat kint a lerakási zóna kiválasztás nélkül */
   document.querySelectorAll('.unit-tag,.floater').forEach(e=>e.remove());
 }
-function newMatch(m){
+function newMatch(m,roster,localIdx){
   clearMatchViews();
   mode=m;
-  const players=[makePlayer("Te","Te",0,"#38bdf8",true)];
-  if(m==="2v2"){players.push(makePlayer("Nova (bot csapattárs)","Nova",0,"#2dd4bf",false));
+  localPlayerIdx=localIdx||0;
+  /* Multiplayerben a roster adja a helyeket (név, csapat, szín,
+     emberi vagy bot), a helyi játékos nem feltétlenül az első. */
+  const players=roster?roster.map(r=>makePlayer(r.name,r.short||r.name,r.team,r.color,r.isHuman))
+    :[makePlayer("Te","Te",0,"#38bdf8",true)];
+  if(roster){/* helyek a lobbyból */}
+  else if(m==="2v2"){players.push(makePlayer("Nova (bot csapattárs)","Nova",0,"#2dd4bf",false));
     players.push(makePlayer("Vörös Bot","Vörös Bot",1,"#f87171",false));players.push(makePlayer("Narancs Bot","Narancs Bot",1,"#fb923c",false));}
   else if(m==="survival")players.push(makePlayer("Hullámok","Hullám",1,"#f87171",false)); /* nem bot: a hullámrendszer indítja az egységeit */
   else players.push(makePlayer("Vörös Bot","Vörös Bot",1,"#f87171",false));
@@ -10361,19 +10514,28 @@ function newMatch(m){
     survival:m==="survival"?{wave:0,phase:'prep',prepT:14,queue:[],spawnT:0,total:0,spawned:0,
       killed:0,rewardTotal:0,lastReward:0,upgradesChosen:[],bossWave:false}:null};
   selected=-1;
-  $('modeLabel').textContent=m==="2v2"?"2 vs 2 - Nova bot a csapattársad":m==="survival"?"Túlélő mód - 15 hullám":"1 vs 1 - bot ellen";
-  $('enemyNames').textContent=m==="2v2"?"Vörös Bot + Narancs Bot":m==="survival"?"Ellenséges hullámok":"Vörös Bot";
-  $('playerNames').textContent=m==="2v2"?"Te + Nova":"Te";
-  $('playerTowerLabel').textContent=m==="2v2"?"Flakturmok (Te + Nova)":"Saját Flakturm";
-  $('enemyTowerLabel').textContent=m==="2v2"?"Ellenséges Flakturmok":m==="survival"?"Hátralévő ellenség":"Ellenséges Flakturm";
+  if(roster){
+    $('modeLabel').textContent="Multiplayer "+(m==="2v2"?"2 vs 2":"1 vs 1");
+    $('playerNames').textContent=players.filter(p=>p.team===0).map(p=>p.name).join(" + ");
+    $('enemyNames').textContent=players.filter(p=>p.team===1).map(p=>p.name).join(" + ");
+    $('playerTowerLabel').textContent=m==="2v2"?"Saját Flakturmok":"Saját Flakturm";
+    $('enemyTowerLabel').textContent=m==="2v2"?"Ellenséges Flakturmok":"Ellenséges Flakturm";
+  }else{
+    $('modeLabel').textContent=m==="2v2"?"2 vs 2 - Nova bot a csapattársad":m==="survival"?"Túlélő mód - 15 hullám":"1 vs 1 - bot ellen";
+    $('enemyNames').textContent=m==="2v2"?"Vörös Bot + Narancs Bot":m==="survival"?"Ellenséges hullámok":"Vörös Bot";
+    $('playerNames').textContent=m==="2v2"?"Te + Nova":"Te";
+    $('playerTowerLabel').textContent=m==="2v2"?"Flakturmok (Te + Nova)":"Saját Flakturm";
+    $('enemyTowerLabel').textContent=m==="2v2"?"Ellenséges Flakturmok":m==="survival"?"Hátralévő ellenség":"Ellenséges Flakturm";
+  }
   $('enemyHpSuffix').style.display=m==='survival'?'none':'';
   $('btnPause').textContent="Szünet";
   $('btn1v1').classList.toggle('active',m==="1v1");
   $('btn2v2').classList.toggle('active',m==="2v2");
   $('btnSurvival').classList.toggle('active',m==="survival");
+  $('btnMultiplayer').classList.toggle('active',!!roster);
   $('upgradeOverlay').hidden=true;document.body.classList.remove('upgrade-open');
   $('survivalHud').hidden=true;
-  $('againBtn').textContent=m==="survival"?"Új túlélés":"Új meccs";
+  $('againBtn').textContent=roster?"Vissza a lobbyba":m==="survival"?"Új túlélés":"Új meccs";
   handSig='';renderHand();updateHud(true);setHintDefault();
 }
 function nearestLane(z){let best=0,bd=1e9;LANES.forEach((lz,i)=>{const d=Math.abs(z-lz);if(d<bd){bd=d;best=i}});return best}
@@ -10593,7 +10755,7 @@ function spawnUnit(owner,cardId,x,z){
     ring.rot[0]=Math.PI/2;ring.shadow=false;
   });
   const heading=spawnHeading;
-  const u={card:c,owner,team:owner.team,color:owner.color,x,z,hp:c.hp,maxHp:c.hp,dmg:c.dmg, /* fix értékek, nincs szintlépéses skálázás */pen:c.pen,goldPen:c.goldPen,smartAmmo:!!c.smartAmmo,hePen:c.hePen||0,heDmg:c.heDmg||0,shell:c.shell,caliber:c.caliber,disp:c.disp,armor:c.armor,turretArmor:c.turretArmor,hullSlope:c.hullSlope,lowerFront:c.lowerFront,trackArmor:c.trackArmor,barrels:c.barrels,barrelsLoaded:c.barrels,readyBarrels:Array.from({length:c.barrels},(_,i)=>i),reloadingBarrels:[],splitReload:!!(c.splitReload||c.salvoReload),salvoReload:!!c.salvoReload,salvoReloading:false,magLeft:c.magazine||0,groundY:pose.y,groundPitch:pose.pitch,groundRoll:pose.roll,fireT:0,fireTeam:-1,firePuff:0,trackT:0,wreck:false,wreckT:0,wreckLife:0,turFly:null,
+  const u={netId:++netSeq,ownerSlot:S?S.players.indexOf(owner):0,card:c,owner,team:owner.team,color:owner.color,x,z,hp:c.hp,maxHp:c.hp,dmg:c.dmg, /* fix értékek, nincs szintlépéses skálázás */pen:c.pen,goldPen:c.goldPen,smartAmmo:!!c.smartAmmo,hePen:c.hePen||0,heDmg:c.heDmg||0,shell:c.shell,caliber:c.caliber,disp:c.disp,armor:c.armor,turretArmor:c.turretArmor,hullSlope:c.hullSlope,lowerFront:c.lowerFront,trackArmor:c.trackArmor,barrels:c.barrels,barrelsLoaded:c.barrels,readyBarrels:Array.from({length:c.barrels},(_,i)=>i),reloadingBarrels:[],splitReload:!!(c.splitReload||c.salvoReload),salvoReload:!!c.salvoReload,salvoReloading:false,magLeft:c.magazine||0,groundY:pose.y,groundPitch:pose.pitch,groundRoll:pose.roll,fireT:0,fireTeam:-1,firePuff:0,trackT:0,wreck:false,wreckT:0,wreckLife:0,turFly:null,
     reload:c.reload,range:c.range,speed:c.speed,immobile:c.immobile,radius:c.radius,height:c.height,paintName,surfaceName,
     splash:c.splash||0,cooldown:1.0,burstTimer:0,lastTarget:null,heading,turretAng:heading,elev:.05,lane:nearestLane(z),laneOff:clamp(z-LANES[nearestLane(z)]+Math.sin(Math.random()*6.283)*1.3,-2.8,2.8),
     spawn:.45,homeX:x,homeZ:z,artyT:0,artyAimT:0,artyHoldT:0,artyStopped:false,reposition:null,velX:0,velZ:0,frontGap:1,avoidSide:Math.random()<.5?-1:1,avoidHoldT:0,avoidObj:null,crossLane:null,bridgeAlign:false,detourT:0,detourX:0,detourZ:0,stuckT:0,stuckX:x,stuckZ:z,stuckGoalDist:1e9,navPath:null,navIdx:0,navT:Math.random()*.5,navGoalX:0,navGoalZ:0,navGoalObj:null,navBan:null,navCd:0,pivotStep:0,artyDestRef:null,artyModeReverse:false,shotT:9,shotTs:Array.from({length:Math.max(2,c.barrels)},()=>9),dead:false,api,store,root,muzzle:[x,2,z],retarget:rand(0,.15),target:null,
@@ -11737,6 +11899,7 @@ function updateEngineSounds(dt,force){
   }
 }
 function playSound(kind,opts){
+  mpOnSound(kind,opts); /* multiplayer host: hang esemény a vendégeknek */
   if(!soundOn||!audioCtx)return;
   opts=opts||{};
   const isGun=kind==='shoot'||kind==='bigshoot';
@@ -11823,6 +11986,7 @@ function showToast(msg){
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2100);
 }
 function addFloater(x,y,z,text,color,big,statusEnt){
+  mpOnFloater(x,y,z,text,color,big,statusEnt); /* multiplayer host: felirat a vendégeknek */
   if(S.floaters.length>36)return;
   const el=document.createElement('div');el.className='floater';el.textContent=text;
   el.style.color=color;el.style.fontSize=big?'1.15rem':'.92rem';wrap.appendChild(el);
@@ -11844,6 +12008,7 @@ function addStatusFloater(ent,text,color,big=true){
 /* Lőszer ikon a tank felett lőszerrobbanáskor, WoT mintára */
 const AMMO_ICON_SVG='<svg viewBox="0 0 28 24" width="100%" height="100%" aria-hidden="true"><path d="M3.2 5.2 L8.6 2.9 L13 2.9 L13 7.5 L8.6 7.5 Z" fill="#f59e0b" stroke="#78350f" stroke-width=".7"/><rect x="13" y="2.9" width="9.6" height="4.6" fill="#fbbf24" stroke="#78350f" stroke-width=".7"/><rect x="15" y="2.9" width="1.3" height="4.6" fill="#d97706"/><rect x="22.6" y="2.5" width="2" height="5.4" rx=".5" fill="#b45309" stroke="#78350f" stroke-width=".7"/><rect x="13.6" y="3.5" width="8.4" height="1" fill="#fde68a"/><path d="M3.2 12 L8.6 9.7 L13 9.7 L13 14.3 L8.6 14.3 Z" fill="#f59e0b" stroke="#78350f" stroke-width=".7"/><rect x="13" y="9.7" width="9.6" height="4.6" fill="#fbbf24" stroke="#78350f" stroke-width=".7"/><rect x="15" y="9.7" width="1.3" height="4.6" fill="#d97706"/><rect x="22.6" y="9.3" width="2" height="5.4" rx=".5" fill="#b45309" stroke="#78350f" stroke-width=".7"/><rect x="13.6" y="10.3" width="8.4" height="1" fill="#fde68a"/><path d="M3.2 18.8 L8.6 16.5 L13 16.5 L13 21.1 L8.6 21.1 Z" fill="#f59e0b" stroke="#78350f" stroke-width=".7"/><rect x="13" y="16.5" width="9.6" height="4.6" fill="#fbbf24" stroke="#78350f" stroke-width=".7"/><rect x="15" y="16.5" width="1.3" height="4.6" fill="#d97706"/><rect x="22.6" y="16.1" width="2" height="5.4" rx=".5" fill="#b45309" stroke="#78350f" stroke-width=".7"/><rect x="13.6" y="17.1" width="8.4" height="1" fill="#fde68a"/></svg>';
 function showAmmoIcon(ent){
+  mpOnAmmoIcon(ent);
   if(!FEATURES.ammoIcon||S.floaters.length>36)return;
   const el=document.createElement('div');el.className='floater ammo-icon';el.innerHTML=AMMO_ICON_SVG;
   wrap.appendChild(el);
@@ -12838,7 +13003,7 @@ function fireBarrel(shooter,target,barrelIdx,salvo){
       nodeRef=add(null,artyShellGeo,artyShellMat,from[0],from[1],from[2]);nodeRef.shadow=false;
       bandRef=add(null,artyBandGeo,artyBandMat,from[0],from[1],from[2]);bandRef.shadow=false;
     });
-    const proj={x:from[0],y:from[1],z:from[2],target,team:shooter.team,shooter,dmg:shotDmg,
+    const proj={netId:++netSeq,x:from[0],y:from[1],z:from[2],target,team:shooter.team,shooter,dmg:shotDmg,
       pen:shotPen,gold,shell:shotShell,caliber:shooter.caliber||88,disp:shooter.disp||.36,fromX:shooter.x,fromY:from[1],fromZ:shooter.z,miss,
       missOff:0,splash:shotSplash,speed:0,node:nodeRef,extraNode:bandRef,store,done:false,trailT:0,
       salvo:null,salvoCounted:false,indirect:true,tx,ty,tz,flightT:T,age:0,g,
@@ -12859,7 +13024,7 @@ function fireBarrel(shooter,target,barrelIdx,salvo){
   const plan=miss?null:armorHit(target,{pen:shotPen,shell:shotShell,
     caliber:shooter.caliber||88,disp:shooter.disp||.36,
     fromX:from[0],fromY:from[1],fromZ:from[2],gunDep,gunElev});
-  const proj={x:from[0],y:from[1],z:from[2],target,team:shooter.team,shooter,dmg:shotDmg,
+  const proj={netId:++netSeq,x:from[0],y:from[1],z:from[2],target,team:shooter.team,shooter,dmg:shotDmg,
     pen:shotPen,gold,shell:shotShell,caliber:shooter.caliber||88,disp:shooter.disp||.36,
     fromX:from[0],fromY:from[1],fromZ:from[2],miss,plan,
     missOff:miss?rand(2.2,4.2)*(Math.random()<.5?-1:1):0,
@@ -14701,7 +14866,8 @@ function endMatch(winner,reason){
     for(const c of CARDS)row(c.name,st.destroyed[1][c.id]||0);
   }
   $('resultOverlay').hidden=false;
-  document.body.classList.add('result-open'); /* eszközgombok és ragadós kártyasáv nem takarhatja a gombokat */
+  document.body.classList.add('result-open');
+  mpOnEndMatch(winner,reason); /* multiplayer host: eredmény a vendégeknek */ /* eszközgombok és ragadós kártyasáv nem takarhatja a gombokat */
   playSound(winner===0?'deploy':'boom');
 }
 /* Tűz effekt: hatalmas, jól látható lángok és sűrű, nagy fekete
@@ -15558,7 +15724,7 @@ function clearShowcase(){
   showcase=[];
 }
 /* ================= Felület ================= */
-const human=()=>S.players[0];
+const human=()=>S.players[localPlayerIdx]; /* offline az első, multiplayerben a saját hely */
 let handSig='';
 function renderHand(){
   const h=human(),box=$('hand');
@@ -15771,7 +15937,7 @@ function setHintDefault(){
     ?(mode==='survival'
       ?'Védd a hidakat kártyákkal, a Flakturmod is lő. Killért és hullám végén manát kapsz.'
       :'Válassz egy kártyát, majd koppints a lerakási zónádra.')
-    :'Indíts meccset az 1 vs 1, 2 vs 2 vagy Túlélő gombbal.';
+    :'Indíts meccset az 1 vs 1, 2 vs 2, Túlélő vagy Multiplayer gombbal.';
 }
 let hudTimer=0,handTimer=0;
 function updateHud(force){
@@ -15825,7 +15991,7 @@ function updateHud(force){
   /* Felső HUD a visszaszámlálás alatt: mód (1 vs 1 / 2 vs 2), pálya
      neve és nehézség meccs közben végig látszik, mobilon is. */
   const mi=$('matchInfo');
-  if(mi){const t=(mode==='2v2'?'2 vs 2':mode==='survival'?'Túlélő':'1 vs 1')+' · '+(MAP_NAMES[mapTheme]||mapTheme)+' · '+DIFF_NAMES[difficulty];
+  if(mi){const t=(MP.active&&MP.inMatch?'Multi ':'')+(mode==='2v2'?'2 vs 2':mode==='survival'?'Túlélő':'1 vs 1')+' · '+(MAP_NAMES[mapTheme]||mapTheme)+' · '+DIFF_NAMES[difficulty];
     if(mi.textContent!==t)mi.textContent=t}
   renderStats();
   refreshManaShortageHint(h);
@@ -16146,6 +16312,15 @@ function deployAt(clientX,clientY){
     }
     [deployX,deployZ]=spot;movedForSpace=true;
   }
+  if(MP.active&&MP.role==='guest'&&MP.inMatch){
+    /* Vendégként a host dönt: parancs megy, a snapshot igazolja vissza. */
+    if(mpSendDeploy(c,selected,deployX,deployZ)){
+      detailId=c.id;selected=-1;deployZone.vis=false;
+      setHintTransient('<b>'+c.name+'</b> lerakás elküldve a hostnak.');
+      renderHand();
+    }
+    return;
+  }
   if(playCard(h,selected,deployX,deployZ)){
     detailId=c.id;selected=-1;deployZone.vis=false;
     if(outsideZone)setHintTransient('<b>'+c.name+'</b> lerakva: a zónán kívülre kattintottál, ezért a kattintásoddal egy vonalban, a zóna '+(movedForSpace?'legközelebbi szabad helyére':'legközelebbi pontjára')+' került.');
@@ -16157,7 +16332,7 @@ function deployAt(clientX,clientY){
    a föld megragadásakor és a kamera mozgatásakor semmilyen szöveg
    ne jelölődjön ki. A kattintást, a tankkijelölést és a kártya
    lerakását ez nem érinti, azok pointer eseményeken futnak. */
-document.addEventListener('selectstart',e=>e.preventDefault());
+document.addEventListener('selectstart',e=>{if(e.target.closest&&e.target.closest('input,textarea,select'))return;e.preventDefault()});
 document.addEventListener('dragstart',e=>e.preventDefault());
 const activePtrs=new Map();
 let ptrStart=null,pinchStart=null,lastTapAt=0;
@@ -16246,6 +16421,7 @@ $('zoomOut').addEventListener('click',()=>{ensureAudio();setZoom(camZoom/1.35)})
 $('zoomReset').addEventListener('click',()=>{ensureAudio();setZoom(1.18);camPanX=0;camPanZ=0});
 function startMatch(m){
   ensureAudio();
+  mpLeaveIfActive(); /* offline mód indítása kilép a multiplayerből */
   setSettingsOpen(false);setStatsOpen(false);
   clearShowcase();
   $('menuOverlay').hidden=true;$('resultOverlay').hidden=true;$('upgradeOverlay').hidden=true;
@@ -16274,6 +16450,7 @@ $('waveStartBtn').addEventListener('click',()=>{
    A futó meccs leáll, mögötte tiszta pálya és bemutató modellek vannak. */
 function showModeSelector(){
   ensureAudio();
+  mpLeaveIfActive();
   setSettingsOpen(false);setStatsOpen(false);
   $('resultOverlay').hidden=true;$('upgradeOverlay').hidden=true;$('menuOverlay').hidden=false;
   document.body.classList.add('menu-open');document.body.classList.remove('result-open');document.body.classList.remove('upgrade-open');
@@ -16282,10 +16459,11 @@ function showModeSelector(){
   newMatch(mode);
   buildShowcase();
 }
-$('againBtn').addEventListener('click',()=>{if(mode==='survival')startMatch('survival');else showModeSelector()});
+$('againBtn').addEventListener('click',()=>{if(MP.active){mpBackToLobby();return}if(mode==='survival')startMatch('survival');else showModeSelector()});
 $('menuBtn').addEventListener('click',showModeSelector);
 $('btnRestart').addEventListener('click',showModeSelector);
 $('btnPause').addEventListener('click',()=>{
+  if(MP.active&&MP.role==='guest'&&MP.inMatch){showToast('Szünetet csak a host kérhet');return}
   if(mode==='survival'&&S.survival&&S.survival.phase==='upgrade'){
     showToast('Előbb válassz fejlesztést');return;
   }
@@ -16293,6 +16471,7 @@ $('btnPause').addEventListener('click',()=>{
   S.paused=!S.paused;
   $('btnPause').textContent=S.paused?'Folytatás':'Szünet';
   if(S.paused)showToast('Szünet');
+  if(MP.active&&MP.role==='host'&&MP.inMatch)mpBroadcastSnapshot();
 });
 /* Fogaskerék Beállítások: nevek, HP csík, HP szám, újratöltési csík,
    újratöltési számláló és motorhang külön-külön ki-be kapcsolható.
@@ -16345,6 +16524,7 @@ document.addEventListener('click',e=>{
   }
 });
 document.addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('input,textarea,select'))return;
   if((e.key==='n'||e.key==='N')&&!e.repeat)toggleSetting('names');
   if(e.key==='Escape'){setSettingsOpen(false);setStatsOpen(false)}
 });
@@ -16375,6 +16555,1704 @@ document.querySelectorAll('.diff').forEach(b=>b.addEventListener('click',()=>{
   difficulty=+b.dataset.diff;
   document.querySelectorAll('.diff').forEach(x=>x.classList.toggle('active',x===b));
 }));
+/* ================= Multiplayer (Béta 1.08) =================
+   Host-authoritative WebRTC multiplayer, egy fájlban, külső
+   könyvtár nélkül. A host gépe futtatja a szimulációt, a vendégek
+   kártyalerakás-parancsot küldenek, a host állapot-snapshotot
+   sugároz (10 Hz), a vendég interpolálva jeleníti meg.
+   Őszinte korlát: rövid lobby kóddal két külön eszköz csak egy
+   internetes közvetítő (signaling) segítségével találja meg
+   egymást, ezért a csatlakozáshoz internet kell. A közvetítés
+   ingyenes nyilvános szolgáltatásokon megy, sorrendben tartalékkal:
+   1. PeerJS felhő (0.peerjs.com), 2. nyilvános MQTT brókerek.
+   Ha minden közvetítő kiesik, manuális kapcsolatcsere marad:
+   meghívó és válasz kód másolás-beillesztéssel, ez azonos helyi
+   hálózaton internet nélkül is működhet. A meccs maga közvetlenül
+   a játékosok között fut (WebRTC), saját szerver nem kell.
+   Az offline módok (1 vs 1, 2 vs 2, Túlélő) továbbra is net és
+   külső könyvtár nélkül működnek: ez a kód csak a Multiplayer
+   megnyitásakor lép kapcsolatba a hálózattal. */
+
+/* MP-PURE-BEGIN */
+const MP_CODE_ALPHABET='ABCDEFGHJKMNPQRSTUVWXYZ23456789'; /* félreérthető I, L, O, 0, 1 nélkül */
+function mpMakeCode(rng){
+  const r=rng||Math.random;let code='';
+  for(let i=0;i<6;i++)code+=MP_CODE_ALPHABET[Math.floor(r()*MP_CODE_ALPHABET.length)%MP_CODE_ALPHABET.length];
+  return code;
+}
+function mpNormalizeCode(s){
+  return String(s||'').toUpperCase().replace(/[^A-Z2-9]/g,'').slice(0,6);
+}
+function mpValidCode(s){
+  const c=mpNormalizeCode(s);
+  return c.length===6&&[...c].every(ch=>MP_CODE_ALPHABET.includes(ch));
+}
+function mpSlotTeams(fmt){return fmt==='2v2'?[0,0,1,1]:[0,1]}
+function mpSlotColor(fmt,slot){
+  if(fmt!=='2v2')return slot===0?'#38bdf8':'#f87171';
+  return['#38bdf8','#2dd4bf','#f87171','#fb923c'][slot]||'#9ca3af';
+}
+function mpBotName(fmt,slot){
+  if(fmt!=='2v2')return'Vörös Bot';
+  return['Nova (bot)','Nova (bot)','Vörös Bot','Narancs Bot'][slot]||'Bot';
+}
+function mpMirror(fmt,mySlot){return mpSlotTeams(fmt)[mySlot]===1}
+/* Helyi nézet: a saját csapat mindig bal oldalt (0. csapat) áll.
+   Ha a vendég a jobb oldali csapatban van, a pályát 180 fokkal
+   elforgatva látja, így a lerakási zóna, a HUD és a kamera
+   változatlanul működik. A helyi helysorrend a kanonikus
+   (host szerinti) helyek sorrendje a helyi nézetben. */
+function mpLocalOrder(fmt,mySlot){
+  if(fmt!=='2v2')return mySlot===0?[0,1]:[1,0];
+  return mpMirror(fmt,mySlot)?[3,2,1,0]:[0,1,2,3];
+}
+function mpXform(mirror,x,z){return mirror?[-x,-z]:[x,z]}
+function mpAngXform(mirror,a){return mirror?a+Math.PI:a}
+function mpAssignSlot(slots){
+  for(let i=1;i<slots.length;i++)if(slots[i].type==='open')return i;
+  return -1;
+}
+function mpCanStart(slots){
+  return slots.every(s=>s.type!=='guest'||(s.connected&&s.ready));
+}
+function mpStartBlockReason(slots){
+  const waiting=slots.filter(s=>s.type==='guest'&&!(s.connected&&s.ready));
+  if(waiting.length)return'Várakozás: '+waiting.map(s=>s.name||'Vendég').join(', ')+' még nem kész.';
+  return'';
+}
+function mpCleanName(s,fallback){
+  const name=String(s||'').replace(/[<>&"']/g,'').trim().slice(0,16);
+  return name||fallback||'Játékos';
+}
+function mpInDeployZone(team,x,z,back,front){
+  if(!Number.isFinite(x)||!Number.isFinite(z))return false;
+  if(Math.abs(z)>60.75)return false;
+  return team===0?(x>=-back&&x<=-front):(x>=front&&x<=back);
+}
+function mpDeployCommandValid(msg){
+  return!!msg&&msg.t==='deploy'&&Number.isInteger(msg.handIndex)
+    &&msg.handIndex>=0&&msg.handIndex<4&&typeof msg.cardId==='string'
+    &&Number.isFinite(msg.x)&&Number.isFinite(msg.z)
+    &&Math.abs(msg.x)<=140&&Math.abs(msg.z)<=80;
+}
+function mpB64Encode(str){
+  return btoa(unescape(encodeURIComponent(str))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function mpB64Decode(str){
+  const s=String(str||'').trim().replace(/-/g,'+').replace(/_/g,'/');
+  return decodeURIComponent(escape(atob(s)));
+}
+/* Minimális MQTT 3.1.1 csomagkezelés WebSocket felett, könyvtár
+   nélkül: CONNECT, SUBSCRIBE, PUBLISH (QoS 0), PINGREQ. */
+function mpMqttRemainingLength(len){
+  const out=[];let n=len;
+  do{let b=n%128;n=Math.floor(n/128);if(n>0)b|=0x80;out.push(b)}while(n>0);
+  return out;
+}
+function mpMqttUtf8(str){
+  const bytes=new TextEncoder().encode(str);
+  return[bytes.length>>8,bytes.length&255,...bytes];
+}
+function mpMqttPacket(typeByte,body){
+  return new Uint8Array([typeByte,...mpMqttRemainingLength(body.length),...body]);
+}
+function mpMqttConnectPacket(clientId){
+  const body=[...mpMqttUtf8('MQTT'),4,0x02,0,30,...mpMqttUtf8(clientId)];
+  return mpMqttPacket(0x10,body);
+}
+function mpMqttSubscribePacket(packetId,topic){
+  return mpMqttPacket(0x82,[packetId>>8,packetId&255,...mpMqttUtf8(topic),0]);
+}
+function mpMqttPublishPacket(topic,payload,retain){
+  const body=[...mpMqttUtf8(topic),...new TextEncoder().encode(payload)];
+  return mpMqttPacket(0x30|(retain?1:0),body);
+}
+function mpMqttParse(buffer){
+  const packets=[];let buf=buffer;
+  while(buf.length>=2){
+    let len=0,mult=1,pos=1,complete=false;
+    while(pos<buf.length&&pos<=5){
+      const b=buf[pos++];len+=(b&127)*mult;mult*=128;
+      if(!(b&128)){complete=true;break}
+    }
+    if(!complete||buf.length<pos+len)break;
+    packets.push({type:buf[0]>>4,flags:buf[0]&15,body:buf.slice(pos,pos+len)});
+    buf=buf.slice(pos+len);
+  }
+  return{packets,rest:buf};
+}
+function mpMqttPublishParts(body){
+  if(body.length<2)return null;
+  const topicLen=(body[0]<<8)|body[1];
+  if(body.length<2+topicLen)return null;
+  const topic=new TextDecoder().decode(body.slice(2,2+topicLen));
+  const payload=new TextDecoder().decode(body.slice(2+topicLen));
+  return{topic,payload};
+}
+/* MP-PURE-END */
+
+const MP_ICE_SERVERS=[
+  {urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},
+  {urls:'stun:stun.cloudflare.com:3478'},
+  /* Ingyenes nyilvános TURN tartalék szigorú NAT mögé: ha nem
+     elérhető, a közvetlen kapcsolat attól még felépülhet. */
+  {urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443?transport=tcp'],
+   username:'openrelayproject',credential:'openrelayproject'}
+];
+const MP_PEER_HOST='0.peerjs.com';
+const MP_MQTT_BROKERS=[
+  'wss://broker.emqx.io:8084/mqtt',
+  'wss://broker.hivemq.com:8884/mqtt',
+  'wss://test.mosquitto.org:8081/mqtt'
+];
+const MP={
+  active:false,role:null,inLobby:false,inMatch:false,matchOver:false,
+  code:'',format:'2v2',map:'mezo',difficulty:1,name:'Host',
+  session:'',slots:[],mySlot:0,ready:false,mirror:false,localOrder:[0,1],
+  peers:new Map(),guestConn:null,events:[],netUnits:new Map(),netProjs:new Map(),
+  snapTimer:0,watchTimer:0,lastSnapAt:0,snapSeq:0,leaving:false,joining:false,
+  sigPeerWs:null,sigMqtt:null,sigMqttBroker:'',presenceTimer:0,heartbeatTimer:0,
+  peerStatus:'',mqttStatus:'',status:'',manualPeer:null,manualGuestPc:null,
+  lastPaused:null,lastTime:0
+};
+MP.session=mpRandomId();
+function mpRandomId(){
+  let s='';
+  const chars='abcdefghijklmnopqrstuvwxyz0123456789';
+  if(window.crypto&&crypto.getRandomValues){
+    const buf=new Uint8Array(12);crypto.getRandomValues(buf);
+    for(const b of buf)s+=chars[b%chars.length];
+  }else for(let i=0;i<12;i++)s+=chars[Math.floor(Math.random()*chars.length)];
+  return s;
+}
+function mpCodeRng(){
+  if(window.crypto&&crypto.getRandomValues){
+    const buf=new Uint8Array(1);crypto.getRandomValues(buf);
+    return buf[0]/256;
+  }
+  return Math.random();
+}
+const mpR2=v=>Math.round(v*100)/100;
+const mpR3=v=>Math.round(v*1000)/1000;
+function mpSend(dc,msg){
+  if(!dc||dc.readyState!=='open')return false;
+  try{dc.send(JSON.stringify(msg));return true}catch(e){return false}
+}
+function mpBroadcast(msg){
+  for(const peer of MP.peers.values())if(peer.dc)mpSend(peer.dc,msg);
+}
+function mpSetStatus(text){
+  MP.status=text;mpRender();
+}
+function mpCopyText(text,okMsg){
+  const done=()=>showToast(okMsg||'Másolva');
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,()=>mpCopyFallback(text,done));
+  }else mpCopyFallback(text,done);
+}
+function mpCopyFallback(text,done){
+  const ta=document.createElement('textarea');
+  ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.focus();ta.select();
+  try{document.execCommand('copy');done()}
+  catch(e){showToast('Másolás nem sikerült, jelöld ki kézzel')}
+  ta.remove();
+}
+
+/* ---------- Lobby felület ---------- */
+function mpOpenOverlay(){
+  ensureAudio();
+  if(MP.inMatch&&!MP.matchOver){showToast('Multiplayer meccs fut');return}
+  $('menuOverlay').hidden=true;
+  $('resultOverlay').hidden=true;
+  $('mpOverlay').hidden=false;
+  document.body.classList.add('menu-open');
+  document.body.classList.remove('result-open');
+  mpRender();
+}
+function mpCloseOverlay(){
+  $('mpOverlay').hidden=true;
+  if(!MP.inMatch){
+    $('menuOverlay').hidden=false;
+    document.body.classList.add('menu-open');
+  }
+}
+function mpSlotLabel(slot,fmt,index){
+  const team=mpSlotTeams(fmt)[index];
+  if(slot.type==='host')return slot.name+' (host)';
+  if(slot.type==='guest')return slot.name||'Vendég';
+  if(slot.type==='bot')return mpBotName(fmt,index);
+  return'Nyitott hely';
+}
+function mpRender(){
+  const box=$('mpOverlay');if(!box)return;
+  if(document.activeElement!==$('mpName'))$('mpName').value=MP.name;
+  $('btnMultiplayer').classList.toggle('active',MP.active);
+  $('mpCodeDisplay').textContent=MP.code||'------';
+  $('mpSigStatus').textContent=[MP.peerStatus,MP.mqttStatus].filter(Boolean).join(' · ');
+  $('mpStatus').textContent=MP.status||'';
+  $('mpFormat1').classList.toggle('active',MP.format==='1v1');
+  $('mpFormat2').classList.toggle('active',MP.format==='2v2');
+  const hostControls=MP.role==='host'&&MP.inLobby;
+  const guestInLobby=MP.role==='guest'&&MP.inLobby;
+  $('mpHostSetup').hidden=guestInLobby;
+  $('mpCreateBtn').hidden=hostControls;
+  $('mpJoinSetup').hidden=!!(MP.inLobby);
+  $('mpLobbyBox').hidden=!MP.inLobby;
+  $('mpFormatRow').hidden=guestInLobby;
+  $('mpMapSel').value=MP.map;$('mpDiffSel').value=String(MP.difficulty);
+  $('mpMapSel').disabled=!hostControls&&MP.inLobby;
+  $('mpDiffSel').disabled=!hostControls&&MP.inLobby;
+  const slotsBox=$('mpSlots');slotsBox.innerHTML='';
+  MP.slots.forEach((slot,i)=>{
+    const team=mpSlotTeams(MP.format)[i];
+    const row=document.createElement('div');row.className='mp-slot';
+    const dot=document.createElement('span');dot.className='mp-dot';
+    dot.style.background=mpSlotColor(MP.format,i);
+    const main=document.createElement('span');main.className='mp-slot-main';
+    const title=document.createElement('b');
+    title.textContent=(team===0?'Bal csapat':'Jobb csapat')+' · '+mpSlotLabel(slot,MP.format,i)
+      +(MP.inLobby&&i===MP.mySlot?' (te)':'');
+    const sub=document.createElement('small');
+    sub.textContent=slot.type==='guest'
+      ?(slot.connected?(slot.ready?'Kész':'Csatlakozva, még nem kész'):'Kapcsolat megszakadt')
+      :slot.type==='host'?'A meccset a host gépe futtatja'
+      :slot.type==='bot'?'Bot tölti be ezt a helyet'
+      :'Játékos csatlakozhat ide, üresen bot tölti be';
+    main.append(title,sub);row.append(dot,main);
+    if(hostControls&&i>0){
+      if(slot.type==='guest'){
+        const kick=document.createElement('button');
+        kick.type='button';kick.className='btn mp-mini';kick.textContent='Kirúgás';
+        kick.addEventListener('click',()=>mpKickGuest(i));
+        row.appendChild(kick);
+      }else{
+        const toggle=document.createElement('button');
+        toggle.type='button';toggle.className='btn mp-mini';
+        toggle.textContent=slot.type==='bot'?'Nyitott hely':'Bot legyen';
+        toggle.addEventListener('click',()=>{
+          slot.type=slot.type==='bot'?'open':'bot';
+          mpBroadcastLobby();mpRender();
+        });
+        row.appendChild(toggle);
+      }
+    }
+    if(guestInLobby&&slot.type==='open'&&i!==MP.mySlot){
+      const sit=document.createElement('button');
+      sit.type='button';sit.className='btn mp-mini';sit.textContent='Ide ülök';
+      sit.addEventListener('click',()=>mpSend(MP.guestConn&&MP.guestConn.dc,{t:'sit',slot:i}));
+      row.appendChild(sit);
+    }
+    slotsBox.appendChild(row);
+  });
+  const startBtn=$('mpStartBtn'),readyBtn=$('mpReadyBtn'),hint=$('mpStartHint');
+  startBtn.hidden=!hostControls;
+  readyBtn.hidden=!guestInLobby;
+  readyBtn.textContent=MP.ready?'Nem vagyok kész':'Kész vagyok';
+  readyBtn.classList.toggle('active',MP.ready);
+  if(hostControls){
+    const reason=mpStartBlockReason(MP.slots);
+    startBtn.disabled=!!reason;
+    hint.textContent=reason||'Indítható. Az üres nyitott helyeket bot tölti be.';
+  }else if(guestInLobby){
+    hint.textContent=MP.ready?'Kész vagy, a host indíthatja a meccset.':'Nyomd meg a Kész vagyok gombot, ha indulhat.';
+  }else hint.textContent='';
+  $('mpLeaveBtn').hidden=!MP.inLobby;
+  $('mpRegenBtn').disabled=!hostControls;
+  $('mpCopyCodeBtn').disabled=!MP.code;
+}
+
+/* ---------- WebRTC alap ---------- */
+function mpNewPc(onCandidate){
+  const pc=new RTCPeerConnection({iceServers:MP_ICE_SERVERS});
+  pc.onicecandidate=e=>{
+    if(e.candidate&&onCandidate){
+      onCandidate(e.candidate.toJSON?e.candidate.toJSON()
+        :{candidate:e.candidate.candidate,sdpMid:e.candidate.sdpMid,sdpMLineIndex:e.candidate.sdpMLineIndex});
+    }
+  };
+  return pc;
+}
+function mpWaitIceComplete(pc,timeoutMs){
+  return new Promise(resolve=>{
+    if(pc.iceGatheringState==='complete'){resolve();return}
+    const timer=setTimeout(resolve,timeoutMs||4000);
+    pc.addEventListener('icegatheringstatechange',()=>{
+      if(pc.iceGatheringState==='complete'){clearTimeout(timer);resolve()}
+    });
+  });
+}
+async function mpAddCandidate(pc,cand,queue){
+  if(!cand)return;
+  if(!pc.remoteDescription){queue.push(cand);return}
+  try{await pc.addIceCandidate(cand)}catch(e){}
+}
+async function mpFlushCandidates(pc,queue){
+  while(queue.length){
+    try{await pc.addIceCandidate(queue.shift())}catch(e){}
+  }
+}
+
+/* ---------- PeerJS felhő közvetítő (saját kliens, könyvtár nélkül) ---------- */
+function mpPeerWsUrl(id){
+  return'wss://'+MP_PEER_HOST+'/peerjs?key=peerjs&id='+encodeURIComponent(id)
+    +'&token='+mpRandomId()+'&version=1.5.4';
+}
+function mpPeerConnect(id,onMessage,onOpen,onError){
+  const ws=new WebSocket(mpPeerWsUrl(id));
+  let opened=false;
+  ws.onmessage=e=>{
+    let msg;try{msg=JSON.parse(e.data)}catch(err){return}
+    if(msg.type==='OPEN'){opened=true;if(onOpen)onOpen();return}
+    onMessage(msg);
+  };
+  ws.onerror=()=>{if(onError)onError(new Error('peer-ws'))};
+  ws.onclose=()=>{if(!opened&&onError)onError(new Error('peer-close'))};
+  return ws;
+}
+function mpPeerSend(ws,msg){
+  if(ws&&ws.readyState===1)try{ws.send(JSON.stringify(msg))}catch(e){}
+}
+
+/* ---------- MQTT közvetítő (saját minimális kliens) ---------- */
+function mpMqttConnect(url,onPublish){
+  return new Promise((resolve,reject)=>{
+    let ws;
+    try{ws=new WebSocket(url,'mqtt')}catch(e){reject(e);return}
+    ws.binaryType='arraybuffer';
+    let buffer=new Uint8Array(0),settled=false,packetId=1,pingTimer=0;
+    const client={
+      publish(topic,payload,retain){
+        if(ws.readyState===1)ws.send(mpMqttPublishPacket(topic,payload,!!retain));
+      },
+      subscribe(topic){
+        if(ws.readyState===1)ws.send(mpMqttSubscribePacket(packetId++%65535||1,topic));
+      },
+      close(){
+        clearInterval(pingTimer);
+        try{if(ws.readyState===1)ws.send(mpMqttPacket(0xe0,[]))}catch(e){}
+        try{ws.close()}catch(e){}
+      }
+    };
+    const fail=err=>{if(!settled){settled=true;reject(err)}};
+    const timer=setTimeout(()=>{fail(new Error('mqtt-timeout'));try{ws.close()}catch(e){}},7000);
+    ws.onopen=()=>{
+      ws.send(mpMqttConnectPacket('ttd-'+mpRandomId()));
+    };
+    ws.onmessage=e=>{
+      const chunk=new Uint8Array(e.data);
+      const merged=new Uint8Array(buffer.length+chunk.length);
+      merged.set(buffer);merged.set(chunk,buffer.length);
+      const parsed=mpMqttParse(merged);buffer=parsed.rest;
+      for(const pkt of parsed.packets){
+        if(pkt.type===2){ /* CONNACK */
+          if(pkt.body[1]!==0){clearTimeout(timer);fail(new Error('mqtt-connack'));continue}
+          clearTimeout(timer);settled=true;
+          pingTimer=setInterval(()=>{
+            if(ws.readyState===1)ws.send(mpMqttPacket(0xc0,[]));
+          },20000);
+          resolve(client);
+        }else if(pkt.type===3){ /* PUBLISH */
+          const parts=mpMqttPublishParts(pkt.body);
+          if(parts&&onPublish)onPublish(parts.topic,parts.payload);
+        }
+      }
+    };
+    ws.onerror=()=>fail(new Error('mqtt-ws'));
+    ws.onclose=()=>fail(new Error('mqtt-close'));
+  });
+}
+const mpMqttTopic=(code,part)=>'ttd1/'+code+'/'+part;
+
+/* ---------- Host: lobby és közvetítők ---------- */
+function mpInitSlots(){
+  MP.slots=mpSlotTeams(MP.format).map((team,i)=>i===0
+    ?{type:'host',name:MP.name,ready:true,connected:true,session:MP.session}
+    :{type:'open',name:'',ready:false,connected:false,session:null});
+}
+function mpCreateLobby(){
+  ensureAudio();
+  MP.name=mpCleanName($('mpName').value,'Host');
+  MP.role='host';MP.active=true;MP.inLobby=true;MP.inMatch=false;MP.matchOver=false;
+  MP.mySlot=0;MP.mirror=false;MP.localOrder=mpLocalOrder(MP.format,0);
+  MP.map=mapTheme;MP.difficulty=difficulty;
+  MP.code=mpMakeCode(mpCodeRng);
+  mpInitSlots();
+  mpSetStatus('Lobby létrehozva, közvetítők kapcsolódnak...');
+  mpSigHostStart();
+  mpRender();
+}
+function mpSigHostStart(){
+  mpSigHostStop(true,MP.sigCode);
+  MP.peerStatus='PeerJS: kapcsolódás...';
+  MP.mqttStatus='MQTT: kapcsolódás...';
+  mpRender();
+  const code=MP.code;MP.sigCode=code;
+  const ws=mpPeerConnect('ttd1-'+code,msg=>{
+    if(MP.role!=='host'||MP.code!==code)return;
+    if(msg.type==='ID-TAKEN'){mpCodeCollision('peer');return}
+    if(msg.type==='OFFER'&&msg.payload){
+      const meta=msg.payload.metadata||{};
+      mpHostAcceptOffer({
+        connKey:'peer:'+msg.src,session:meta.session||msg.src,
+        name:mpCleanName(meta.name,'Vendég'),sdp:msg.payload.sdp,transport:'peer',
+        sendAnswer:sdp=>mpPeerSend(ws,{type:'ANSWER',dst:msg.src,payload:{
+          sdp,type:'data',connectionId:msg.payload.connectionId,browser:'ttd'}}),
+        sendCandidate:cand=>mpPeerSend(ws,{type:'CANDIDATE',dst:msg.src,payload:{
+          candidate:cand,type:'data',connectionId:msg.payload.connectionId}})
+      });
+    }else if(msg.type==='CANDIDATE'&&msg.payload){
+      mpHostRouteCandidate('peer:'+msg.src,msg.payload.candidate);
+    }
+  },()=>{
+    if(MP.code===code){MP.peerStatus='PeerJS: kész';mpRender()}
+  },()=>{
+    if(MP.code===code){MP.peerStatus='PeerJS: nem elérhető';mpRender()}
+  });
+  MP.sigPeerWs=ws;
+  clearInterval(MP.heartbeatTimer);
+  MP.heartbeatTimer=setInterval(()=>mpPeerSend(MP.sigPeerWs,{type:'HEARTBEAT'}),15000);
+  mpMqttHostStart(code);
+}
+async function mpMqttHostStart(code){
+  for(const broker of MP_MQTT_BROKERS){
+    if(MP.role!=='host'||MP.code!==code)return;
+    let presenceSeen=null;
+    try{
+      const client=await mpMqttConnect(broker,(topic,payload)=>{
+        if(MP.role!=='host'||MP.code!==code)return;
+        if(topic===mpMqttTopic(code,'p')){
+          try{
+            const p=JSON.parse(payload);
+            if(p&&p.s&&p.s!==MP.session&&Date.now()-(p.t||0)<180000)presenceSeen=p;
+          }catch(e){}
+          return;
+        }
+        if(topic===mpMqttTopic(code,'h')){
+          let msg;try{msg=JSON.parse(payload)}catch(e){return}
+          if(msg.kind==='offer'){
+            mpHostAcceptOffer({
+              connKey:'mqtt:'+msg.session,session:msg.session,
+              name:mpCleanName(msg.name,'Vendég'),sdp:msg.sdp,transport:'mqtt',
+              sendAnswer:sdp=>client.publish(mpMqttTopic(code,'g/'+msg.session),
+                JSON.stringify({kind:'answer',sdp})),
+              sendCandidate:cand=>client.publish(mpMqttTopic(code,'g/'+msg.session),
+                JSON.stringify({kind:'candidate',candidate:cand}))
+            });
+          }else if(msg.kind==='candidate'){
+            mpHostRouteCandidate('mqtt:'+msg.session,msg.candidate);
+          }
+        }
+      });
+      if(MP.role!=='host'||MP.code!==code){client.close();return}
+      MP.sigMqtt=client;MP.sigMqttBroker=broker;
+      client.subscribe(mpMqttTopic(code,'p'));
+      await new Promise(r=>setTimeout(r,900));
+      if(MP.role!=='host'||MP.code!==code)return;
+      if(presenceSeen){mpCodeCollision('mqtt');return}
+      const publishPresence=()=>client.publish(mpMqttTopic(code,'p'),
+        JSON.stringify({s:MP.session,t:Date.now()}),true);
+      publishPresence();
+      clearInterval(MP.presenceTimer);
+      MP.presenceTimer=setInterval(publishPresence,45000);
+      client.subscribe(mpMqttTopic(code,'h'));
+      MP.mqttStatus='MQTT: kész';
+      mpRender();
+      return;
+    }catch(e){/* következő bróker */}
+  }
+  if(MP.role==='host'&&MP.code===code){
+    MP.mqttStatus='MQTT: nem elérhető';
+    mpRender();
+  }
+}
+function mpSigHostStop(clearPresence=true,codeOverride){
+  clearInterval(MP.heartbeatTimer);clearInterval(MP.presenceTimer);
+  if(MP.sigPeerWs){try{MP.sigPeerWs.close()}catch(e){}MP.sigPeerWs=null}
+  if(MP.sigMqtt){
+    const clearCode=codeOverride||MP.code;
+    if(clearPresence&&clearCode){
+      try{MP.sigMqtt.publish(mpMqttTopic(clearCode,'p'),'',true)}catch(e){}
+    }
+    MP.sigMqtt.close();MP.sigMqtt=null;
+  }
+}
+function mpCodeCollision(transport){
+  const anyGuest=MP.slots.some(s=>s.type==='guest'&&s.connected);
+  if(anyGuest){
+    if(transport==='peer')MP.peerStatus='PeerJS: a kód foglalt ott, MQTT-n elérhető';
+    else MP.mqttStatus='MQTT: a kód foglalt ott, PeerJS-en elérhető';
+    mpRender();return;
+  }
+  MP.code=mpMakeCode(mpCodeRng);
+  mpSetStatus('A kód foglalt volt, új kód készült: '+MP.code);
+  mpSigHostStart();
+  mpRender();
+}
+function mpRegenerateCode(){
+  if(MP.role!=='host'||!MP.inLobby)return;
+  MP.code=mpMakeCode(mpCodeRng);
+  mpSetStatus('Új lobby kód: '+MP.code+' A már csatlakozott játékosok maradnak.');
+  mpSigHostStart();
+  mpBroadcastLobby();
+  mpRender();
+}
+
+/* ---------- Host: vendég kapcsolat fogadása ---------- */
+async function mpHostAcceptOffer(offer){
+  if(MP.role!=='host'||!MP.inLobby&&!MP.inMatch)return;
+  const existing=[...MP.peers.values()].find(p=>p.session===offer.session&&p.dc&&p.dc.readyState==='open');
+  if(existing)return; /* másik közvetítőn már csatlakozott */
+  const old=MP.peers.get(offer.connKey);
+  if(old){try{old.pc.close()}catch(e){}}
+  const peer={pc:null,dc:null,slot:-1,name:offer.name,session:offer.session,
+    transport:offer.transport,candQueue:[],connKey:offer.connKey};
+  peer.pc=mpNewPc(cand=>offer.sendCandidate(cand));
+  MP.peers.set(offer.connKey,peer);
+  peer.pc.ondatachannel=e=>{
+    peer.dc=e.channel;
+    mpHostWireDc(peer);
+  };
+  peer.pc.onconnectionstatechange=()=>{
+    const st=peer.pc.connectionState;
+    if((st==='failed'||st==='closed')&&(!peer.dc||peer.dc.readyState!=='open')){
+      MP.peers.delete(offer.connKey);
+    }
+  };
+  try{
+    await peer.pc.setRemoteDescription(offer.sdp);
+    await mpFlushCandidates(peer.pc,peer.candQueue);
+    const answer=await peer.pc.createAnswer();
+    await peer.pc.setLocalDescription(answer);
+    offer.sendAnswer(peer.pc.localDescription);
+  }catch(e){
+    MP.peers.delete(offer.connKey);
+    try{peer.pc.close()}catch(err){}
+  }
+}
+function mpHostRouteCandidate(connKey,cand){
+  const peer=MP.peers.get(connKey);
+  if(peer)mpAddCandidate(peer.pc,cand,peer.candQueue);
+}
+function mpHostWireDc(peer){
+  peer.dc.onmessage=e=>{
+    let msg;try{msg=JSON.parse(e.data)}catch(err){return}
+    mpHostOnGuestMessage(peer,msg);
+  };
+  peer.dc.onclose=()=>mpHostGuestDisconnected(peer);
+}
+function mpHostAssignSlot(peer){
+  let slot=MP.slots.findIndex(s=>s.type==='guest'&&s.session===peer.session);
+  if(slot<0)slot=mpAssignSlot(MP.slots);
+  if(slot<0){
+    mpSend(peer.dc,{t:'reject',msg:'A lobby tele van.'});
+    setTimeout(()=>{try{peer.dc.close()}catch(e){}},300);
+    return false;
+  }
+  peer.slot=slot;
+  MP.slots[slot]={type:'guest',name:peer.name,ready:false,connected:true,session:peer.session};
+  mpBroadcastLobby();
+  mpRender();
+  return true;
+}
+function mpLobbyMessage(yourSlot){
+  return{t:'lobby',code:MP.code,format:MP.format,map:MP.map,difficulty:MP.difficulty,
+    yourSlot,slots:MP.slots.map(s=>({type:s.type,name:s.name,ready:s.ready,connected:s.connected}))};
+}
+function mpBroadcastLobby(){
+  for(const peer of MP.peers.values()){
+    if(peer.dc&&peer.slot>=0)mpSend(peer.dc,mpLobbyMessage(peer.slot));
+  }
+}
+function mpKickGuest(slot){
+  const peer=[...MP.peers.values()].find(p=>p.slot===slot);
+  if(peer){
+    mpSend(peer.dc,{t:'kicked',msg:'A host kirúgott a lobbyból.'});
+    setTimeout(()=>{try{peer.dc.close()}catch(e){}try{peer.pc.close()}catch(e){}},300);
+  }
+  MP.slots[slot]={type:'open',name:'',ready:false,connected:false,session:null};
+  mpBroadcastLobby();mpRender();
+}
+function mpHostGuestDisconnected(peer){
+  MP.peers.delete(peer.connKey);
+  if(peer.slot<0||MP.leaving)return;
+  const slot=peer.slot;peer.slot=-1;
+  if(MP.inMatch&&!MP.matchOver){
+    /* Meccs közben a kiesett vendég helyét bot veszi át. */
+    const player=S&&S.players[slot];
+    const name=(MP.slots[slot].name||'Vendég')+' (bot)';
+    MP.slots[slot]={type:'bot',name,ready:true,connected:false,session:null,tookOver:true};
+    if(player){player.isHuman=false;player.name=name;player.short=name;player.think=1}
+    showToast(name+' átvette a kiesett játékos helyét');
+    mpBroadcast({t:'toast',msg:name+' átvette a kiesett játékos helyét'});
+    mpBroadcastNames();
+  }else if(MP.inLobby){
+    MP.slots[slot]={type:'open',name:'',ready:false,connected:false,session:null};
+    mpBroadcastLobby();
+  }
+  mpRender();
+}
+function mpBroadcastNames(){
+  mpBroadcast({t:'names',slots:MP.slots.map(s=>({type:s.type,name:s.name}))});
+}
+function mpHostOnGuestMessage(peer,msg){
+  if(msg.t==='hello'){
+    peer.name=mpCleanName(msg.name,peer.name);
+    if(peer.slot<0){
+      if(MP.inMatch&&!MP.matchOver){
+        mpSend(peer.dc,{t:'reject',msg:'A meccs már fut, csatlakozni csak lobbyban lehet.'});
+        setTimeout(()=>{try{peer.dc.close()}catch(e){}},300);
+        return;
+      }
+      mpHostAssignSlot(peer);
+    }else{
+      MP.slots[peer.slot].name=peer.name;
+      mpBroadcastLobby();mpRender();
+    }
+    return;
+  }
+  if(peer.slot<0)return;
+  if(msg.t==='ready'){
+    MP.slots[peer.slot].ready=!!msg.ready;
+    mpBroadcastLobby();mpRender();
+  }else if(msg.t==='sit'){
+    const target=msg.slot;
+    if(Number.isInteger(target)&&target>0&&target<MP.slots.length
+      &&MP.slots[target].type==='open'){
+      MP.slots[target]=MP.slots[peer.slot];
+      MP.slots[peer.slot]={type:'open',name:'',ready:false,connected:false,session:null};
+      peer.slot=target;
+      mpBroadcastLobby();mpRender();
+    }
+  }else if(msg.t==='name'){
+    peer.name=mpCleanName(msg.name,peer.name);
+    MP.slots[peer.slot].name=peer.name;
+    mpBroadcastLobby();mpRender();
+  }else if(msg.t==='deploy'){
+    mpHostDeploy(peer,msg);
+  }else if(msg.t==='again'){
+    if(MP.matchOver)mpBackToLobby();
+  }else if(msg.t==='leave'){
+    try{peer.dc.close()}catch(e){}
+  }
+}
+
+/* ---------- Vendég: csatlakozás közvetítőkön át ---------- */
+async function mpJoinWithCode(){
+  if(MP.joining)return;
+  const code=mpNormalizeCode($('mpJoinCode').value);
+  if(!mpValidCode(code)){
+    mpSetStatus('Adj meg egy 6 karakteres lobby kódot.');
+    return;
+  }
+  ensureAudio();
+  MP.name=mpCleanName($('mpName').value,'Vendég');
+  MP.joining=true;
+  mpSetStatus('Csatlakozás a(z) '+code+' lobbyhoz PeerJS-en át...');
+  try{
+    const conn=await mpGuestAttemptPeer(code,7000).catch(()=>null);
+    if(conn){mpGuestConnected(conn,code);return}
+    for(const broker of MP_MQTT_BROKERS){
+      mpSetStatus('PeerJS nem válaszolt, próbálkozás MQTT közvetítőn át...');
+      const mqttConn=await mpGuestAttemptMqtt(code,broker,6000).catch(()=>null);
+      if(mqttConn){mpGuestConnected(mqttConn,code);return}
+    }
+    mpSetStatus('Nem sikerült csatlakozni. Ellenőrizd a kódot, hogy a host lobbyja nyitva van-e, vagy használd lent a manuális csatlakozást.');
+  }finally{
+    MP.joining=false;mpRender();
+  }
+}
+function mpGuestAttemptPeer(code,timeoutMs){
+  return new Promise((resolve,reject)=>{
+    const guestId='ttd1-g-'+mpRandomId();
+    const candQueue=[];let settled=false,ws=null;
+    const pc=mpNewPc(cand=>{
+      mpPeerSend(ws,{type:'CANDIDATE',dst:'ttd1-'+code,payload:{
+        candidate:cand,type:'data',connectionId:'dc_'+MP.session}});
+    });
+    const dc=pc.createDataChannel('ttd',{ordered:true});
+    const fail=err=>{
+      if(settled)return;settled=true;
+      try{pc.close()}catch(e){}
+      if(ws)try{ws.close()}catch(e){}
+      reject(err);
+    };
+    const timer=setTimeout(()=>fail(new Error('peer-timeout')),timeoutMs);
+    dc.onopen=()=>{
+      if(settled)return;settled=true;clearTimeout(timer);
+      if(ws)try{ws.close()}catch(e){}
+      resolve({pc,dc,transport:'peer'});
+    };
+    pc.onconnectionstatechange=()=>{
+      if(pc.connectionState==='failed')fail(new Error('peer-ice'));
+    };
+    ws=mpPeerConnect(guestId,async msg=>{
+      if(msg.type==='ANSWER'&&msg.payload){
+        try{
+          await pc.setRemoteDescription(msg.payload.sdp);
+          await mpFlushCandidates(pc,candQueue);
+        }catch(e){fail(e)}
+      }else if(msg.type==='CANDIDATE'&&msg.payload){
+        mpAddCandidate(pc,msg.payload.candidate,candQueue);
+      }else if(msg.type==='EXPIRE'){
+        fail(new Error('peer-expire'));
+      }
+    },async()=>{
+      try{
+        const offer=await pc.createOffer();
+        await pc.setLocalDescription(offer);
+        mpPeerSend(ws,{type:'OFFER',dst:'ttd1-'+code,payload:{
+          sdp:pc.localDescription,type:'data',connectionId:'dc_'+MP.session,
+          label:'ttd',reliable:true,serialization:'json',
+          metadata:{name:MP.name,session:MP.session},browser:'ttd'}});
+      }catch(e){fail(e)}
+    },fail);
+  });
+}
+function mpGuestAttemptMqtt(code,broker,timeoutMs){
+  return new Promise(async(resolve,reject)=>{
+    const candQueue=[];let settled=false,client=null;
+    const pc=mpNewPc(cand=>{
+      if(client)client.publish(mpMqttTopic(code,'h'),
+        JSON.stringify({kind:'candidate',session:MP.session,candidate:cand}));
+    });
+    const dc=pc.createDataChannel('ttd',{ordered:true});
+    const fail=err=>{
+      if(settled)return;settled=true;
+      try{pc.close()}catch(e){}
+      if(client)client.close();
+      reject(err);
+    };
+    const timer=setTimeout(()=>fail(new Error('mqtt-timeout')),timeoutMs);
+    dc.onopen=()=>{
+      if(settled)return;settled=true;clearTimeout(timer);
+      if(client)client.close();
+      resolve({pc,dc,transport:'mqtt'});
+    };
+    pc.onconnectionstatechange=()=>{
+      if(pc.connectionState==='failed')fail(new Error('mqtt-ice'));
+    };
+    try{
+      client=await mpMqttConnect(broker,async(topic,payload)=>{
+        if(topic!==mpMqttTopic(code,'g/'+MP.session))return;
+        let msg;try{msg=JSON.parse(payload)}catch(e){return}
+        if(msg.kind==='answer'){
+          try{
+            await pc.setRemoteDescription(msg.sdp);
+            await mpFlushCandidates(pc,candQueue);
+          }catch(e){fail(e)}
+        }else if(msg.kind==='candidate'){
+          mpAddCandidate(pc,msg.candidate,candQueue);
+        }
+      });
+      if(settled){client.close();return}
+      client.subscribe(mpMqttTopic(code,'g/'+MP.session));
+      const offer=await pc.createOffer();
+      await pc.setLocalDescription(offer);
+      client.publish(mpMqttTopic(code,'h'),JSON.stringify({
+        kind:'offer',session:MP.session,name:MP.name,sdp:pc.localDescription}));
+    }catch(e){fail(e)}
+  });
+}
+function mpGuestConnected(conn,code){
+  MP.role='guest';MP.active=true;MP.inLobby=true;MP.inMatch=false;MP.matchOver=false;
+  MP.code=code;MP.ready=false;MP.mySlot=-1;
+  MP.guestConn=conn;
+  conn.dc.onmessage=e=>{
+    let msg;try{msg=JSON.parse(e.data)}catch(err){return}
+    mpGuestOnHostMessage(msg);
+  };
+  conn.dc.onclose=()=>mpGuestHostDisconnected();
+  mpSend(conn.dc,{t:'hello',name:MP.name,session:MP.session});
+  mpSetStatus('Csatlakozva, lobby adatok érkeznek...');
+  mpRender();
+}
+
+/* ---------- Manuális kapcsolatcsere tartalék ---------- */
+async function mpManualHostInvite(){
+  ensureAudio();
+  if(MP.role!=='host'||!MP.inLobby){
+    MP.name=mpCleanName($('mpName').value,'Host');
+    MP.role='host';MP.active=true;MP.inLobby=true;MP.inMatch=false;MP.matchOver=false;
+    MP.mySlot=0;MP.mirror=false;MP.localOrder=mpLocalOrder(MP.format,0);
+    MP.map=mapTheme;MP.difficulty=difficulty;
+    if(!MP.code)MP.code=mpMakeCode(mpCodeRng);
+    mpInitSlots();
+    MP.peerStatus='Közvetítő nélkül, manuális mód';
+    MP.mqttStatus='';
+  }
+  const peer={pc:null,dc:null,slot:-1,name:'Vendég',session:'manual-'+mpRandomId(),
+    transport:'manual',candQueue:[],connKey:'manual:'+mpRandomId()};
+  peer.pc=mpNewPc(null);
+  peer.dc=peer.pc.createDataChannel('ttd',{ordered:true});
+  MP.manualPeer=peer;
+  MP.peers.set(peer.connKey,peer);
+  mpHostWireDc(peer);
+  const offer=await peer.pc.createOffer();
+  await peer.pc.setLocalDescription(offer);
+  await mpWaitIceComplete(peer.pc,4000);
+  const invite=mpB64Encode(JSON.stringify({v:1,kind:'invite',code:MP.code,
+    format:MP.format,map:MP.map,difficulty:MP.difficulty,
+    sdp:peer.pc.localDescription}));
+  $('mpManualInvite').value=invite;
+  mpSetStatus('Meghívó kód kész. Küldd el a vendégnek, a válasz kódját illeszd be alá.');
+  mpRender();
+}
+async function mpManualHostAccept(){
+  const peer=MP.manualPeer;
+  if(!peer){mpSetStatus('Előbb készíts meghívó kódot.');return}
+  try{
+    const data=JSON.parse(mpB64Decode($('mpManualAnswer').value));
+    if(data.kind!=='answer'||!data.sdp)throw new Error('bad');
+    peer.name=mpCleanName(data.name,'Vendég');
+    peer.session=data.session||peer.session;
+    await peer.pc.setRemoteDescription(data.sdp);
+    mpSetStatus('Válasz elfogadva, kapcsolat épül...');
+  }catch(e){
+    mpSetStatus('A válasz kód nem olvasható. Ellenőrizd, hogy teljes kódot illesztettél-e be.');
+  }
+}
+async function mpManualGuestAnswer(){
+  ensureAudio();
+  MP.name=mpCleanName($('mpName').value,'Vendég');
+  try{
+    const data=JSON.parse(mpB64Decode($('mpManualInviteIn').value));
+    if(data.kind!=='invite'||!data.sdp)throw new Error('bad');
+    const pc=mpNewPc(null);
+    MP.manualGuestPc=pc;
+    await pc.setRemoteDescription(data.sdp);
+    const answer=await pc.createAnswer();
+    await pc.setLocalDescription(answer);
+    await mpWaitIceComplete(pc,4000);
+    $('mpManualAnswerOut').value=mpB64Encode(JSON.stringify({v:1,kind:'answer',
+      name:MP.name,session:MP.session,sdp:pc.localDescription}));
+    pc.ondatachannel=e=>{
+      mpGuestConnected({pc,dc:e.channel,transport:'manual'},data.code||'MANUAL');
+    };
+    mpSetStatus('Válasz kód kész. Küldd vissza a hostnak, utána automatikusan csatlakozol.');
+  }catch(e){
+    mpSetStatus('A meghívó kód nem olvasható. Ellenőrizd, hogy teljes kódot illesztettél-e be.');
+  }
+}
+
+/* ---------- Meccs indítása ---------- */
+function mpFinalSlots(){
+  return MP.slots.map((slot,i)=>{
+    if(slot.type==='open'||slot.type==='bot'){
+      return{type:'bot',name:mpBotName(MP.format,i),team:mpSlotTeams(MP.format)[i],
+        color:mpSlotColor(MP.format,i),isHuman:false};
+    }
+    return{type:slot.type,name:slot.name,team:mpSlotTeams(MP.format)[i],
+      color:mpSlotColor(MP.format,i),isHuman:true};
+  });
+}
+function mpStartMatchHost(){
+  if(MP.role!=='host'||!MP.inLobby)return;
+  if(!mpCanStart(MP.slots)){mpSetStatus(mpStartBlockReason(MP.slots));return}
+  ensureAudio();
+  const roster=mpFinalSlots();
+  MP.inMatch=true;MP.matchOver=false;MP.events=[];MP.snapSeq=0;
+  difficulty=MP.difficulty;
+  document.querySelectorAll('.diff').forEach(x=>x.classList.toggle('active',+x.dataset.diff===difficulty));
+  applyMapTheme(MP.map);
+  for(const peer of MP.peers.values()){
+    if(peer.dc&&peer.slot>=0){
+      mpSend(peer.dc,{t:'start',format:MP.format,map:MP.map,difficulty:MP.difficulty,
+        code:MP.code,yourSlot:peer.slot,slots:roster});
+    }
+  }
+  mpStartLocalMatch(roster,0);
+  clearInterval(MP.snapTimer);
+  MP.snapTimer=setInterval(mpBroadcastSnapshot,100);
+  mpBroadcastSnapshot();
+}
+function mpStartLocalMatch(rosterCanonical,mySlot){
+  MP.mySlot=mySlot;
+  MP.mirror=mpMirror(MP.format,mySlot);
+  MP.localOrder=mpLocalOrder(MP.format,mySlot);
+  const localIdx=MP.localOrder.indexOf(mySlot);
+  const roster=MP.localOrder.map(canon=>{
+    const r=rosterCanonical[canon];
+    return{name:r.name,short:r.name,team:MP.mirror?1-r.team:r.team,
+      color:r.color,isHuman:canon===mySlot||(MP.role==='host'&&r.isHuman)};
+  });
+  /* Hostnál a távoli emberi játékosok isHuman=true értéket kapnak,
+     így a bot MI nem mozgatja őket, a bot helyeket viszont igen.
+     Vendégnél csak a saját játékos emberi, szimuláció ott nem fut. */
+  if(MP.role==='host'){
+    MP.localOrder.forEach((canon,li)=>{roster[li].isHuman=rosterCanonical[canon].isHuman});
+  }
+  setSettingsOpen(false);setStatsOpen(false);
+  clearShowcase();
+  $('menuOverlay').hidden=true;$('resultOverlay').hidden=true;
+  $('upgradeOverlay').hidden=true;$('mpOverlay').hidden=true;
+  document.body.classList.remove('menu-open','result-open','upgrade-open');
+  $('errbar').style.display='none';camPanX=0;camPanZ=0;setZoom(camZoom);shake=0;
+  newMatch(MP.format,roster,localIdx);
+  S.running=true;S.paused=false;
+  $('btnPause').textContent='Szünet';
+  setHintDefault();renderHand();updateHud(true);
+  showToast('Multiplayer '+(MP.format==='2v2'?'2 vs 2':'1 vs 1')+' - rombold le az ellenség Flakturmjait');
+  MP.lastPaused=false;MP.lastTime=0;
+  MP.netUnits.clear();MP.netProjs.clear();
+}
+function mpGuestStartMatch(msg){
+  MP.format=msg.format;MP.map=msg.map;MP.difficulty=msg.difficulty;MP.code=msg.code||MP.code;
+  MP.inMatch=true;MP.matchOver=false;MP.inLobby=true;
+  difficulty=MP.difficulty;
+  document.querySelectorAll('.diff').forEach(x=>x.classList.toggle('active',+x.dataset.diff===difficulty));
+  document.querySelectorAll('.mapbtn').forEach(x=>x.classList.toggle('active',x.dataset.map===MP.map));
+  applyMapTheme(MP.map);
+  mpStartLocalMatch(msg.slots,msg.yourSlot);
+  MP.lastSnapAt=performance.now();
+  clearInterval(MP.watchTimer);
+  MP.watchTimer=setInterval(mpGuestWatchdog,1000);
+}
+function mpGuestWatchdog(){
+  if(MP.role!=='guest'||!MP.inMatch||MP.matchOver)return;
+  if(performance.now()-MP.lastSnapAt>7000){
+    mpGuestHostDisconnected('A host kapcsolata megszakadt.');
+  }
+}
+
+/* ---------- Host: snapshot és parancsok ---------- */
+function mpQueueEvent(ev){
+  if(MP.role==='host'&&MP.inMatch&&MP.events.length<80)MP.events.push(ev);
+}
+function mpOnFloater(x,y,z,text,color,big,statusEnt){
+  if(MP.role!=='host'||!MP.inMatch)return;
+  let status=null;
+  if(statusEnt){
+    if(statusEnt.card)status=statusEnt.netId;
+    else if(statusEnt.kind==='flakturm'&&S)status=-(S.structures.indexOf(statusEnt)+2);
+  }
+  mpQueueEvent({k:'f',x:mpR2(x),y:mpR2(y),z:mpR2(z),text,color,big:!!big,status});
+}
+function mpOnAmmoIcon(ent){
+  if(MP.role==='host'&&MP.inMatch&&ent&&ent.card)mpQueueEvent({k:'a',id:ent.netId});
+}
+function mpOnSound(kind,opts){
+  if(MP.role!=='host'||!MP.inMatch)return;
+  if(kind==='deploy'||kind==='error')return;
+  opts=opts||{};
+  mpQueueEvent({k:'s',kind,x:opts.x!==undefined?mpR2(opts.x):null,
+    z:opts.z!==undefined?mpR2(opts.z):null,caliber:opts.caliber||null,
+    big:!!opts.big,arty:!!opts.arty});
+}
+function mpUnitSnapshot(u){
+  const arr=[u.netId,u.ownerSlot,u.card.id,mpR2(u.x),mpR2(u.z),
+    mpR3(u.heading),mpR3(u.turretAng),mpR3(u.elev),Math.ceil(u.hp),
+    u.killList?u.killList.slice():[],u.fireT>0?1:0,u.magLeft||0,
+    u.barrelsLoaded,mpR2(u.cooldown),mpR2(u.burstTimer||0),
+    Math.round(u.dealt||0),Math.round(u.blocked||0),
+    u.shotTs.map(mpR2)];
+  if(u.card.secondary)arr.push(u.secAngs.map(mpR3),u.secShotTs.map(mpR2));
+  else arr.push(null,null);
+  if(u.card.frontGun)arr.push(u.frontAngs.map(mpR3),u.frontShotTs.map(mpR2));
+  else arr.push(null,null);
+  if(u.card.coax)arr.push(u.coaxShotTs.map(mpR2));else arr.push(null);
+  if(u.card.smallTurrets)arr.push(u.smallAngs.map(mpR3),
+    u.smallShotTs.map(row=>row.map(mpR2)));
+  else arr.push(null,null);
+  return arr;
+}
+function mpBuildSnapshot(forSlot){
+  const me=S.players[forSlot];
+  const snap={
+    t:'snap',time:mpR2(S.time),paused:!!S.paused,over:!!S.over,
+    kills:S.kills.slice(),bridges:S.bridges.map(b=>b.owner),
+    mana:S.players.map(p=>mpR2(p.mana)),
+    me:me?{hand:me.hand.slice(),deckNext:me.deck[0]}:null,
+    units:S.units.filter(u=>!u.dead).map(mpUnitSnapshot),
+    wrecks:S.wrecks.map(u=>[u.netId,u.ownerSlot,u.card.id,mpR2(u.x),mpR2(u.z),
+      mpR3(u.heading),mpR3(u.turretAng)]),
+    structures:S.structures.map(s=>[Math.ceil(Math.max(0,s.hp)),s.dead?1:0,
+      mpR3(s.heading),mpR3(s.elev),s.shotTs.map(mpR2),s.barrelsLoaded,mpR2(s.cooldown),
+      (s.cornerGuns||[]).map(g=>[mpR3(g.heading),mpR3(g.elev),mpR2(g.shotT),
+        g.barrelsLoaded,mpR2(g.cooldown)])]),
+    projs:S.projectiles.filter(p=>!p.done).map(p=>{
+      let vx,vy,vz;
+      if(p.indirect){vx=p.vx;vy=p.vy;vz=p.vz}
+      else{
+        const m=p.node&&p.node.matOv;
+        vx=m?m[0]*p.speed:0;vy=m?m[1]*p.speed:0;vz=m?m[2]*p.speed:0;
+      }
+      return[p.netId,mpR2(p.x),mpR2(p.y),mpR2(p.z),mpR2(vx),mpR2(vy),mpR2(vz),
+        p.gold?1:0,p.indirect?1:0];
+    }),
+    events:MP.events
+  };
+  if(MP.snapSeq%5===0&&S.stats){
+    snap.stats={dmg:S.stats.dmg.map(Math.round),towerDmg:S.stats.towerDmg.map(Math.round),
+      deployed:S.stats.deployed.slice(),ammoKills:S.stats.ammoKills.slice(),
+      fires:S.stats.fires.slice(),destroyed:S.stats.destroyed};
+  }
+  return snap;
+}
+function mpBroadcastSnapshot(){
+  if(MP.role!=='host'||!MP.inMatch||!S)return;
+  MP.snapSeq++;
+  for(const peer of MP.peers.values()){
+    if(!peer.dc||peer.dc.readyState!=='open'||peer.slot<0)continue;
+    if(peer.dc.bufferedAmount>262144)continue; /* torlódásnál képkocka kihagyása */
+    mpSend(peer.dc,mpBuildSnapshot(peer.slot));
+  }
+  MP.events=[];
+}
+function mpHostDeploy(peer,msg){
+  if(!MP.inMatch||MP.matchOver||!S||!S.running||S.over)return;
+  if(!mpDeployCommandValid(msg))return;
+  const player=S.players[peer.slot];
+  if(!player)return;
+  const reject=text=>mpSend(peer.dc,{t:'rejectDeploy',msg:text});
+  if(S.paused){reject('Szünet van, lerakás most nem lehetséges.');return}
+  if(player.hand[msg.handIndex]!==msg.cardId){
+    reject('A kártya már nincs a kezedben.');return;
+  }
+  const card=CARD_BY_ID[msg.cardId];
+  if(!card){reject('Ismeretlen kártya.');return}
+  if(!mpInDeployZone(player.team,msg.x,msg.z,DEPLOY_BACK,DEPLOY_FRONT)){
+    reject('Csak a saját lerakási zónádba rakhatsz.');return;
+  }
+  if(player.mana<card.cost){reject('Nincs elég manád ehhez a kártyához.');return}
+  if(limitReached(player,card)){
+    const li=limitInfo(player,card);
+    reject('Max '+li.max+' '+li.label+' lehet lent egyszerre.');return;
+  }
+  let x=msg.x,z=msg.z;
+  if(placementBlocked(msg.cardId,x,z)){
+    const spot=findFreeSpot(player,msg.cardId,x,z);
+    if(!spot){reject('Ide nem rakhatod, túl közel van egy másik egységhez.');return}
+    [x,z]=spot;
+  }
+  if(playCard(player,msg.handIndex,x,z)){
+    mpBroadcastSnapshot();
+  }else reject('A lerakás nem sikerült.');
+}
+function mpOnEndMatch(winner,reason){
+  if(MP.role!=='host'||!MP.inMatch)return;
+  MP.matchOver=true;
+  mpBroadcastSnapshot();
+  mpBroadcast({t:'end',winner,
+    kind:reason&&reason.includes('idő')?'time':'towers'});
+}
+
+/* ---------- Vendég: snapshot alkalmazása és megjelenítés ---------- */
+function mpGuestOnHostMessage(msg){
+  if(msg.t==='lobby'){
+    MP.code=msg.code;MP.format=msg.format;MP.map=msg.map;MP.difficulty=msg.difficulty;
+    MP.mySlot=msg.yourSlot;MP.slots=msg.slots;
+    MP.ready=!!(msg.slots[msg.yourSlot]&&msg.slots[msg.yourSlot].ready);
+    MP.inLobby=true;
+    if(!MP.inMatch||MP.matchOver){
+      $('mpOverlay').hidden=false;
+      $('menuOverlay').hidden=true;$('resultOverlay').hidden=true;
+      document.body.classList.add('menu-open');
+      document.body.classList.remove('result-open');
+    }
+    mpSetStatus('Lobbyban vagy. Helyed: '+(msg.yourSlot+1)+'.');
+    mpRender();
+  }else if(msg.t==='start'){
+    mpGuestStartMatch(msg);
+  }else if(msg.t==='snap'){
+    mpApplySnapshot(msg);
+  }else if(msg.t==='end'){
+    MP.matchOver=true;
+    const localWinner=msg.winner<0?-1:(MP.mirror?1-msg.winner:msg.winner);
+    const reason=msg.kind==='time'
+      ?(localWinner===0?'Lejárt az idő, a csapatod Flakturmjai állnak jobban.'
+        :localWinner===1?'Lejárt az idő, az ellenfél Flakturmjai állnak jobban.'
+        :'Lejárt az idő, a Flakturmok HP-ja egyenlő.')
+      :(localWinner===0?'Az ellenség összes Flakturmja lerombolva.'
+        :'A csapatod összes Flakturmja elesett.');
+    if(S&&!S.over)endMatch(localWinner,reason);
+  }else if(msg.t==='toast'){
+    showToast(msg.msg);
+  }else if(msg.t==='names'){
+    MP.slots=msg.slots.map((s,i)=>Object.assign({},MP.slots[i]||{},s));
+    if(S){
+      MP.localOrder.forEach((canon,li)=>{
+        if(S.players[li]&&msg.slots[canon]){
+          S.players[li].name=msg.slots[canon].name;
+          S.players[li].short=msg.slots[canon].name;
+        }
+      });
+      mpApplyHudNames();
+    }
+  }else if(msg.t==='rejectDeploy'){
+    showToast(msg.msg);playSound('error');
+  }else if(msg.t==='reject'||msg.t==='kicked'){
+    if(MP.inMatch&&!MP.matchOver){
+      mpGuestHostDisconnected(msg.msg||'A host kilépett, a meccs véget ért.');
+      return;
+    }
+    MP.expectClose=true;
+    setTimeout(()=>{MP.expectClose=false},800);
+    mpCleanupConnection();
+    MP.active=false;MP.role=null;MP.inLobby=false;MP.inMatch=false;MP.matchOver=false;
+    MP.slots=[];MP.code='';
+    mpSetStatus(msg.msg||'A csatlakozás elutasítva.');
+    mpRender();
+  }
+}
+function mpApplyHudNames(){
+  if(!S)return;
+  const team0=S.players.filter(p=>p.team===0).map(p=>p.name).join(' + ');
+  const team1=S.players.filter(p=>p.team===1).map(p=>p.name).join(' + ');
+  $('playerNames').textContent=team0;
+  $('enemyNames').textContent=team1;
+}
+function mpLocalOwner(canonSlot){
+  const li=MP.localOrder.indexOf(canonSlot);
+  return S.players[li>=0?li:0];
+}
+function mpApplySnapshot(snap){
+  if(!S||MP.role!=='guest')return;
+  MP.lastSnapAt=performance.now();
+  const prevTime=S.time;
+  S.time=snap.time;
+  if(snap.paused!==MP.lastPaused){
+    MP.lastPaused=snap.paused;
+    showToast(snap.paused?'A host szünetet tart':'Folytatás');
+  }
+  S.paused=!!snap.paused;
+  $('btnPause').textContent=S.paused?'Szünet (host)':'Szünet';
+  if(prevTime<MANA_DOUBLE_AT&&S.time>=MANA_DOUBLE_AT&&mode!=='survival'){
+    showToast('2x mana regen! Mostantól dupla ütemben töltődik a mana.');
+  }
+  S.kills=MP.mirror?[snap.kills[1],snap.kills[0]]:snap.kills.slice();
+  snap.bridges.forEach((owner,i)=>{
+    const localBridge=MP.mirror?2-i:i;
+    const localOwner=owner<0?-1:(MP.mirror?1-owner:owner);
+    S.bridges[localBridge].owner=localOwner;
+    if(bridgeFlags[localBridge]){
+      bridgeFlags[localBridge].mat.color=hex2rgb(localOwner<0?'#9ca3af'
+        :localOwner===0?'#38bdf8':'#f87171');
+    }
+  });
+  MP.localOrder.forEach((canon,li)=>{
+    if(S.players[li]&&snap.mana[canon]!==undefined)S.players[li].mana=snap.mana[canon];
+  });
+  if(snap.me){
+    const h=human();
+    h.hand=snap.me.hand.slice();
+    h.deck=[snap.me.deckNext,...h.deck.filter(id=>id!==snap.me.deckNext)];
+  }
+  if(snap.stats){
+    const flip=a=>MP.mirror?[a[1],a[0]]:a.slice();
+    S.stats.dmg=flip(snap.stats.dmg);
+    S.stats.towerDmg=flip(snap.stats.towerDmg);
+    S.stats.deployed=flip(snap.stats.deployed);
+    S.stats.ammoKills=flip(snap.stats.ammoKills);
+    S.stats.fires=flip(snap.stats.fires);
+    S.stats.destroyed=MP.mirror
+      ?[snap.stats.destroyed[1],snap.stats.destroyed[0]]
+      :snap.stats.destroyed;
+  }
+  /* Egységek egyeztetése */
+  const seen=new Set();
+  for(const arr of snap.units){
+    const[id,ownerSlot,cardId,x,z,heading,turretAng,elev,hp,kills,fire,magLeft,
+      barrelsLoaded,cooldown,burstTimer,dealt,blocked,shotTs,
+      secAngs,secShotTs,frontAngs,frontShotTs,coaxShotTs,smallAngs,smallShotTs]=arr;
+    seen.add(id);
+    const[lx,lz]=mpXform(MP.mirror,x,z);
+    let u=MP.netUnits.get(id);
+    if(!u||u.dead){
+      u=spawnUnit(mpLocalOwner(ownerSlot),cardId,lx,lz);
+      u.netId=id;
+      u.heading=mpAngXform(MP.mirror,heading);
+      u.turretAng=mpAngXform(MP.mirror,turretAng);
+      u.elev=elev;
+      MP.netUnits.set(id,u);
+    }
+    u.hp=hp;u.dealt=dealt;u.blocked=blocked;
+    u.fireT=fire?2:0;u.magLeft=magLeft;
+    u.barrelsLoaded=barrelsLoaded;
+    u.readyBarrels=Array.from({length:barrelsLoaded},(_,i)=>i);
+    u.reloadingBarrels=Array.from({length:Math.max(0,u.barrels-barrelsLoaded)},
+      (_,i)=>barrelsLoaded+i);
+    u.cooldown=cooldown;u.burstTimer=burstTimer;
+    u.shotTs=shotTs.slice();u.shotT=Math.min(...shotTs,9);
+    if(secAngs)u.secAngs=secAngs.map(a=>mpAngXform(MP.mirror,a));
+    if(secShotTs)u.secShotTs=secShotTs.slice();
+    if(frontAngs)u.frontAngs=frontAngs.map(a=>mpAngXform(MP.mirror,a));
+    if(frontShotTs)u.frontShotTs=frontShotTs.slice();
+    if(coaxShotTs)u.coaxShotTs=coaxShotTs.slice();
+    if(smallAngs)u.smallAngs=smallAngs.map(a=>mpAngXform(MP.mirror,a));
+    if(smallShotTs)u.smallShotTs=smallShotTs.map(row=>row.slice());
+    u.killList=Array.isArray(kills)?kills.slice():u.killList;
+    updateGunMarks(u);
+    u.netTarget={x:lx,z:lz,heading:mpAngXform(MP.mirror,heading),
+      turretAng:mpAngXform(MP.mirror,turretAng),elev};
+    if(Math.hypot(u.x-lx,u.z-lz)>14){u.x=lx;u.z=lz;u.heading=u.netTarget.heading}
+  }
+  const wreckIds=new Set(snap.wrecks.map(w=>w[0]));
+  for(let i=S.units.length-1;i>=0;i--){
+    const u=S.units[i];
+    if(seen.has(u.netId))continue;
+    S.units.splice(i,1);
+    if(wreckIds.has(u.netId)){
+      u.dead=true;u.wreck=true;u.wreckT=0;u.wreckLife=7;u.firePuff=0;u.hp=0;
+      if(u.tag)u.tag.remove();
+      charWreck(u);
+      S.wrecks.push(u);
+    }else{
+      MP.netUnits.delete(u.netId);
+      removeUnitView(u);
+    }
+  }
+  /* Roncsok egyeztetése */
+  for(const w of snap.wrecks){
+    const[id,ownerSlot,cardId,x,z,heading,turretAng]=w;
+    if(S.wrecks.some(u=>u.netId===id))continue;
+    const[lx,lz]=mpXform(MP.mirror,x,z);
+    const u=spawnUnit(mpLocalOwner(ownerSlot),cardId,lx,lz);
+    u.netId=id;u.dead=true;u.wreck=true;u.wreckT=0;u.wreckLife=7;u.firePuff=0;u.hp=0;
+    u.heading=mpAngXform(MP.mirror,heading);
+    u.turretAng=mpAngXform(MP.mirror,turretAng);
+    u.spawn=0;u.root.scale=[1,1,1];
+    if(u.tag)u.tag.remove();
+    charWreck(u);
+    S.units.splice(S.units.indexOf(u),1);
+    S.wrecks.push(u);
+    MP.netUnits.set(id,u);
+  }
+  for(let i=S.wrecks.length-1;i>=0;i--){
+    const u=S.wrecks[i];
+    if(!wreckIds.has(u.netId)&&u.wreckT>1){
+      S.wrecks.splice(i,1);
+      MP.netUnits.delete(u.netId);
+      removeUnitView(u);
+    }
+  }
+  /* Flakturmok */
+  snap.structures.forEach((arr,canon)=>{
+    const li=MP.localOrder.indexOf(canon);
+    const s=S.structures[li];if(!s)return;
+    const[hp,dead,heading,elev,shotTs,barrelsLoaded,cooldown,corners]=arr;
+    const wasDead=s.dead;
+    s.hp=hp;s.dead=!!dead;
+    s.heading=mpAngXform(MP.mirror,heading);s.elev=elev;
+    s.shotTs=shotTs.slice();s.shotT=Math.min(...shotTs,9);
+    s.barrelsLoaded=barrelsLoaded;
+    s.readyBarrels=Array.from({length:barrelsLoaded},(_,i)=>i);
+    s.reloadingBarrels=Array.from({length:Math.max(0,s.barrels-barrelsLoaded)},
+      (_,i)=>barrelsLoaded+i);
+    s.cooldown=cooldown;
+    (s.cornerGuns||[]).forEach((gun,gi)=>{
+      const c=corners[gi];if(!c)return;
+      gun.heading=mpAngXform(MP.mirror,c[0]);gun.elev=c[1];gun.shotT=c[2];
+      gun.shotTs=[c[2]];gun.barrelsLoaded=c[3];
+      gun.readyBarrels=c[3]?[0]:[];gun.reloadingBarrels=c[3]?[]:[0];
+      gun.cooldown=c[4];
+    });
+    if(s.dead&&!wasDead){
+      const root=s.view&&s.view.store&&s.view.store.roots[0];
+      if(root)root.vis=false;
+      if(s.tag)s.tag.style.display='none';
+      buildRubble(s.x,s.z);
+      shake=Math.max(shake,.55);
+      playSound('boom',{x:s.x,z:s.z,big:true});
+      showToast(s.name+' elesett');
+      if(selectedUnit===s)selectUnit(null);
+    }
+  });
+  /* Lövedékek */
+  const seenProj=new Set();
+  for(const arr of snap.projs){
+    const[id,x,y,z,vx,vy,vz,gold,indirect]=arr;
+    seenProj.add(id);
+    const[lx,lz]=mpXform(MP.mirror,x,z);
+    const[lvx,lvz]=mpXform(MP.mirror,vx,vz);
+    let p=MP.netProjs.get(id);
+    if(!p){
+      const store={roots:[],opaque:[],decal:[],add:[],puff:[]};
+      let nodeRef,extraNode=null;
+      collectInto(store,()=>{
+        if(indirect){
+          nodeRef=add(null,artyShellGeo,artyShellMat,lx,y,lz);nodeRef.shadow=false;
+          extraNode=add(null,artyBandGeo,artyBandMat,lx,y,lz);extraNode.shadow=false;
+        }else{
+          nodeRef=add(null,tracerGeo,gold?goldTracerMat:tracerMat,lx,y,lz,addList);
+          nodeRef.shadow=false;
+        }
+      });
+      p={netId:id,x:lx,y,z:lz,vx:lvx,vy,vz:lvz,indirect:!!indirect,
+        node:nodeRef,extraNode,store,done:false};
+      MP.netProjs.set(id,p);
+      S.projectiles.push(p);
+    }
+    p.x=lx;p.y=y;p.z=lz;p.vx=lvx;p.vy=vy;p.vz=lvz;
+    mpOrientGuestProj(p);
+  }
+  for(let i=S.projectiles.length-1;i>=0;i--){
+    const p=S.projectiles[i];
+    if(p.netId!==undefined&&!seenProj.has(p.netId)){
+      S.projectiles.splice(i,1);
+      MP.netProjs.delete(p.netId);
+    }
+  }
+  /* Események: sebzésszámok, hangok, lőszer ikon */
+  for(const ev of snap.events||[]){
+    if(ev.k==='f'){
+      const[lx,lz]=mpXform(MP.mirror,ev.x,ev.z);
+      let statusEnt=null;
+      if(ev.status!==null&&ev.status!==undefined){
+        if(ev.status>=0)statusEnt=MP.netUnits.get(ev.status)||null;
+        else{
+          const canon=-ev.status-2;
+          const li=MP.localOrder.indexOf(canon);
+          statusEnt=S.structures[li]||null;
+        }
+      }
+      addFloater(lx,ev.y,lz,ev.text,ev.color,ev.big,statusEnt);
+    }else if(ev.k==='s'){
+      const opts={caliber:ev.caliber||undefined,big:ev.big,arty:ev.arty};
+      if(ev.x!==null&&ev.z!==null){
+        const[lx,lz]=mpXform(MP.mirror,ev.x,ev.z);
+        opts.x=lx;opts.z=lz;
+      }
+      playSound(ev.kind,opts);
+    }else if(ev.k==='a'){
+      const u=MP.netUnits.get(ev.id);
+      if(u)showAmmoIcon(u);
+    }
+  }
+  renderHand();
+}
+function mpOrientGuestProj(p){
+  const dir=V3.norm([p.vx,p.vy,p.vz]);
+  if(p.indirect){
+    orientArtyShell(p);
+    return;
+  }
+  const ref=Math.abs(dir[1])>.95?[1,0,0]:[0,1,0];
+  const rt=V3.norm(V3.cross(ref,dir)),fw=V3.cross(dir,rt);
+  p.node.matOv=new Float32Array([dir[0],dir[1],dir[2],0,rt[0],rt[1],rt[2],0,
+    fw[0],fw[1],fw[2],0,p.x,p.y,p.z,1]);
+}
+/* Vendég képkocka: interpoláció és modellanimáció, szimuláció nélkül. */
+function mpGuestTick(dt){
+  if(!S)return;
+  const blend=1-Math.exp(-dt*12);
+  for(const u of S.units){
+    u.shotT+=dt;
+    if(u.cooldown>0)u.cooldown=Math.max(0,u.cooldown-dt);
+    if(u.burstTimer>0)u.burstTimer=Math.max(0,u.burstTimer-dt);
+    for(let i=0;i<u.shotTs.length;i++)u.shotTs[i]+=dt;
+    for(let i=0;i<u.secShotTs.length;i++)u.secShotTs[i]+=dt;
+    for(let i=0;i<u.frontShotTs.length;i++)u.frontShotTs[i]+=dt;
+    for(let i=0;i<u.coaxShotTs.length;i++)u.coaxShotTs[i]+=dt;
+    for(const row of u.smallShotTs)for(let i=0;i<row.length;i++)row[i]+=dt;
+    if(u.spawn>0){
+      u.spawn-=dt;
+      const sc=1-Math.max(0,u.spawn)*.55;
+      u.root.scale=[sc,sc,sc];
+    }else u.root.scale=[1,1,1];
+    const prevX=u.x,prevZ=u.z;
+    if(u.netTarget&&!S.paused){
+      u.x+=(u.netTarget.x-u.x)*blend;
+      u.z+=(u.netTarget.z-u.z)*blend;
+      u.heading+=angDiff(u.heading,u.netTarget.heading)*blend;
+      u.turretAng+=angDiff(u.turretAng,u.netTarget.turretAng)*blend;
+      u.elev+=(u.netTarget.elev-u.elev)*blend;
+    }
+    u.velX=dt>0?(u.x-prevX)/dt:0;
+    u.velZ=dt>0?(u.z-prevZ)/dt:0;
+    if(u.fireT>0){
+      u.firePuff-=dt;
+      if(u.firePuff<=0){u.firePuff=.075;spawnFireFx(u,1)}
+    }
+    const pose=groundPose(u.x,u.z,u.heading,u.radius,u.card.groundClearance);
+    u.groundY=pose.y;u.groundPitch=pose.pitch;u.groundRoll=pose.roll;
+    const moving=Math.hypot(u.velX,u.velZ);
+    u.root.pos=[u.x,pose.y+(moving>.2?Math.abs(Math.sin(performance.now()*.02+u.x))*.008:0),u.z];
+    u.root.rot[1]=-u.heading;
+    u.api.tur.rot[1]=u.heading-u.turretAng;
+    u.api.elev.rot[2]=u.elev;
+    if(u.api.linkEq)u.api.linkEq();
+    const A=u.card.recoil;
+    u.api.bars.forEach((bar,i)=>{
+      const st=u.shotTs[i]!==undefined?u.shotTs[i]:9;
+      bar.pos[0]=st<.09?-A*st/.09:st<1.8?-A*Math.pow(1-(st-.09)/1.71,2):0;
+    });
+    u.api.flashes.forEach((f,i)=>{
+      const st=u.shotTs[i]!==undefined?u.shotTs[i]:9;
+      f.vis=st<.11;
+    });
+    if(u.api.secTurs)u.api.secTurs.forEach((tur,i)=>{tur.rot[1]=u.heading-u.secAngs[i]});
+    if(u.api.frontTurs)u.api.frontTurs.forEach((tur,i)=>{tur.rot[1]=u.heading-u.frontAngs[i]});
+    if(u.api.smallTurs)u.api.smallTurs.forEach((tur,i)=>{tur.rot[1]=u.heading-u.smallAngs[i]});
+    if(u.api.secBars)u.api.secBars.forEach((bar,i)=>{
+      const st=u.secShotTs[i]!==undefined?u.secShotTs[i]:9;
+      bar.pos[0]=st<.09?-.35*st/.09:st<1.5?-.35*Math.pow(1-(st-.09)/1.41,2):0;
+    });
+    if(u.api.secFlashes)u.api.secFlashes.forEach((f,i)=>{
+      f.vis=(u.secShotTs[i]!==undefined?u.secShotTs[i]:9)<.11;
+    });
+    if(u.api.frontBars)u.api.frontBars.forEach((bar,i)=>{
+      const st=u.frontShotTs[i]!==undefined?u.frontShotTs[i]:9;
+      bar.pos[0]=st<.09?-.3*st/.09:st<1.5?-.3*Math.pow(1-(st-.09)/1.41,2):0;
+    });
+    if(u.api.frontFlashes)u.api.frontFlashes.forEach((f,i)=>{
+      f.vis=(u.frontShotTs[i]!==undefined?u.frontShotTs[i]:9)<.11;
+    });
+    if(u.api.coaxBars)u.api.coaxBars.forEach((bar,i)=>{
+      const st=u.coaxShotTs[i]!==undefined?u.coaxShotTs[i]:9;
+      bar.pos[0]=st<.07?-.18*st/.07:st<.9?-.18*Math.pow(1-(st-.07)/.83,2):0;
+    });
+    if(u.api.coaxFlashes)u.api.coaxFlashes.forEach((f,i)=>{
+      f.vis=(u.coaxShotTs[i]!==undefined?u.coaxShotTs[i]:9)<.09;
+    });
+    if(u.api.smallBars)u.api.smallBars.forEach((bars,i)=>{
+      bars.forEach((bar,b)=>{
+        const st=(u.smallShotTs[i]&&u.smallShotTs[i][b]!==undefined)?u.smallShotTs[i][b]:9;
+        bar.pos[0]=st<.07?-.12*st/.07:st<.7?-.12*Math.pow(1-(st-.07)/.63,2):0;
+      });
+    });
+    if(u.api.smallFlashes)u.api.smallFlashes.forEach((flashes,i)=>{
+      flashes.forEach((f,b)=>{
+        const st=(u.smallShotTs[i]&&u.smallShotTs[i][b]!==undefined)?u.smallShotTs[i][b]:9;
+        f.vis=st<.09;
+      });
+    });
+    if(u.api.track&&moving>.05&&!S.paused){
+      const step=(u.velX*Math.cos(u.heading)+u.velZ*Math.sin(u.heading))*dt;
+      u.api.track.advance(step);
+      for(const w of u.api.rolls)w.g.rot[2]-=step/w.r;
+    }
+    if(u.card.kind==='tank'){
+      const rock=u.shotT<1.5?-.010*Math.sin(u.shotT*14)*Math.exp(-u.shotT*4.2):0;
+      const rel=u.heading-u.turretAng;
+      u.api.roots[0].rot[2]=u.groundPitch+rock*Math.cos(rel);
+      u.api.roots[0].rot[0]=u.groundRoll-rock*Math.sin(rel);
+    }
+  }
+  for(let i=S.wrecks.length-1;i>=0;i--){
+    const u=S.wrecks[i];
+    u.wreckT=(u.wreckT||0)+dt;
+    const life=u.wreckLife||7;
+    u.firePuff-=dt;
+    if(u.firePuff<=0){u.firePuff=.085;spawnFireFx(u,u.wreckT<life*.55?1:.45)}
+    const sinkT=clamp((u.wreckT-(life-1.2))/1.2,0,1);
+    u.root.pos=[u.x,(u.groundY||GROUND_Y+.09)-sinkT*sinkT*2.6,u.z];
+    u.root.rot[1]=-u.heading;
+    if(u.api.tur)u.api.tur.rot[1]=u.heading-u.turretAng;
+    const sc=1-.45*sinkT;u.root.scale=[sc,sc,sc];
+    if(u.wreckT>=life+2){
+      S.wrecks.splice(i,1);
+      MP.netUnits.delete(u.netId);
+      removeUnitView(u);
+    }
+  }
+  for(const s of S.structures){
+    if(s.dead)continue;
+    s.shotT+=dt;
+    if(s.cooldown>0)s.cooldown=Math.max(0,s.cooldown-dt);
+    for(const gun of s.cornerGuns||[])if(gun.cooldown>0)gun.cooldown=Math.max(0,gun.cooldown-dt);
+    for(let i=0;i<s.shotTs.length;i++)s.shotTs[i]+=dt;
+    s.turret.rot[1]=-s.heading-(s.team===0?0:Math.PI);
+    if(s.view.elev)s.view.elev.rot[2]=s.elev;
+    const rockSt=Math.min(s.shotTs[0],s.shotTs[1]);
+    s.turret.pos[0]=rockSt<.09?-.14*rockSt/.09:rockSt<1.4?-.14*Math.pow(1-(rockSt-.09)/1.31,2):0;
+    s.bars.forEach((bar,i)=>{
+      const st=s.shotTs[i];
+      bar.pos[0]=st<.09?-.55*st/.09:st<1.8?-.55*Math.pow(1-(st-.09)/1.71,2):0;
+      if(s.view.centralFlashes[i])s.view.centralFlashes[i].vis=st<.11;
+    });
+    if(s.flag)s.flag.rot[1]=Math.sin(performance.now()*.004)*.25-(s.team===0?0:Math.PI);
+    const now=performance.now()*.001+(s.phase||0);
+    if(s.view.beaconMat){
+      const pulse=.62+.38*Math.sin(now*2.6);
+      s.view.beaconMat.color=[pulse,pulse*.78,pulse*.3];
+    }
+    if(s.view.director)s.view.director.rot[1]=Math.sin(now*.32)*1.15;
+    if(s.view.searchlights)s.view.searchlights.forEach((sl,i)=>{
+      sl.rot[1]=Math.sin(now*.45+i*2.4)*.85;
+    });
+    for(const gun of s.cornerGuns||[]){
+      gun.shotT+=dt;gun.shotTs[0]+=dt;
+      const cv=gun.view;
+      cv.g.rot[1]=-gun.heading-(s.team===0?0:Math.PI);
+      cv.elev.rot[2]=gun.elev;
+      const st=gun.shotT;
+      cv.bar.pos[0]=st<.09?-.42*st/.09:st<1.5?-.42*Math.pow(1-(st-.09)/1.41,2):0;
+      cv.flash.vis=st<.11;
+    }
+  }
+  if(!S.paused){
+    for(const p of S.projectiles){
+      if(p.netId===undefined)continue;
+      if(p.indirect)p.vy-=26*dt;
+      p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;
+      if(p.indirect&&Math.random()<.5){
+        spawnPuff([p.x,p.y,p.z],[0,.1,0],'#d8d2c4',.3,.35,.7,.4);
+      }
+      mpOrientGuestProj(p);
+    }
+  }
+  updateEffects(dt);
+  riverMat.uvOff[1]=(riverMat.uvOff[1]+dt*.12)%1;
+}
+function mpSendDeploy(card,handIndex,localX,localZ){
+  const[cx,cz]=mpXform(MP.mirror,localX,localZ);
+  const ok=mpSend(MP.guestConn&&MP.guestConn.dc,
+    {t:'deploy',handIndex,cardId:card.id,x:mpR2(cx),z:mpR2(cz)});
+  if(!ok)showToast('Nincs kapcsolat a hosttal');
+  return ok;
+}
+
+/* ---------- Kilépés, visszavágó, kapcsolatbontás ---------- */
+function mpCleanupConnection(){
+  clearInterval(MP.snapTimer);clearInterval(MP.watchTimer);
+  mpSigHostStop();
+  for(const peer of MP.peers.values()){
+    try{if(peer.dc)peer.dc.close()}catch(e){}
+    try{peer.pc.close()}catch(e){}
+  }
+  MP.peers.clear();
+  if(MP.guestConn){
+    try{MP.guestConn.dc.close()}catch(e){}
+    try{MP.guestConn.pc.close()}catch(e){}
+    MP.guestConn=null;
+  }
+  MP.manualPeer=null;MP.manualGuestPc=null;
+}
+function mpLeaveIfActive(){
+  if(!MP.active||MP.leaving)return;
+  MP.leaving=true;
+  if(MP.role==='host'){
+    mpBroadcast({t:'reject',msg:'A host kilépett a lobbyból.'});
+  }else if(MP.role==='guest'&&MP.guestConn){
+    mpSend(MP.guestConn.dc,{t:'leave'});
+  }
+  setTimeout(()=>{
+    mpCleanupConnection();
+    MP.active=false;MP.role=null;MP.inLobby=false;MP.inMatch=false;MP.matchOver=false;
+    MP.slots=[];MP.code='';MP.peerStatus='';MP.mqttStatus='';MP.status='';
+    MP.leaving=false;
+    $('btnMultiplayer').classList.remove('active');
+    mpRender();
+  },60);
+}
+function mpLeaveToMenu(){
+  mpLeaveIfActive();
+  showModeSelector();
+}
+function mpGuestHostDisconnected(reason){
+  if(MP.leaving||MP.role!=='guest'||MP.expectClose)return;
+  const wasInMatch=MP.inMatch&&!MP.matchOver;
+  mpCleanupConnection();
+  MP.active=false;MP.role=null;MP.inLobby=false;MP.inMatch=false;MP.matchOver=false;
+  MP.slots=[];MP.code='';
+  $('mpOverlay').hidden=true;
+  showModeSelector();
+  showToast(reason||(wasInMatch
+    ?'A host kapcsolata megszakadt, a meccs véget ért.'
+    :'A host kilépett a lobbyból.'));
+}
+function mpBackToLobby(){
+  if(MP.role==='host'){
+    MP.inMatch=false;MP.matchOver=false;MP.inLobby=true;
+    clearInterval(MP.snapTimer);
+    MP.slots.forEach((slot,i)=>{
+      if(i===0){slot.ready=true;return}
+      if(slot.type==='guest')slot.ready=false;
+      if(slot.type==='bot'&&slot.tookOver){
+        /* kiesett vendég helye visszavágónál újra nyitott */
+        MP.slots[i]={type:'open',name:'',ready:false,connected:false,session:null};
+      }
+    });
+    mpBroadcastLobby();
+    $('resultOverlay').hidden=true;
+    document.body.classList.remove('result-open');
+    mpOpenOverlay();
+    mpSetStatus('Vissza a lobbyba. Kész jelzés után indítható a visszavágó.');
+  }else if(MP.role==='guest'){
+    MP.inMatch=false;MP.matchOver=false;MP.ready=false;
+    clearInterval(MP.watchTimer);
+    mpSend(MP.guestConn&&MP.guestConn.dc,{t:'again'});
+    $('resultOverlay').hidden=true;
+    document.body.classList.remove('result-open');
+    mpOpenOverlay();
+    mpSetStatus('Vissza a lobbyba, a host indíthatja a visszavágót.');
+  }
+  mpRender();
+}
+
+/* ---------- Multiplayer felület eseményei ---------- */
+$('btnMultiplayer').addEventListener('click',mpOpenOverlay);
+$('startMultiplayer').addEventListener('click',mpOpenOverlay);
+$('mpCloseBtn').addEventListener('click',()=>{ensureAudio();mpCloseOverlay()});
+$('mpCreateBtn').addEventListener('click',mpCreateLobby);
+$('mpJoinBtn').addEventListener('click',mpJoinWithCode);
+$('mpJoinCode').addEventListener('input',e=>{
+  e.target.value=mpNormalizeCode(e.target.value);
+});
+$('mpJoinCode').addEventListener('keydown',e=>{
+  if(e.key==='Enter')mpJoinWithCode();
+});
+$('mpCopyCodeBtn').addEventListener('click',()=>{
+  if(MP.code)mpCopyText(MP.code,'Lobby kód másolva: '+MP.code);
+});
+$('mpRegenBtn').addEventListener('click',mpRegenerateCode);
+$('mpFormat1').addEventListener('click',()=>{
+  if(MP.inLobby&&MP.slots.some(s=>s.type==='guest')){
+    mpSetStatus('Formátumot csak üres lobbyban lehet váltani.');return;
+  }
+  MP.format='1v1';
+  if(MP.role==='host'&&MP.inLobby){mpInitSlots();mpBroadcastLobby()}
+  mpRender();
+});
+$('mpFormat2').addEventListener('click',()=>{
+  if(MP.inLobby&&MP.slots.some(s=>s.type==='guest')){
+    mpSetStatus('Formátumot csak üres lobbyban lehet váltani.');return;
+  }
+  MP.format='2v2';
+  if(MP.role==='host'&&MP.inLobby){mpInitSlots();mpBroadcastLobby()}
+  mpRender();
+});
+$('mpMapSel').addEventListener('change',e=>{
+  MP.map=e.target.value;
+  if(MP.role==='host'&&MP.inLobby)mpBroadcastLobby();
+  mpRender();
+});
+$('mpDiffSel').addEventListener('change',e=>{
+  MP.difficulty=+e.target.value;
+  if(MP.role==='host'&&MP.inLobby)mpBroadcastLobby();
+  mpRender();
+});
+$('mpName').addEventListener('change',e=>{
+  MP.name=mpCleanName(e.target.value,MP.role==='guest'?'Vendég':'Host');
+  e.target.value=MP.name;
+  if(MP.role==='host'&&MP.inLobby){
+    MP.slots[0].name=MP.name;mpBroadcastLobby();
+  }else if(MP.role==='guest'&&MP.inLobby&&MP.guestConn){
+    mpSend(MP.guestConn.dc,{t:'name',name:MP.name});
+  }
+  mpRender();
+});
+$('mpReadyBtn').addEventListener('click',()=>{
+  MP.ready=!MP.ready;
+  mpSend(MP.guestConn&&MP.guestConn.dc,{t:'ready',ready:MP.ready});
+  mpRender();
+});
+$('mpStartBtn').addEventListener('click',mpStartMatchHost);
+$('mpLeaveBtn').addEventListener('click',mpLeaveToMenu);
+$('mpManualHostBtn').addEventListener('click',mpManualHostInvite);
+$('mpManualCopyInviteBtn').addEventListener('click',()=>{
+  const v=$('mpManualInvite').value;
+  if(v)mpCopyText(v,'Meghívó kód másolva');
+});
+$('mpManualAcceptBtn').addEventListener('click',mpManualHostAccept);
+$('mpManualGuestBtn').addEventListener('click',mpManualGuestAnswer);
+$('mpManualCopyAnswerBtn').addEventListener('click',()=>{
+  const v=$('mpManualAnswerOut').value;
+  if(v)mpCopyText(v,'Válasz kód másolva');
+});
+mpRender();
+
 /* ================= Indítás ================= */
 $('deckTitle').textContent='Mind a '+CARDS.length+' kártya';
 $('cardCountIntro').textContent='A '+CARDS.length+' saját 3D modelled kártyaként kerül a csatatérre. Minden játékosnak egy hatalmas beton Flakturmja van. Törd át a három széles acélhíd valamelyikén, és rombold le az ellenség tornyát.';
@@ -16409,7 +18287,8 @@ function frame(now){
     /* A rázkódás mindig lecseng, szünetben és meccs vége után is,
        különben a győzelmi képernyő örökké rázkódna. */
     if(shake>0)shake=Math.max(0,shake-dt*1.6);
-    if(S&&S.running&&!S.paused)update(dt);
+    if(MP.active&&MP.role==='guest'&&MP.inMatch&&S&&S.running)mpGuestTick(dt); /* vendég: snapshot interpoláció */
+    else if(S&&S.running&&!S.paused)update(dt);
     else if(S){updateEffects(dt);riverMat.uvOff[1]=(riverMat.uvOff[1]+dt*.12)%1}
     updateEngineSounds(dt);
     if(S&&S.over)shake=0; /* eredményképernyőn sosem rázkódik, akkor sem, ha egy effekt utólag állítaná */
