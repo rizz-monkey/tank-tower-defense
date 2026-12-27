@@ -419,7 +419,7 @@
            Minden patch +0,01 (0.51, 0.52, ...), kivéve ha új tank
            kerül be, akkor +0,1 (például 0.5 után 0.6, a százados
            rész nullázódik). Minden módosításnál itt kell emelni. -->
-      <div class="version-tag" id="versionTag">Béta: 0.83</div>
+      <div class="version-tag" id="versionTag">Béta: 0.84</div>
       <p id="cardCountIntro">A saját 3D modelleid kártyaként kerülnek a csatatérre. Minden játékosnak egy hatalmas beton Flakturmja van. Törd át a három széles acélhíd valamelyikén, és rombold le az ellenség tornyát.</p>
       <div class="row">
         <button class="btn primary big-btn" id="start1v1" type="button">1 vs 1 bot ellen</button>
@@ -521,7 +521,7 @@
         <li>A bal alsó fogaskerék Beállítások gombbal bármikor külön-külön ki- és bekapcsolhatod a tankok nevét, a HP csíkot, a HP számot, az újratöltési csíkot és az újratöltési számlálót (a neveket billentyűzettel az N gombbal is). Alapból a nevek, a HP szám és az újratöltési számláló be van kapcsolva, a HP csík és az újratöltési csík ki van kapcsolva. Az újratöltési számláló azt mutatja, hány másodperc van hátra az újratöltésből, a csíktól függetlenül kapcsolható.</li>
         <li>A baráti egységek neve és HP száma zöld, az ellenségeseké piros, így csata közben is könnyű megkülönböztetni őket. A kilőtt tank nem tűnik el azonnal: elszenesedett, égő roncs marad a pályán pár másodpercig, aztán elsüllyed.</li>
         <li>Meccs közben a bal alsó Statisztika gombbal élő statisztikát nézhetsz: kilövések, sebzés, lőszerrobbanások, kigyújtások, és típusonként is, miből mennyit lőtt ki a csapatod és az ellenfél. A kill állás az óra alatt is mindig látszik. Egy lerakott egységre vagy Flakturmra kattintva a kis statisztikakártyán, a kilövések sora alatt sárgával kiemelve az adott egység saját kiosztott és felfogott sebzése is látszik.</li>
-        <li>Csatatéren bármelyik lerakott egységre és bármelyik Flakturmra is rányomhatsz: kis statisztikakártya jelenik meg a páncéljával (tanknál test és torony elöl, oldalt, hátul, Flakturmnál a betonpáncél), a felfogott sebzésével, a kiosztott sebzésével és a kilövéseivel, név szerint is, többszörös kilövésnél darabszámmal, például Tiger I ×2. A kártyán minden löveg tulajdonsága is rajta van: űrméret és lőszertípus, átlagsebzés, átütés (gold lőszerrel együtt, ha van), újratöltés, lőtáv, szórás és sebzés másodpercenként, táras, ikercsöves és sortüzes lövegeknél a külön mechanikával. Flakturmnál a középső iker 128 mm-es fő löveg és a négy sarok 88 mm-es löveg külön sorban szerepel, mindegyiknél a saját kiosztott sebzésével és kilövéseivel. A kártya követi az egységet és élőben frissül, másik egységre vagy Flakturmra nyomva átvált, a földre nyomva, a kártya X gombjával vagy egy kézben lévő kártyára koppintva eltűnik.</li>
+        <li>Csatatéren bármelyik lerakott egységre és bármelyik Flakturmra is rányomhatsz: kis statisztikakártya jelenik meg a páncéljával (tanknál test és torony elöl, oldalt, hátul, Flakturmnál a betonpáncél), a felfogott sebzésével, a kiosztott sebzésével és a kilövéseivel, név szerint is, többszörös kilövésnél darabszámmal, például Tiger I ×2. A kártyán minden löveg tulajdonsága is rajta van: űrméret és lőszertípus, átlagsebzés, átütés (gold lőszerrel együtt, ha van), újratöltés, lőtáv, szórás és sebzés percenként (DPM), táras, ikercsöves és sortüzes lövegeknél a külön mechanikával. Flakturmnál a középső iker 128 mm-es fő löveg és a négy sarok 88 mm-es löveg külön sorban szerepel, mindegyiknél a saját kiosztott sebzésével és kilövéseivel. A kártya követi az egységet és élőben frissül, másik egységre vagy Flakturmra nyomva átvált, a földre nyomva, a kártya X gombjával vagy egy kézben lévő kártyára koppintva eltűnik.</li>
         <li>A festés minden egységnél történelmileg hű, második világháborús, és sokféle: lerakáskor a nemzetéhez illő sémákból sorsol, 93 százalék eséllyel a pályához illő családból (mezőn erdei és mezei színek, például német háromszínű, pöttyös Hinterhalt vagy korongmintás álca, havason téli fehér mosás, sivatagon homokszín és sivatagi barna, vulkánin sötét és szürke), 7 százalékban pedig a nemzet egyéb második világháborús sémáiból, például Dunkelgelb vagy Dunkelgrau. Ugyanaz a tank lerakásonként más mintaváltozattal, eltolással és mérettel jelenik meg. A görgőkre és a lánctalp fogaskerekeire az álcaminta nem megy rá, azok egyszínűek. Kivétel a szovjet egység: az minden pályán zöld festést kap, szürkét és homokszínt sosem, de zöldön belül sok árnyalat és többféle zöld terepminta jár neki. A T-34 ezen belül 4BO zöld, zöld-barna vagy zöld-fekete festést kap, havas pályán pedig téli meszelést is. A Flak ágyúkra (Flakzwilling 40, Flak 40, Flak 41) csak három festés jár, mindig a pályához illően: mezőn és vulkánin páncélszürke, havason fehér, sivatagon sivatagi barna, és mindhárom csövén 9 vastagabb fehér kiválósági csík van festve, nem külön karikaként. A felület is véletlenszerű minden lerakáskor, a botok egységeinél is: fele eséllyel sima, fele eséllyel érdes öntött fém. Ez csak a látványt érinti, a páncélt és a sebzést nem. Lerakáskor a festés és a felület neve nem íródik ki.</li>
       </ul>
     </details>
@@ -7504,13 +7504,19 @@ return {roots:[tank],tur,elev,bars,flashes,rolls,secTurs,secBars,secFlashes,coax
   track:{advance:d=>{toff-=d/SC;tracks()}}};
 }
 
-/* ===== AMX 50 Foch B: Robi jóváhagyott modellje (Foch-B-v6.html)
-   geometriája változatlanul, a kompakt adapterrel a játék
-   modellregiszteréhez igazítva: 3 fehér csík a csövön, sima cipős
+/* ===== AMX 50 Foch B: Robi jóváhagyott modellje (Foch-B-v7.html)
+   geometriája, a kompakt adapterrel a játék
+   modellregiszteréhez igazítva: a test/alváz 10 cm-rel lejjebb ül
+   a futóműhöz képest, az elülső sárvédők szélesebbek és jobban
+   kitüremkednek a frontpáncél elé, a lánctalp eleje és az elülső
+   fogaskerék előrébb került és látszik a frontpáncél előtt, a
+   löveg körüli gömb lövegpajzs nagyobb, hátrébb ül, és a teteje
+   áthidaló lemezzel összeér a felső páncéllal/tetőéllel, nincs
+   közte lépcső vagy rés. 3 fehér csík a csövön, sima cipős
    doboz találkozás a front és az oldallemez között, teljes kör
-   francia kokárda embléma mindkét oldalon, kijjebb álló lövegpajzs,
-   teljesen sima hátlap, testhossz 7,8 m, teljes hossz löveggel
-   10,8 m. A festés alapja a francia kék (#16283d) a WoT verzió
+   francia kokárda embléma mindkét oldalon, teljesen sima hátlap,
+   testhossz 7,8 m, teljes hossz löveggel 10,8 m.
+   A festés alapja a francia kék (#16283d) a WoT verzió
    szerint, Robi kérésére; az applyPaint a Foch B-nél ebből és a
    francia zöld-barna álcából sorsol, a kék a leggyakoribb. A felső
    felépítmény a test része, a tur csomópont csak a löveg
@@ -7520,7 +7526,7 @@ function build_fochb(){
 const paint=Mat('#16283d',.15,.62);
 const kit=compactKit(paint,g=>{for(const[c,r]of[['#b0281e',100],['#e8e6da',66],['#1f3f8a',33]]){g.fillStyle=c;g.beginPath();g.arc(128,128,r,0,7);g.fill()}});
 const {M,hexa,slab,box,lathe,cyl,plane,triGeo,P,K,ST,BR,RU,nodeAt}=kit;
-const tank=node(null),hull=node(tank);
+const tank=node(null),hull=nodeAt(tank,[0,-.1,0]); /* v7: test/alváz 10 cm-rel lejjebb a futóműhöz képest */
 /* páncéltest */
 const sh=F=>{const tris=[];for(const f of F)for(let i=1;i<f.length-1;i++){const a=f[0],b=f[i],c=f[i+1];tris.push([a,b,c],[a,c,b])}return triGeo(tris)};
 const sk=(x,w,z0,z1,b0,b1,t0,t1)=>M(hull,hexa([[x-w,b0,z0],[x+w,b0,z0],[x+w,b1,z1],[x-w,b1,z1],[x-w,t0,z0],[x+w,t0,z0],[x+w,t1,z1],[x-w,t1,z1]]));
@@ -7528,7 +7534,7 @@ M(hull,slab([.98,.42,-3.9,3.15],[.98,1.18,-3.9,3.9]));M(hull,slab([1.62,1.18,-3.
 for(const x of[-1,1]){const l=(u,y,z)=>[x*u,y,z],n=l(1.62,1.02,3.9),J=l(1.62,1.6,2.78),T=l(1.62,2.52,1.18),C=l(1.62,2.52,.35),Q=l(1.62,1.52,1.65),R=l(1.62,1.52,-3.9),U=l(1.62,2.52,-3.9),n0=l(0,1.02,3.9),k0=l(0,1.6,2.78),t0=l(0,2.52,1.18),u0=l(0,2.52,-3.9);
 M(hull,sh([[n0,n,J,k0],[k0,J,T,t0],[J,Q,C,T],[n,Q,J],[Q,R,U,C],[t0,T,C,U,u0],[u0,U,R,l(0,1.52,-3.9)],[n,l(1.62,1.18,3.9),l(1.62,1.18,2.1),Q]]));
 // nagy dobozos sárvédő elöl és ötrészes kötény
-sk(x*1.34,.32,1.85,3.25,1.02,1.02,1.62,1.48);sk(x*1.34,.32,3.25,3.95,1.02,.9,1.48,1.14);
+sk(x*1.38,.36,1.85,3.3,1.02,1.02,1.64,1.52);sk(x*1.38,.36,3.3,4.14,1.02,.84,1.52,1.16);
 for(let i=0;i<5;i++){const z=-3.9+i*1.16;sk(x*1.66,.035,z,z+1.13,.86,i%2?.9:.82,1.54,1.54)}
 M(hull,box(.04,.04,3),[x*1.66,1.66,-1.1],undefined,K);
 M(hull,box(.06,.5,1.05),[x*1.66,2.08,-2.75],[0,0,x*.41],K,{metal:.6});for(let j=0;j<6;j++)M(hull,box(.11,.48,.07),[x*1.67,2.08,-3.18+j*.17],[0,0,x*.41],ST);
@@ -7549,10 +7555,10 @@ M(w,lathe([[0,-.24],[r*.82,-.24],[r*.82,-.2],[r,-.2],[r,.2],[r*.82,.2],[r*.72,.1
 M(w,lathe([[r*.98,.2],[r*.98,.215],[r*.84,.215]],20),[0,0,0],[0,x*Math.PI/2,0],K);
 for(let i=0;i<6;i++){const a=i*Math.PI/3;M(w,box(.05,.07,.07),[x*.2,Math.sin(a)*r*.5,Math.cos(a)*r*.5],undefined,ST)}
 if(teeth)for(let i=0;i<14;i++){const a=i*Math.PI/7;M(w,box(.46,.09,.07),[0,Math.sin(a)*r*1.05,Math.cos(a)*r*1.05],[-a,0,0],ST)}}};
-for(let i=0;i<6;i++)wheel(-2.68+i*1.04,.55,.42,0,-.12);wheel(3.38,.75,.34,0,-.12);wheel(-3.48,.75,.37,1,-.12);
+for(let i=0;i<6;i++)wheel(-2.68+i*1.04,.55,.42,0,-.12);wheel(3.56,.72,.35,1,-.12);wheel(-3.48,.75,.37,1,-.12);
 /* lánctalp: ívhossz szerinti LUT */
 const path=[[-2.68,.09],[2.52,.09]],arc=(z,y,r,a,b)=>{for(let i=0;i<=10;i++){const t=(a+(b-a)*i/10)*Math.PI/180;path.push([z+r*Math.cos(t),y+r*Math.sin(t)])}};
-arc(3.38,.75,.41,-60,90);path.push([2.52,1.02],[1.48,.96],[.44,1.02],[-.6,.96],[-1.64,1.02],[-2.68,1.02]);arc(-3.48,.75,.43,90,240);path.push(path[0]);
+arc(3.56,.72,.43,-62,90);path.push([2.52,1.02],[1.48,.96],[.44,1.02],[-.6,.96],[-1.64,1.02],[-2.68,1.02]);arc(-3.48,.75,.43,90,240);path.push(path[0]);
 const L=[0];for(let i=1;i<path.length;i++)L.push(L[i-1]+Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]));
 const len=L[L.length-1],nl=Math.floor(len/.17),links=[];
 function at(s){s=((s%len)+len)%len;let i=1;while(L[i]<s)i++;const a=path[i-1],b=path[i],t=(s-L[i-1])/(L[i]-L[i-1]||1);return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,Math.atan2(a[1]-b[1],b[0]-a[0])]}
@@ -7562,10 +7568,13 @@ links.push({n:l,x,s:i*len/nl})}
 let toff=0;
 function tracks(){for(const l of links){const[z,y,a]=at(l.s+toff);l.n.pos=[z,y,-l.x];l.n.rot[2]=-a}}
 tracks();
-/* löveg: kijjebb álló lövegpajzs, 3 fehér csík, üreges csőtorkolat */
-const tur=nodeAt(tank,[0,1.9,1.68]),elev=nodeAt(tur,[0,0,0]);
-M(elev,lathe([[0,-.28],[.56,-.28],[.58,.05],[.5,.38],[.34,.58],[0,.62]],28),[0,0,.16]);
-M(elev,lathe([[.34,.42],[.3,.88],[.21,.94],[0,.94]],22),[0,0,.16]);
+/* löveg: nagyobb, hátrébb ülő gömb lövegpajzs, teteje áthidaló
+   lemezzel a felső páncélhoz/tetőélhez ér, 3 fehér csík,
+   üreges csőtorkolat */
+const tur=nodeAt(tank,[0,1.8,1.68]),elev=nodeAt(tur,[0,0,0]);
+M(tur,hexa([[-.6,.34,-.62],[.6,.34,-.62],[.52,.4,.3],[-.52,.4,.3],[-.6,.66,-.62],[.6,.66,-.62],[.5,.6,.3],[-.5,.6,.3]]));
+M(elev,lathe([[0,-.3],[.6,-.3],[.62,.02],[.54,.36],[.37,.56],[0,.6]],28),[0,0,.08]);
+M(elev,lathe([[.37,.38],[.32,.84],[.21,.92],[0,.92]],22),[0,0,.08]);
 const barWrap=nodeAt(elev,[0,0,.45]),bar=node(barWrap);
 M(bar,lathe([[0,0],[.18,0],[.18,.55],[.14,.65],[.125,2],[.155,2.05],[.155,2.35],[.11,2.4],[.095,4.2],[.125,4.22],[.125,4.34],[0,4.34]],20));
 for(const z of[2.52,2.78,3.04])M(bar,lathe([[.105,0],[.126,0],[.12,.13],[.1,.13]],20),[0,0,z],undefined,[.92,.92,.88]);
@@ -14857,7 +14866,7 @@ function renderHand(){
   $('nextCard').textContent=CARD_BY_ID[h.deck[0]].name+' ('+CARD_BY_ID[h.deck[0]].cost+')';
 }
 function renderDetail(){
-  const c=CARD_BY_ID[detailId],dps=Math.round(c.dmg*(c.barrels||1)/c.reload);
+  const c=CARD_BY_ID[detailId],dpm=Math.round(gunDps(c,c)*60); /* DPM: sebzés percenként, tárasnál fenntartható érték */
   $('detail').innerHTML='<h3>'+c.name+'</h3>'
     +'<div class="full">'+c.full+' - '+c.role+'</div>'
     +'<p class="trait">'+c.trait+'</p>'
@@ -14876,7 +14885,7 @@ function renderDetail(){
     +(c.frontGun?'<div class="d wide"><small>Első testlöveg</small>Testbe épített '+c.frontGun.caliber+' mm-es löveg, lő is: '+c.frontGun.dmg+' sebzés, '+c.frontGun.pen+' mm átütés (gold 20%: '+c.frontGun.goldPen+' mm), '+c.frontGun.reload+' mp újratöltés, '+fmtRange(c.frontGun.range)+' m lőtáv, oldaliránya plusz-mínusz kb. 15 fok, azon túl a test fordul lassan célra.</div>':'')
     +(c.secondary?'<div class="d wide"><small>Hátsó Maus tornyok</small>Külön-külön forognak és lőnek, csak szabad rálátással: előrefelé néző testnél nem lőnek át a saját fő tornyon és testen, csak oldalra, hátra, vagy a fő torony mellett tisztán elhaladó átlós irányba. Tornyonként '+c.secondary.dmg+' sebzés, '+c.secondary.pen+' mm átütés (gold 20%: '+c.secondary.goldPen+' mm), '+c.secondary.caliber+' mm, '+c.secondary.reload+' mp újratöltés, '+fmtRange(c.secondary.range)+' m lőtáv.'+(c.coax?' A 7,5 cm koaxiális is lő, szintén csak szabad rálátással, újratöltése '+c.coax.reload+' mp: tornyonként '+c.coax.dmg+' sebzés, '+c.coax.pen+' mm átütés, '+fmtRange(c.coax.range)+' m lőtáv.':'')+'</div>':'')
     +(c.smallTurrets?'<div class="d wide"><small>Kis tornyok</small>4 kerek torony, fejenként 4 cső, összesen 4x4x'+c.smallTurrets.caliber+' mm Flak, külön-külön forognak és lőnek, csak szabad rálátással, a saját testen át nem, és csak olyan ellenségre, amit valahol át tudnak ütni: tornyonként a négy cső egymás után lő, nem egyszerre, csövenként '+c.smallTurrets.dmg+' sebzés, '+c.smallTurrets.pen+' mm átütés, csövenként '+String(c.smallTurrets.reload).replace('.',',')+' mp újratöltés (tornyonként kb. 0,44 mp-ként egy lövés), '+fmtRange(c.smallTurrets.range)+' m lőtáv</div>':'')
-    +'<div class="d"><small>Sebzés / mp</small>'+(c.smartAmmo?Math.round(c.dmg/c.reload)+' AP / '+Math.round(c.heDmg/c.reload)+' HE':(dps+(c.frontGun?Math.round(c.frontGun.dmg/c.frontGun.reload):0)+(c.secondary?Math.round(c.secondary.dmg*c.secondary.barrels/c.secondary.reload):0)+(c.coax?Math.round(c.coax.dmg*c.coax.barrels/c.coax.reload):0)+(c.smallTurrets?Math.round(c.smallTurrets.dmg*c.smallTurrets.barrels*(c.smallTurrets.barrelsPerTurret||1)/c.smallTurrets.reload):0))+(c.secondary?' (fő löveg '+dps+(c.frontGun?' + első löveg '+Math.round(c.frontGun.dmg/c.frontGun.reload):'')+' + Maus tornyok '+Math.round(c.secondary.dmg*c.secondary.barrels/c.secondary.reload)+(c.coax?' + koaxiális '+Math.round(c.coax.dmg*c.coax.barrels/c.coax.reload):'')+(c.smallTurrets?' + kis tornyok '+Math.round(c.smallTurrets.dmg*c.smallTurrets.barrels*(c.smallTurrets.barrelsPerTurret||1)/c.smallTurrets.reload):'')+')':''))+'</div>'
+    +'<div class="d"><small>Sebzés / perc (DPM)</small>'+(c.smartAmmo?Math.round(c.dmg/c.reload*60)+' AP / '+Math.round(c.heDmg/c.reload*60)+' HE':(dpm+(c.frontGun?Math.round(gunDps(c.frontGun)*60):0)+(c.secondary?Math.round(gunDps(c.secondary)*60):0)+(c.coax?Math.round(gunDps(c.coax)*60):0)+(c.smallTurrets?Math.round(gunDps(c.smallTurrets)*60):0))+(c.secondary?' (fő löveg '+dpm+(c.frontGun?' + első löveg '+Math.round(gunDps(c.frontGun)*60):'')+' + Maus tornyok '+Math.round(gunDps(c.secondary)*60)+(c.coax?' + koaxiális '+Math.round(gunDps(c.coax)*60):'')+(c.smallTurrets?' + kis tornyok '+Math.round(gunDps(c.smallTurrets)*60):'')+')':''))+'</div>'
     +'<div class="d"><small>Lőtáv</small>'+rangeText(c)+'</div>'
     +(c.splash?'<div class="d"><small>Szórás (splash)</small>'+fmtRange(c.splash)+' m sugár, távolsággal csökkenő sebzés</div>':'')
     +'<div class="d"><small>Sebesség</small>'+(c.kind==='flak'?'mozgásképtelen':c.speed.toFixed(2).replace('.',',')+' m/mp')+'</div>'
@@ -15127,7 +15136,7 @@ $('unitCard').addEventListener('click',e=>{
 });
 /* Lövegtulajdonságok kiírása a statisztikakártyára: űrméret,
    lőszertípus, átlagsebzés, átütés, újratöltés, lőtáv, szórás és
-   sebzés/másodperc, a táras, csövenként töltő és sortüzes
+   sebzés/perc (DPM), a táras, csövenként töltő és sortüzes
    mechanikával együtt. */
 const fmtStatNum=v=>String(Math.round(v*100)/100).replace('.',',');
 function gunReloadText(gun,card){
@@ -15159,7 +15168,7 @@ function gunBlockHtml(title,gun,opts){
     +'<span>Sebz. '+damageText+' · Átüt. '+penText+' · Töltés '+gunReloadText(gun,opts.card)+'</span>'
     +'<span>Lőtáv '+(opts.rangeLabel||fmtRange(gun.range)+' m')
     +' · Szórás '+gun.disp.toFixed(2).replace('.',',')
-    +' · Sebz./mp '+(gun.smartAmmo?Math.round(gun.dmg/gun.reload)+'-'+Math.round(gun.heDmg/gun.reload):Math.round(dps))+(opts.dpsLabel?' '+opts.dpsLabel:'')+'</span>'
+    +' · DPM '+(gun.smartAmmo?Math.round(gun.dmg/gun.reload*60)+'-'+Math.round(gun.heDmg/gun.reload*60):Math.round(dps*60))+(opts.dpsLabel?' '+opts.dpsLabel:'')+'</span>'
     +(extra?'<span>'+extra+'</span>':'')
     +'</div>';
 }
