@@ -419,7 +419,7 @@
            Minden patch +0,01 (0.51, 0.52, ...), kivéve ha új tank
            kerül be, akkor +0,1 (például 0.5 után 0.6, a százados
            rész nullázódik). Minden módosításnál itt kell emelni. -->
-      <div class="version-tag" id="versionTag">Béta: 0.86</div>
+      <div class="version-tag" id="versionTag">Béta: 1.06</div>
       <p id="cardCountIntro">A saját 3D modelleid kártyaként kerülnek a csatatérre. Minden játékosnak egy hatalmas beton Flakturmja van. Törd át a három széles acélhíd valamelyikén, és rombold le az ellenség tornyát.</p>
       <div class="row">
         <button class="btn primary big-btn" id="start1v1" type="button">1 vs 1 bot ellen</button>
@@ -508,13 +508,13 @@
         <li>Válassz kártyát a kezedből, majd koppints vagy kattints a saját (bal oldali, zöldessárgával jelölt) lerakási zónádra. Ha a zónán kívülre kattintasz, az egység akkor is lerakódik: a kattintásoddal egy vonalban, a zóna legközelebbi pontjára kerül, tehát például a híd felé túl messzire kattintva a zóna elejére, ugyanabba a sávba, oldalra kikattintva pedig a zóna oldalélére. Egységet nem rakhatsz másik egységbe: köztük mindig kell egy kis távolság, a botokra is ez vonatkozik. A zóna széles, és a hídhoz közelebb ér, így a Flak ágyúk előrébb téve a hidat és a túlpart elejét is fedezik, a tankok pedig hamarabb érnek a hídhoz. Védelmi lövegből (Flakzwilling 40, Flak 40, Flak 41) korlát nélkül, bármennyi lehet egyszerre lent, a botokra is ez vonatkozik. Önjáró lövegből (Conqueror GC, T92 HMC, Bat.-Châtillon 155 58) játékosonként legfeljebb 3 lehet egyszerre lent, a botokra is ez vonatkozik. A kártyasáv kompakt és áttetsző, a Kártyák gombbal összecsukható, hogy a csatatérből minél több látszódjon; mobilon a csatatér a képernyő nagy részét kitölti.</li>
         <li>Az önjáró lövegek (arty) hátul maradnak, nem mennek előre a híd felé, és indirekt ívben az egész pályát belövik igazi tüzérségi gránáttal. A becsapódás nagy robbanással területre sebez: a közeli ellenségek mind sebződnek, távolság szerint csökkenő mértékben, a földön pedig megperzselt kráter marad, ami lassan elhalványul. A Conqueror GC 234 mm-es tarackja átlag 1000-et, a T92 HMC 240 mm-es tarackja átlag 1100-at sebez, de az újratöltésük hosszú (46, illetve 49 másodperc). A francia Bat.-Châtillon 155 58 táras: 3 lövedék van a tárában, lövedékenként átlag 680-at sebez, táron belül 10 másodpercenként lő, a kiürült tár újratöltése 52 másodperc, tornya körbefordul és gyors. Mindhárom páncélja vékony, és menet közben nem lőnek. Nem mozgásképtelenek: újratöltés közben tolatva hátrafelé mozognak a saját térfél hátulja felé, a löveget az ellenség felé tartva, így távolságot tartanak, és nem várják meg álló helyzetben, amíg a közeledő ellenség lőtávon belülre ér és kilövi őket. Mindig a pálya leghátsó sávjában, egymástól elszórva állnak be biztonságban, nem torlódnak egymás mellé: lerakás után is először oda állnak be, és ellenség nélkül is ott maradnak, a lerakási pontra nem mennek vissza előre. Ha hátrafelé menekülve betöltenek, nem pazarolják el a töltött időt a hátramenetre: 1,5 másodpercre megállnak, és csak ezután lőnek (közeledő ellenségre elsőként), lövés után pedig újabb 1,5 másodpercet állva várnak, mielőtt újra elindulnának: utána az újratöltés alatt folytatják a hátramenetet és újra távolságot tartanak, fenyegetéskor pedig oldalra térnek ki a közeledő ellenség elől. Oldalra mozgáskor az egész testük oldalra fordul és úgy haladnak, tolatáskor pedig a testük a menetirány vonalába fordul: a lánctalpuk egy vonalban van a haladás irányával, az elejük az ellenség felé néz, és úgy tolatnak hátra, sosem féloldalasan vagy oldalra csúszva. A Flakturmot sosem lövik, és a szórás sem sebzi a tornyot, akkor sem, ha közvetlenül mellette álló ellenségre csapódik be a lövedék: a tornyot csak a tankok és a Flak ágyúk tudják lerombolni.</li>
         <li>Minden játékosnak pontosan egy Flakturmja van: hatalmas, második világháborús beton légvédelmi torony, mint a bécsiek. 1 vs 1-ben egy-egy, 2 vs 2-ben mind a négy játékosnak egy-egy. A győzelemhez az ellenség összes Flakturmját le kell rombolni 1 órán (60 percen) belül, az óra 60:00-ról számol vissza.</li>
-        <li>A tankok maguktól haladnak a sávjuk hídján át az ellenséges Flakturm felé. A tornyuk célra fordul, az ágyújuk hátrasiklik tüzeléskor, a Flakturm ikerágyúja és a négy sarok 88 mm-es Flakja pedig visszalő. A Flak ágyúk (Flakzwilling 40, Flak 40, Flak 41) viszont mozgásképtelenek, ahogy a valóságban is: ahova lerakod őket, ott maradnak, csak a lövegük fordul célra. A táras, hosszú tárújratöltésű tankok (AMX 50 Foch B, WT auf E 100 és minden hasonló clip egység) a tár kifogyása után taktikailag visszavonulnak a saját bázisukig tolatva, homlokkal az ellenség felé, ott kb. 30 fokos páncél-szögeléssel várják ki a teljes tárújratöltést, utána újra előrenyomulnak. Ha már csak egyetlen élő ellenséges egység van, és egy tank éppen azzal harcol lőtávon belül, a tank a testével is felé fordul, hogy a homlokpáncélját mutassa neki, ne az oldalát. A HP-juk: Flakzwilling 40: 750, Flak 40: 560, Flak 41: 600. A Flakzwilling 40 lőtávja 84 m, a Flak 40 és a 88 mm-es Flak 41 lőtávja 80 m (a tankok és páncélvadászok lőtávja 44,8 és 80 m között van, a legnagyobb a Landkreuzer P. 1000 Ratte: minden lövege 80 m lőtávval lő, és mindegyiket használja is). A lerakási zóna elejéről a hídon túl, a túlpart nagy részét is fedezik, hátrébb téve pedig biztonságosabban lőhetnek.</li>
+        <li>A tankok maguktól haladnak a sávjuk hídján át az ellenséges Flakturm felé. A tornyuk célra fordul, az ágyújuk hátrasiklik tüzeléskor, a Flakturm ikerágyúja és a négy sarok 88 mm-es Flakja pedig visszalő. A Flak ágyúk (Flakzwilling 40, Flak 40, Flak 41) viszont mozgásképtelenek, ahogy a valóságban is: ahova lerakod őket, ott maradnak, csak a lövegük fordul célra. A táras, hosszú tárújratöltésű tankok (AMX 50 Foch B, AMX 50 Foch 155, WT auf E 100 és minden hasonló clip egység) a tár kifogyása után taktikailag visszavonulnak a saját bázisukig tolatva, homlokkal az ellenség felé, ott kb. 30 fokos páncél-szögeléssel várják ki a teljes tárújratöltést, utána újra előrenyomulnak. Ha már csak egyetlen élő ellenséges egység van, és egy tank éppen azzal harcol lőtávon belül, a tank a testével is felé fordul, hogy a homlokpáncélját mutassa neki, ne az oldalát. A HP-juk: Flakzwilling 40: 750, Flak 40: 560, Flak 41: 600. A Flakzwilling 40 lőtávja 84 m, a Flak 40 és a 88 mm-es Flak 41 lőtávja 80 m (a tankok és páncélvadászok lőtávja 44,8 és 80 m között van, a legnagyobb a Landkreuzer P. 1000 Ratte: minden lövege 80 m lőtávval lő, és mindegyiket használja is). A lerakási zóna elejéről a hídon túl, a túlpart nagy részét is fedezik, hátrébb téve pedig biztonságosabban lőhetnek.</li>
         <li>Gyenge pontra célzás: mindenki, a saját egységeid, a botok, a Flak ágyúk, a Flakturm ikerágyúja és a négy sarok 88 mm-es Flakja is a cél gyenge pontjaira törekszik lőni, tankonként eltérő helyre. Szemből az alsó lemezt, a parancsnoki kupolát, a torony pofáját és a tetőpáncélt keresik, oldalról a test és a torony vékonyabb oldalát, hátulról a hátpáncélt. A célzás a lövész valódi nézőpontjából történik: a csőtorkolat magassága és a távolság dönti el, melyik felület látszik egyáltalán. Sík terepen az alacsonyabb IS-7 nem lőheti a Maus toronytetőjét, mert alulról nem lát rá; tetőtalálat csak akkor jöhet, ha a lövész magasabban van a célnál, például a Flakturm lövegei felülről, hídon álló tank lejjebb álló célra, vagy a magasabb tank alacsonyabb célra, és ilyenkor is a beesési szög számít: lapos szögben a lövedék a tetőn lepattanhat, meredekebben átütheti. Felülről az alsó lemez és a lánctalp egyre kevésbé látszik és egyre rosszabb szögben találja el a lövedék, alulról viszont az alsó lemez jobban látszik. A kupolából alacsony lövész közelről csak a tetejét látja a toronytető éle fölött. A lövedék vizuálisan is oda repül, ahova a találat szól: kupolatalálatnál a kupolára, alsólemeznél alacsonyan a test elejére, lánctalpnál oldalra lent, nem mindig a tank közepére. A gyenge pont eltalálásának esélye a löveg pontosságától és a távolságtól is függ: minden ágyúnak saját szórásértéke van, a kártya részleteinél látszik, és a kisebb érték pontosabb löveget jelent. A pontos lövegek, például a Tiger II és a Jagdtiger hosszú ágyúja vagy a Flakok, közelről gyakran eltalálják a gyenge pontot, a pontatlanok, például a KV-2 tarackja, az IS-7, a Type 5 Heavy és az önjáró lövegek, sokkal ritkábban, és minél messzebbről lő valaki, annál inkább az erős részekre megy a találat, ezért lepattanás továbbra is előfordulhat. A kisebb gyenge pont, például a kupola és a toronytető, nehezebben eltalálható, mint a nagy torony pofa vagy alsó lemez, a lánctalp eltalálása is pontosságfüggő. Például a Jagdtiger felső felépítménye elöl 250 mm, de az alsó lemeze csak 100 mm döntött és a kupolája is gyenge, a T95-öt szemből a két nagy kupoláján lehet átütni, a Mausnál elölről a torony pofája és az alsó lemez a cél, a kupolája nem gyenge pont: túl kicsi, és a Maus olyan magas, hogy azt senki nem tudná kilőni, arra nem is céloznak, a modellen természetesen ott marad a kupola. A Landkreuzer P. 1000 Ratte toronytetője és parancsnoki kupolája sem gyenge pont, közvetlen tanktűz azokra nem céloz és nem is overmatch-eli őket, a modellen ott maradnak, szemből csak az alsó lemeze a cél; az arty viszont felülről érkezve a 90 mm-es tetőn repeszsebzéssel mindig sebezheti. A Tiger II-nél az alsó lemez és a torony pofája, az IS-7-nél az alsó lemez és a toronytető a cél. A kártya részleteinél minden járműnél fel vannak sorolva a gyenge pontjai és a löveg pontossága. Átütő gyengepont-találatnál a játék ki is írja, melyik gyenge pontot találták el.</li>
-        <li>Páncél és átütés, World of Tanks mintára: a találat helye dönt. Külön számít a test és a torony eleje, oldala és hátulja, a döntött homloklemez és az alsó lemez, oldalt pedig a lánctalp is eltalálható. Szemből a Maus tornya 260 mm, döntött teste még vastagabbnak számít, a KV-2 Gold AP lövedéke sem üti át megbízhatóan, ezért ilyenkor repesz (HE) lőszerrel lő rá, és csak kis repeszsebzést okoz: sem a 700-as AP, sem a 910-es HE teljes sebzését nem kapja be a Maus. Oldalról és hátulról viszont minden sokkal sebezhetőbb. A becsapódási szög is számít: rossz szögnél a lövedék láthatóan és hallhatóan lepattan a fémről, meredekebb találatnál pedig átütés nélkül szétfröccsen. A becsapódási szög háromdimenziós: a vízszintes szög mellett a magasságkülönbség is számít, ezért a döntött homloklemez felülről kevésbé döntöttnek, az alsó lemez felülről meredekebbnek számít, a függőleges toronyoldalt pedig felülről érkező lövés is szögben találja el. Az overmatch pontosan úgy működik, mint a World of Tanksben, minden páncéllemezre, a toronytetőre is: AP lövedék 70 foknál nagyobb becsapódási szögnél automatikusan lepattan, kivéve ha a kalibere több mint háromszorosa a lemez névleges vastagságának, akkor extrém szögben sem pattan le, csak az effektív vastagság dönti el az átütést. Ha a kaliber több mint kétszerese a lemeznek, a normalizálás is megnő a WoT képletével (5 fok szorozva 1,4-gyel és a kaliber osztva a lemezvastagság kétszeresével), így a döntött lemez effektív vastagsága csökken. HE lövedékre egyik szabály sem vonatkozik, az sosem pattan le. A játék a gyenge pont neve mellett ki is írja, ha overmatch volt. Például a 128 mm-es ágyú a 40 mm-es toronytetőt overmatch-eli, mert 128 nagyobb mint 120, az IS-7 50 mm-es tetőjét viszont nem, ahhoz 150 mm feletti kaliber kellene, a Maus 60 mm-es tetőjét pedig még a 170 mm-es Jagdpanzer E 100 sem, ahhoz 180 mm feletti kaliber kellene. A toronytető, illetve a felső felépítmény tetejének vastagsága járművenként: Maus 60 mm, KV-2 40 mm, Tiger I 40 mm, Tiger II 40 mm, Object 279 (e) 30 mm, Jagdpanzer E 100 70 mm, IS-7 50 mm, ISU-152 30 mm, Jagdtiger 40 mm, T95 38 mm, Conqueror GC 40 mm, T92 HMC nyitott küzdőtér 12 mm, Bat.-Châtillon 155 58: 14 mm, Type 5 Heavy 60 mm, FV230 Canopener 40 mm, WT auf E 100 10 mm, Object 268 Version 4 20 mm, AMX 50 Foch B 30 mm, T-34 20 mm, T26E4 Super Pershing 25 mm. Ezek a kártya részleteinél is fel vannak sorolva a gyenge pontok között, és az indirekt arty találat is ezzel a valódi tetővastagsággal számol. Kivétel a Landkreuzer P. 1000 Ratte: a toronytetője és a parancsnoki kupolája nem gyenge pont, közvetlen tanktűz nem célozza és nem overmatch-eli őket, indirekt arty találatnál viszont 90 mm tetőpáncél számít nála: az arty a tetejét nem üti át, de repeszsebzéssel mindig sebez rajta, a sebzése sosem nulla. Az Object 279 (e) teste elöl 240 mm döntött, tornya elöl 305 mm, ezért szemből szinte semmi nem üti át, az alsó lemeze viszont gyengébb pont, oldalról (test 182 mm, torony 217 mm) és hátulról (100, illetve 97 mm) pedig sebezhető. A Jagdpanzer E 100-nak nincs tornya: felső felépítménye elöl 250 mm, oldalt 120 mm, hátul 150 mm, teste elöl 200 mm döntött, oldalt 120 mm, hátul 150 mm. A 170 mm-es lövege 299 mm-t üt át és átlag 1050-et sebez, de a löveg csak plusz-mínusz 8 fokot fordul oldalra, azon túl az egész testnek kell a cél felé fordulnia, ezért oldalról meglepve lassan reagál. Az IS-7 teste elöl 150 mm erősen döntött V alakú csukaorr, oldalt 150 mm, hátul 100 mm; tornya elöl 240 mm, oldalt 185 mm, hátul 94 mm, az alsó lemeze gyengébb pont. A 130 mm-es S-70 250 mm-t üt át és átlag 490-et sebez, a tank pedig gyors. Az ISU-152-nek sincs tornya: felső felépítménye elöl 90 mm, oldalt 75 mm, hátul 60 mm, teste elöl 90 mm, oldalt 90 mm, hátul 60 mm, ezért oldalról és hátulról könnyen átüthető. A 152 mm-es BL-10 260 mm-t üt át és átlag 750-et sebez, de a löveg csak plusz-mínusz 8 fokot fordul oldalra, azon túl az egész testnek kell a cél felé fordulnia. A Jagdtigernek sincs tornya: felső felépítménye elöl 250 mm, oldalt 80 mm, hátul 80 mm, teste elöl felül 250 mm, alsó lemeze csak 100 mm döntött gyenge pont, oldalt és hátul 80 mm, ezért szemből a felső része rendkívül kemény, az alsó lemezre, oldalra és hátra viszont sebezhető. A 128 mm-es Pak 44 276 mm-t üt át és átlag 560-at sebez, a löveg plusz-mínusz 10 fokot fordul oldalra, azon túl az egész testnek kell a cél felé fordulnia. A T95-nek sincs tornya: felső felépítménye és teste elöl 305 mm, oldalt 152 mm, hátul viszont csak 51 mm, ezért szemből szinte semmi nem üti át, hátulról nagyon sebezhető. A 155 mm-es AT Gun T7 276 mm-t üt át és átlag 750-et sebez, de a löveg oldalra csak -10/+11 fokot fordul, azon túl az egész testnek kell a cél felé fordulnia, és a tank lassú is. A japán Type 5 Heavy teste elöl 310 mm, oldalt 160 mm, hátul 150 mm; tornya elöl 315 mm, oldalt 210 mm, hátul 170 mm, ezért szemből és oldalról is rendkívül kemény. A 150 mm-es lövege 257 mm-t üt át és átlag 700-at sebez, de lassú és 18,7 másodpercenként lő. Az FV230 Canopener teste elöl 200 mm, oldalt 100 mm, hátul 40 mm; tornya elöl 260 mm, oldalt 110 mm, hátul 70 mm, ezért szemből kemény, hátulról viszont nagyon sebezhető. A WT auf E 100 teste elöl 80 mm döntött, oldalt 50 mm, hátul 40 mm; hatalmas tornya viszont csak 20 mm elöl, 10 mm oldalt és 8 mm hátul, ezért a tornyát szinte minden átüti, HE lövedékkel is, a 128 mm-es ágyúja pedig táras. Az Object 268 Version 4 felső felépítménye elöl 300 mm, oldalt 100 mm, hátul 45 mm; teste elöl 260 mm döntött, oldalt 100 mm, hátul 45 mm, ezért szemből rendkívül kemény, az alsó lemeze alsó része, a búvónyílása, oldala és hátulja viszont sebezhető. Az AMX 50 Foch B felső felépítménye és teste elöl 180 mm erősen döntött, oldalt 80 mm, hátul 40 mm, ezért szemből kemény, az alsó lemeze viszont csak 120 mm döntött, a távmérője és a 30 mm-es teteje is gyenge pont, oldala és hátulja pedig sebezhető. A 120 mm-es AC SA46 táras: 6 lövedék, lövedékenként 400 átlagsebzés, 257 mm átütés, táron belül 2 másodpercenként lő, vagyis 10 másodperc alatt akár 2400 sebzést is kioszt, a kiürült tár újratöltése viszont 38 másodperc. A löveg csak plusz-mínusz 10 fokot fordul oldalra, azon túl az egész testnek kell a cél felé fordulnia, de a tank gyors, WoT végsebessége 50 km/h, alapfestése francia kék. A T-34 közepes tank teste elöl 45 mm erősen döntött, oldalt és hátul 40 mm; tornya minden oldalon 52 mm, ezért gyors és olcsó, de szinte minden átüti, az alsó lemeze, a kupolája és a 20 mm-es toronyteteje gyenge pont. A 76 mm-es S-54 átlag 115-öt sebez, 112 mm-t üt át, gold lőszerrel 189 mm-t, és 2,9 másodpercenként lő. Az amerikai T26E4 Super Pershing közepes tank teste elöl 102 mm döntött, oldalt 76 mm, hátul 51 mm; tornya elöl 102 mm, oldalt és hátul 76 mm, elöl távközös pótpáncél lemezzel és oldalsó szárnyakkal, ezért szemből a tornya a névlegesnél keményebb, az alsó lemeze, a parancsnoki kupolája és a 25 mm-es toronyteteje viszont gyenge pont. A 90 mm Gun T15E1 átlag 240-et sebez, 202 mm-t üt át, gold lőszerrel 258 mm-t, és 8 másodpercenként lő. A Landkreuzer P. 1000 Ratte teste és fő tornya elöl 360 mm, oldalt 200 mm, hátul 150 mm, ezért szemből szinte semmi nem üti át, az alsó lemeze viszont csak 220 mm döntött gyenge pont, oldala és hátulja is sebezhető, a toronytetője és a parancsnoki kupolája viszont nem gyenge pont, közvetlen tanktűz nem célozza és nem overmatch-eli őket, az arty viszont felülről a 90 mm-es tetőn repesszel mindig sebezheti. Az iker 280 mm-es SK C/34 csövenként 1400-at sebez és 380 mm-t üt át, az első, testbe épített 128 mm-es löveg 490-et sebez 246 mm átütéssel, 12 másodpercenként, plusz-mínusz kb. 15 fok oldaliránnyal, a két hátsó Maus torony külön-külön, saját célra fordulva tornyonként 490-et sebez 246 mm átütéssel, 12 másodpercenként, a 7,5 cm koaxiálisuk is lő tornyonként 110 sebzéssel, 150 mm átütéssel, 4 másodpercenként, a négy kerek kis torony pedig fejenként négycsöves, összesen 4x4x20 mm-es Flakként lő külön-külön: tornyonként a négy cső egymás után tüzel, nem egyszerre, csövenként 35 sebzés, 60 mm átütés, egy cső 1,75 másodperc alatt tölt újra, így tornyonként kb. 0,44 másodpercenként jön a következő lövés. A kis tornyok csak olyan ellenségre lőnek, amit valahol át tudnak ütni: ha a cél minden elérhető pontja, a gyenge pontokkal, a lánctalppal és a plusz 25 százalékos átütésdobással együtt is túl vastag, arra nem lőnek. A Ratte minden lövege 80 m lőtávval lő, és mindegyiket használja is: minden tornya külön forog és lő, égéskor viszont egyik sem tüzel. A hátsó Maus tornyok, a 7,5 cm koaxiálisuk (4 másodpercenként lő) és a négy kis torony csak szabad rálátással tüzel: előrefelé néző testnél nem lőnek át a saját fő tornyon és testen, csak oldalra, hátra, vagy a fő torony mellett tisztán elhaladó átlós irányba. A teste sokkal lassabban fordul, mint a többi tanké, kb. 7,5 fok másodpercenként. A Flak ágyúkon gyakorlatilag nincs páncél, róluk semmi nem pattan le.</li>
-        <li>Minden sebzés átlagsebzés, mint a WoT-ban: minden lövés plusz-mínusz 25 százalékot szór, és az átütés is ugyanígy szór. A 490-es átlagsebzés tehát 368 és 613 között sebez. A KV-2 kivételével minden tank és páncélvadász, valamint a Flakzwilling 40 minden lövésénél 20 százalék eséllyel prémium gold lőszert használ, ilyenkor az átlagos átütés a WoT gold érték: Flakzwilling 40 311, Maus 311, Tiger I 237, Tiger II 285, Object 279 (e) 320, Jagdpanzer E 100 420, IS-7 303, ISU-152 292, Jagdtiger 352, T95 320, Type 5 Heavy 290, FV230 Canopener 318, WT auf E 100 352, Object 268 Version 4 360, AMX 50 Foch B 325, T-34 189, T26E4 Super Pershing 258, Landkreuzer P. 1000 Ratte fő löveg 460, első 128 mm-es és hátsó Maus tornyok 311 mm. A többi 80 százalékban a normál átütés számít, és a gold átütés is plusz-mínusz 25 százalékot szór. A gold lövedék nyomvonala sötétebb narancssárga. A KV-2 nem sorsol 20 százalékos gold esélyt, hanem minden lövésnél a célpont látható páncélja és gyenge pontjai, a becsapódási szög és a távolság alapján választ lőszert a WoT értékei közül: sima AP 110 mm átütés és 700 átlagsebzés, Gold AP 136 mm átütés és 700 átlagsebzés, repesz (HE) 86 mm átütés és 910 átlagsebzés. Ha a repesz is át tudja ütni a célt, vagyis a becsült átütési esélye legalább kb. 50 százalék (például 50 mm effektív páncélra a 86 mm-es HE biztosan jó), akkor repesszel lő, nem AP-val. Ha a repesz már nem ütné át megbízhatóan, de a Gold AP nagyon nagy, legalább kb. 70 százalékos eséllyel átütné a plusz-mínusz 25 százalékos átütésdobással és a távolsági csökkenéssel együtt (például 105 mm effektív páncélra a 86 mm-es repesz már nem jó, a 136 mm-es Gold AP viszont igen), akkor Gold AP-val lő 136 mm átütéssel. Ha a Gold AP sem ütné át nagyon nagy eséllyel (például 200 mm effektív páncélt biztosan nem), akkor is repesszel lő, mert az átütés nélkül is repeszsebzést okoz. Így harang-görbe szerint választ: nagyon papír célra repesz, kevésbé papír célra Gold AP, kemény célra megint repesz. A sima AP-t a játékban nem használja, mert a Gold AP ugyanazzal a 700-as sebzéssel mindig jobban átüt. A Flak 40, a Flak 41 és az önjáró lövegek nem kapnak gold lőszert, a Flakturm ikerágyújának átütése továbbra is 352 mm, a sarok 88 mm-es Flakoké 237 mm, gold lőszer nélkül. A sebzésszám és a statisztika mindig a tényleges HP-veszteséget mutatja: egy 300 HP-s célt 1100-as alfa sem vihet nulla alá, ilyenkor -300 jelenik meg. Mellélövés minden lövedéknél 1-5 százalék között van: a pontos löveg közelről 1-2 százalék körül téveszt, a pontatlan ágyú és a messziről lövő gyakrabban, de 5 százalék fölé sosem megy. Nagyon közelről viszont nem lehet mellé lőni: 15 méteren belül sosem téveszt senki, 15 és 30 méter között a mellélövés esélye fokozatosan nő a teljes értékre, 30 méter fölött pedig változatlan. A Mellé, Lepattant, Nem ütötte át, Gyenge pont és hasonló feliratok a tank neve fölött jelennek meg, hogy ne takarják ki a HP-t és a sebzésszámokat.</li>
+        <li>Páncél és átütés, World of Tanks mintára: a találat helye dönt. Külön számít a test és a torony eleje, oldala és hátulja, a döntött homloklemez és az alsó lemez, oldalt pedig a lánctalp is eltalálható. Szemből a Maus tornya 260 mm, döntött teste még vastagabbnak számít, a KV-2 Gold AP lövedéke sem üti át megbízhatóan, ezért ilyenkor repesz (HE) lőszerrel lő rá, és csak kis repeszsebzést okoz: sem a 700-as AP, sem a 910-es HE teljes sebzését nem kapja be a Maus. Oldalról és hátulról viszont minden sokkal sebezhetőbb. A becsapódási szög is számít: rossz szögnél a lövedék láthatóan és hallhatóan lepattan a fémről, meredekebb találatnál pedig átütés nélkül szétfröccsen. A becsapódási szög háromdimenziós: a vízszintes szög mellett a magasságkülönbség is számít, ezért a döntött homloklemez felülről kevésbé döntöttnek, az alsó lemez felülről meredekebbnek számít, a függőleges toronyoldalt pedig felülről érkező lövés is szögben találja el. Az overmatch pontosan úgy működik, mint a World of Tanksben, minden páncéllemezre, a toronytetőre is: AP lövedék 70 foknál nagyobb becsapódási szögnél automatikusan lepattan, kivéve ha a kalibere több mint háromszorosa a lemez névleges vastagságának, akkor extrém szögben sem pattan le, csak az effektív vastagság dönti el az átütést. Ha a kaliber több mint kétszerese a lemeznek, a normalizálás is megnő a WoT képletével (5 fok szorozva 1,4-gyel és a kaliber osztva a lemezvastagság kétszeresével), így a döntött lemez effektív vastagsága csökken. HE lövedékre egyik szabály sem vonatkozik, az sosem pattan le. A játék a gyenge pont neve mellett ki is írja, ha overmatch volt. Például a 128 mm-es ágyú a 40 mm-es toronytetőt overmatch-eli, mert 128 nagyobb mint 120, az IS-7 50 mm-es tetőjét viszont nem, ahhoz 150 mm feletti kaliber kellene, a Maus 60 mm-es tetőjét pedig még a 170 mm-es Jagdpanzer E 100 sem, ahhoz 180 mm feletti kaliber kellene. A toronytető, illetve a felső felépítmény tetejének vastagsága járművenként: Maus 60 mm, KV-2 40 mm, Tiger I 40 mm, Tiger II 40 mm, Object 279 (e) 30 mm, Jagdpanzer E 100 70 mm, IS-7 50 mm, ISU-152 30 mm, Jagdtiger 40 mm, T95 38 mm, Conqueror GC 40 mm, T92 HMC nyitott küzdőtér 12 mm, Bat.-Châtillon 155 58: 14 mm, Type 5 Heavy 60 mm, FV230 Canopener 40 mm, WT auf E 100 10 mm, Object 268 Version 4 20 mm, AMX 50 Foch B 30 mm, AMX 50 Foch 155 30 mm, T-34 20 mm, T26E4 Super Pershing 25 mm, FV4005 14 mm. Ezek a kártya részleteinél is fel vannak sorolva a gyenge pontok között, és az indirekt arty találat is ezzel a valódi tetővastagsággal számol. Kivétel a Landkreuzer P. 1000 Ratte: a toronytetője és a parancsnoki kupolája nem gyenge pont, közvetlen tanktűz nem célozza és nem overmatch-eli őket, indirekt arty találatnál viszont 90 mm tetőpáncél számít nála: az arty a tetejét nem üti át, de repeszsebzéssel mindig sebez rajta, a sebzése sosem nulla. Az Object 279 (e) teste elöl 240 mm döntött, tornya elöl 305 mm, ezért szemből szinte semmi nem üti át, az alsó lemeze viszont gyengébb pont, oldalról (test 182 mm, torony 217 mm) és hátulról (100, illetve 97 mm) pedig sebezhető. A Jagdpanzer E 100-nak nincs tornya: felső felépítménye elöl 250 mm, oldalt 120 mm, hátul 150 mm, teste elöl 200 mm döntött, oldalt 120 mm, hátul 150 mm. A 170 mm-es lövege 299 mm-t üt át és átlag 1050-et sebez, de a löveg csak plusz-mínusz 8 fokot fordul oldalra, azon túl az egész testnek kell a cél felé fordulnia, ezért oldalról meglepve lassan reagál. Az IS-7 teste elöl 150 mm erősen döntött V alakú csukaorr, oldalt 150 mm, hátul 100 mm; tornya elöl 240 mm, oldalt 185 mm, hátul 94 mm, az alsó lemeze gyengébb pont. A 130 mm-es S-70 250 mm-t üt át és átlag 490-et sebez, a tank pedig gyors. Az ISU-152-nek sincs tornya: felső felépítménye elöl 90 mm, oldalt 75 mm, hátul 60 mm, teste elöl 90 mm, oldalt 90 mm, hátul 60 mm, ezért oldalról és hátulról könnyen átüthető. A 152 mm-es BL-10 260 mm-t üt át és átlag 750-et sebez, de a löveg csak plusz-mínusz 8 fokot fordul oldalra, azon túl az egész testnek kell a cél felé fordulnia. A Jagdtigernek sincs tornya: felső felépítménye elöl 250 mm, oldalt 80 mm, hátul 80 mm, teste elöl felül 250 mm, alsó lemeze csak 100 mm döntött gyenge pont, oldalt és hátul 80 mm, ezért szemből a felső része rendkívül kemény, az alsó lemezre, oldalra és hátra viszont sebezhető. A 128 mm-es Pak 44 276 mm-t üt át és átlag 560-at sebez, a löveg plusz-mínusz 10 fokot fordul oldalra, azon túl az egész testnek kell a cél felé fordulnia. A T95-nek sincs tornya: felső felépítménye és teste elöl 305 mm, oldalt 152 mm, hátul viszont csak 51 mm, ezért szemből szinte semmi nem üti át, hátulról nagyon sebezhető. A 155 mm-es AT Gun T7 276 mm-t üt át és átlag 750-et sebez, de a löveg oldalra csak -10/+11 fokot fordul, azon túl az egész testnek kell a cél felé fordulnia, és a tank lassú is. A japán Type 5 Heavy teste elöl 310 mm, oldalt 160 mm, hátul 150 mm; tornya elöl 315 mm, oldalt 210 mm, hátul 170 mm, ezért szemből és oldalról is rendkívül kemény. A 150 mm-es lövege 257 mm-t üt át és átlag 700-at sebez, de lassú és 18,7 másodpercenként lő. Az FV230 Canopener teste elöl 200 mm, oldalt 100 mm, hátul 40 mm; tornya elöl 260 mm, oldalt 110 mm, hátul 70 mm, ezért szemből kemény, hátulról viszont nagyon sebezhető. Az FV4005 brit páncélvadász Centurion alvázon, hatalmas, körbeforduló toronnyal, közvetlen tűzzel lő, nem indirekt arty ívben. Teste elöl 76 mm döntött, oldalt 51 mm, hátul 38 mm, az alsó lemeze gyenge pont; tornya minden oldalon csak 14 mm, a toronyteteje is 14 mm, ezért a tornyát szinte minden átüti, HESH és HE lövedékkel is. A 183 mm-es L4A1 AP lőszerrel 310 mm-t üt át és átlag 1150-et sebez, HESH repesszel 230 mm-t üt át és átlag 1750-et sebez, újratöltése viszont lassú, 28,76 másodperc, DPM-e AP-val 2399. A WT auf E 100 teste elöl 80 mm döntött, oldalt 50 mm, hátul 40 mm; hatalmas tornya viszont csak 20 mm elöl, 10 mm oldalt és 8 mm hátul, ezért a tornyát szinte minden átüti, HE lövedékkel is, a 128 mm-es ágyúja pedig táras. Az Object 268 Version 4 felső felépítménye elöl 300 mm, oldalt 100 mm, hátul 45 mm; teste elöl 260 mm döntött, oldalt 100 mm, hátul 45 mm, ezért szemből rendkívül kemény, az alsó lemeze alsó része, a búvónyílása, oldala és hátulja viszont sebezhető. Az AMX 50 Foch B felső felépítménye és teste elöl 180 mm erősen döntött, oldalt 80 mm, hátul 40 mm, ezért szemből kemény, az alsó lemeze viszont csak 120 mm döntött, a távmérője és a 30 mm-es teteje is gyenge pont, oldala és hátulja pedig sebezhető. A 120 mm-es AC SA46 táras: 6 lövedék, lövedékenként 400 átlagsebzés, 257 mm átütés, táron belül 2 másodpercenként lő, vagyis 10 másodperc alatt akár 2400 sebzést is kioszt, a kiürült tár újratöltése viszont 38 másodperc. A löveg csak plusz-mínusz 10 fokot fordul oldalra, azon túl az egész testnek kell a cél felé fordulnia, de a tank gyors, WoT végsebessége 50 km/h, alapfestése francia kék. Az AMX 50 Foch 155 felső felépítménye és teste elöl 180 mm erősen döntött, oldalt 80 mm, hátul 40 mm, ezért szemből kemény, az alsó lemeze viszont csak 120 mm döntött, a távmérője és a 30 mm-es teteje is gyenge pont, oldala és hátulja pedig sebezhető. A 155 mm-es AC SA58 táras: 3 lövedék, lövedékenként 750 átlagsebzés, 293 mm átütés, gold lőszerrel 395 mm, táron belül 5 másodpercenként lő, vagyis 10 másodperc alatt akár 2250 sebzést is kioszt, a kiürült tár újratöltése viszont 50 másodperc, DPM-e 2250. A löveg csak plusz-mínusz 10 fokot fordul oldalra, azon túl az egész testnek kell a cél felé fordulnia, WoT végsebessége 50 km/h, alapfestése francia kék, a tár kifogyása után ő is taktikailag visszavonul a bázisig. A T-34 közepes tank teste elöl 45 mm erősen döntött, oldalt és hátul 40 mm; tornya minden oldalon 52 mm, ezért gyors és olcsó, de szinte minden átüti, az alsó lemeze, a kupolája és a 20 mm-es toronyteteje gyenge pont. A 76 mm-es S-54 átlag 115-öt sebez, 112 mm-t üt át, gold lőszerrel 189 mm-t, és 2,9 másodpercenként lő. Az amerikai T26E4 Super Pershing közepes tank teste elöl 102 mm döntött, oldalt 76 mm, hátul 51 mm; tornya elöl 102 mm, oldalt és hátul 76 mm, elöl távközös pótpáncél lemezzel és oldalsó szárnyakkal, ezért szemből a tornya a névlegesnél keményebb, az alsó lemeze, a parancsnoki kupolája és a 25 mm-es toronyteteje viszont gyenge pont. A 90 mm Gun T15E1 átlag 240-et sebez, 202 mm-t üt át, gold lőszerrel 258 mm-t, és 8 másodpercenként lő. A Landkreuzer P. 1000 Ratte teste és fő tornya elöl 360 mm, oldalt 200 mm, hátul 150 mm, ezért szemből szinte semmi nem üti át, az alsó lemeze viszont csak 220 mm döntött gyenge pont, oldala és hátulja is sebezhető, a toronytetője és a parancsnoki kupolája viszont nem gyenge pont, közvetlen tanktűz nem célozza és nem overmatch-eli őket, az arty viszont felülről a 90 mm-es tetőn repesszel mindig sebezheti. Az iker 280 mm-es SK C/34 csövenként 1400-at sebez és 380 mm-t üt át, az első, testbe épített 128 mm-es löveg 490-et sebez 246 mm átütéssel, 12 másodpercenként, plusz-mínusz kb. 15 fok oldaliránnyal, a két hátsó Maus torony külön-külön, saját célra fordulva tornyonként 490-et sebez 246 mm átütéssel, 12 másodpercenként, a 7,5 cm koaxiálisuk is lő tornyonként 110 sebzéssel, 150 mm átütéssel, 4 másodpercenként, a négy kerek kis torony pedig fejenként négycsöves, összesen 4x4x20 mm-es Flakként lő külön-külön: tornyonként a négy cső egymás után tüzel, nem egyszerre, csövenként 35 sebzés, 60 mm átütés, egy cső 1,75 másodperc alatt tölt újra, így tornyonként kb. 0,44 másodpercenként jön a következő lövés. A kis tornyok csak olyan ellenségre lőnek, amit valahol át tudnak ütni: ha a cél minden elérhető pontja, a gyenge pontokkal, a lánctalppal és a plusz 25 százalékos átütésdobással együtt is túl vastag, arra nem lőnek. A Ratte minden lövege 80 m lőtávval lő, és mindegyiket használja is: minden tornya külön forog és lő, égéskor viszont egyik sem tüzel. A hátsó Maus tornyok, a 7,5 cm koaxiálisuk (4 másodpercenként lő) és a négy kis torony csak szabad rálátással tüzel: előrefelé néző testnél nem lőnek át a saját fő tornyon és testen, csak oldalra, hátra, vagy a fő torony mellett tisztán elhaladó átlós irányba. A teste sokkal lassabban fordul, mint a többi tanké, kb. 7,5 fok másodpercenként. A Flak ágyúkon gyakorlatilag nincs páncél, róluk semmi nem pattan le.</li>
+        <li>Minden sebzés átlagsebzés, mint a WoT-ban: minden lövés plusz-mínusz 25 százalékot szór, és az átütés is ugyanígy szór. A 490-es átlagsebzés tehát 368 és 613 között sebez. A KV-2 és az FV4005 kivételével minden tank és páncélvadász, valamint a Flakzwilling 40 minden lövésénél 20 százalék eséllyel prémium gold lőszert használ, ilyenkor az átlagos átütés a WoT gold érték: Flakzwilling 40 311, Maus 311, Tiger I 237, Tiger II 285, Object 279 (e) 320, Jagdpanzer E 100 420, IS-7 303, ISU-152 292, Jagdtiger 352, T95 320, Type 5 Heavy 290, FV230 Canopener 318, WT auf E 100 352, Object 268 Version 4 360, AMX 50 Foch B 325, AMX 50 Foch 155 395, T-34 189, T26E4 Super Pershing 258, Landkreuzer P. 1000 Ratte fő löveg 460, első 128 mm-es és hátsó Maus tornyok 311 mm. A többi 80 százalékban a normál átütés számít, és a gold átütés is plusz-mínusz 25 százalékot szór. A gold lövedék nyomvonala sötétebb narancssárga. A KV-2 nem sorsol 20 százalékos gold esélyt, hanem minden lövésnél a célpont látható páncélja és gyenge pontjai, a becsapódási szög és a távolság alapján választ lőszert a WoT értékei közül: sima AP 110 mm átütés és 700 átlagsebzés, Gold AP 136 mm átütés és 700 átlagsebzés, repesz (HE) 86 mm átütés és 910 átlagsebzés. Ha a repesz is át tudja ütni a célt, vagyis a becsült átütési esélye legalább kb. 50 százalék (például 50 mm effektív páncélra a 86 mm-es HE biztosan jó), akkor repesszel lő, nem AP-val. Ha a repesz már nem ütné át megbízhatóan, de a Gold AP nagyon nagy, legalább kb. 70 százalékos eséllyel átütné a plusz-mínusz 25 százalékos átütésdobással és a távolsági csökkenéssel együtt (például 105 mm effektív páncélra a 86 mm-es repesz már nem jó, a 136 mm-es Gold AP viszont igen), akkor Gold AP-val lő 136 mm átütéssel. Ha a Gold AP sem ütné át nagyon nagy eséllyel (például 200 mm effektív páncélt biztosan nem), akkor is repesszel lő, mert az átütés nélkül is repeszsebzést okoz. Így harang-görbe szerint választ: nagyon papír célra repesz, kevésbé papír célra Gold AP, kemény célra megint repesz. A sima AP-t a játékban nem használja, mert a Gold AP ugyanazzal a 700-as sebzéssel mindig jobban átüt. Az FV4005 sem sorsol 20 százalékos gold esélyt, hanem ugyanígy a cél látható páncélja alapján választ AP és HESH repesz között: AP 310 mm átütés és 1150 átlagsebzés, HESH 230 mm átütés és 1750 átlagsebzés. Ha a HESH is át tudja ütni a célt, azzal lő; ha a HESH már nem, de az AP nagyon nagy eséllyel átütné, AP-val lő; ha az AP sem ütné át nagyon nagy eséllyel, akkor is HESH-sel lő, és csak repeszsebzést okoz. A Flak 40, a Flak 41 és az önjáró lövegek nem kapnak gold lőszert, a Flakturm ikerágyújának átütése továbbra is 352 mm, a sarok 88 mm-es Flakoké 237 mm, gold lőszer nélkül. A sebzésszám és a statisztika mindig a tényleges HP-veszteséget mutatja: egy 300 HP-s célt 1100-as alfa sem vihet nulla alá, ilyenkor -300 jelenik meg. Mellélövés minden lövedéknél 1-5 százalék között van: a pontos löveg közelről 1-2 százalék körül téveszt, a pontatlan ágyú és a messziről lövő gyakrabban, de 5 százalék fölé sosem megy. Nagyon közelről viszont nem lehet mellé lőni: 15 méteren belül sosem téveszt senki, 15 és 30 méter között a mellélövés esélye fokozatosan nő a teljes értékre, 30 méter fölött pedig változatlan. A Mellé, Lepattant, Nem ütötte át, Gyenge pont és hasonló feliratok a tank neve fölött jelennek meg, hogy ne takarják ki a HP-t és a sebzésszámokat.</li>
         <li>Modulsebzés is van: átütő találatnál kigyulladhat a tank, főleg hátulról, és pár másodpercig hatalmas, messziről is jól látható lángokkal, sűrű fekete füsttel ég. Amíg ég, nem tud lőni, mozogni viszont igen. Átütő találatnál a lőszerrekesz is felrobbanhat, akár teljes HP-ról is: ilyenkor a torony lerepül a testről (a felső felépítményes Jagdpanzer E 100-nál, ISU-152-nél, Jagdtigernél, T95-nél, Conqueror GC-nél és T92 HMC-nél a felső felépítmény a testen marad, a Bat.-Châtillon 155 58 zárt forgótornya viszont lerepül), és egy lőszer ikon is felvillan a tank felett, mint a WoT-ban. Az esély a találat helyétől és a lövedék űrméretétől függ: a torony hátulja és oldala, valamint a test oldala a legveszélyesebb, szemből sokkal ritkább, a 152 mm-es lövedék pedig jóval nagyobb eséllyel robbantja be, mint a 88 mm-es. Oldalsó találat a lánctalpat is leszakíthatja, ilyenkor a tank véletlenszerűen 5 és 6,8 másodperc közötti ideig nem tud mozogni, de lőni igen.</li>
         <li>A Flakturm félelmetes, második világháborús beton erőd a bécsi és hamburgi tornyok mintájára: döntött, vastag falak sarokbástyákkal és támpillérekkel, acélzsalus lőrésablakok, páncélozott kapu, lépcsős tető mellvéddel, fényszórók és légvédelmi távmérő. A tető közepén erősen páncélozott iker 128 mm-es löveg áll, a Flakzwilling 40 mintájára: két hosszú cső, három csapágy-pofa, bölcső, előretoló és fékező hengerek, töltőtálcák és kiegyenlítők, körülötte vastag, döntött páncélház lőrésekkel, páncéltetővel, szegecsekkel és a tetőn forgó távmérővel. Körülötte a tető négy sarkában, páncélozott lövegállásban egy-egy 88 mm-es Flak ágyú áll, mind a négy a 8,8 cm Flak 41 mintájára, hosszú vékony csővel, döntött lövegpajzzsal és forgózsámollyal. Mind a négy saroklöveg él: körbefordul, célra áll, emel és süllyeszt, hátrasiklik és lő, ha ellenség kerül a lőtávjába. Egyenként 280 átlagsebzésük van, 237 mm-t ütnek át, a lőtávjuk 110 m, és rendesen, egyenként 9 másodperc alatt töltődnek újra, egymástól függetlenül. Nem pazarolják mind a négy lövést ugyanarra a kis célra: külön célpontokat választanak, a kilőhető és a toronyhoz legközelebbi ellenséget részesítik előnyben, gyenge pontra céloznak, és ha a céljuk meghal, a következőre fordulnak. Ellenség nélkül lassan pásztáznak a sarkuk körül, felemelt csővel. A Flakturm iker 128 mm-es ágyújának lőtávja 110 m, ugyanannyi, mint a négy sarok 88-asé, vagyis a torony minden lövege 110 m-re lő, kb. a pálya felét fedi le: a saját térfelén a hídtól kezdve mindent lő. Csövenként 560-at sebez, vagyis 2x560 az alfája, és 352 mm-t üt át, a két cső egymás után töltődik újra, csövenként 9 másodperc, összesen 18 másodperc alatt, és ugyanaz a mechanikája, mint a Flakzwillingnek: egy töltött csővel is lőhet, ha mindkét cső töltve van és megéri, azonnali dupla sortűz megy, ha pedig az első lövés megöli a célt, a második cső a következő ellenségre fordul. A fő ikerágyú tornya célzáskor emelkedik és süllyed is, mint a négy sarok 88-as: közeli célra erősen lesüllyed, távolira laposabban áll, cél nélkül lassan pásztáz felemelt csővel, lövéskor pedig visszarúg, torkolattüzet, füstöt és porfelhőt ad. A torony címkéjén a HP mellett az ikerágyú két csövének és a négy sarok 88-asnak a töltöttsége is látszik. Két ujjal nagyíthatsz a kamerán akár 15x-ig, egy ujjal húzva mozgathatod, egérrel a görgő is zoomol, a jobb alsó gombokkal pedig visszaállíthatod.</li>
-        <li>Újratöltési idők: Maus 12 mp, Flakzwilling 20 mp a két csőre együtt, csövenként egymás után töltve, Flak 40 és Flak 41 9 mp, KV-2 17 mp, Tiger I 5,9 mp, Tiger II 8 mp, Object 279 (e) 11 mp, Jagdpanzer E 100 25,7 mp, IS-7 13,7 mp, ISU-152 16,87 mp, Jagdtiger 10,93 mp, T95 19 mp, Conqueror GC 46 mp, T92 HMC 49 mp, Bat.-Châtillon 155 58 táras: 3 lövedék, táron belül 10 mp, tárújratöltés 52 mp, Type 5 Heavy 18,7 mp, WT auf E 100 táras: 5 lövedék, táron belül 2 mp, tárújratöltés 58 mp, Object 268 Version 4 17 mp, AMX 50 Foch B táras: 6 lövedék, táron belül 2 mp, tárújratöltés 38 mp, T-34 2,9 mp, T26E4 Super Pershing 8 mp, Landkreuzer P. 1000 Ratte fő löveg 36 mp a két csőre együtt, csövenként 18 mp, egymás után töltve, első 128 mm-es löveg 12 mp, hátsó Maus tornyok 12 mp, koaxiális 7,5 cm 4 mp, kis tornyok csövenként 1,75 mp (a négy cső egymás után lő, tornyonként kb. 0,44 mp-ként egy lövés), FV230 Canopener egyes lövésnél 10 mp, sortűz után mindkét cső egyszerre 20 mp alatt töltődik újra, Flakturm iker 128 mm 18 mp a két csőre együtt, csövenként 9 mp, egymás után töltve, a négy sarok 88 mm-es Flak egyenként 9 mp, egymástól függetlenül.</li>
+        <li>Újratöltési idők: Maus 12 mp, Flakzwilling 20 mp a két csőre együtt, csövenként egymás után töltve, Flak 40 és Flak 41 9 mp, KV-2 17 mp, Tiger I 5,9 mp, Tiger II 8 mp, Object 279 (e) 11 mp, Jagdpanzer E 100 25,7 mp, IS-7 13,7 mp, ISU-152 16,87 mp, Jagdtiger 10,93 mp, T95 19 mp, Conqueror GC 46 mp, T92 HMC 49 mp, Bat.-Châtillon 155 58 táras: 3 lövedék, táron belül 10 mp, tárújratöltés 52 mp, Type 5 Heavy 18,7 mp, WT auf E 100 táras: 5 lövedék, táron belül 2 mp, tárújratöltés 58 mp, Object 268 Version 4 17 mp, AMX 50 Foch B táras: 6 lövedék, táron belül 2 mp, tárújratöltés 38 mp, AMX 50 Foch 155 táras: 3 lövedék, táron belül 5 mp, tárújratöltés 50 mp, T-34 2,9 mp, T26E4 Super Pershing 8 mp, FV4005 28,76 mp, Landkreuzer P. 1000 Ratte fő löveg 36 mp a két csőre együtt, csövenként 18 mp, egymás után töltve, első 128 mm-es löveg 12 mp, hátsó Maus tornyok 12 mp, koaxiális 7,5 cm 4 mp, kis tornyok csövenként 1,75 mp (a négy cső egymás után lő, tornyonként kb. 0,44 mp-ként egy lövés), FV230 Canopener egyes lövésnél 10 mp, sortűz után mindkét cső egyszerre 20 mp alatt töltődik újra, Flakturm iker 128 mm 18 mp a két csőre együtt, csövenként 9 mp, egymás után töltve, a négy sarok 88 mm-es Flak egyenként 9 mp, egymástól függetlenül.</li>
         <li>A Flakzwilling csövenként 490-et sebez, és a két cső egymás után töltődik újra: a 20 másodperces teljes újratöltésből 10 másodperc után az egyik cső már lövésre kész, újabb 10 másodperc után a másik is. Egy töltött csővel is lehet lőni, nem kell megvárni a másikat. Ha mindkét cső töltve van, és van 700 HP fölötti ellenség lőtávon belül, arra azonnal dupla sortűz megy mindkét csővel egyszerre, két jól látható lövedékkel, tu-tu várakozás nélkül, akár egy 3000 HP-s Mausra is. A 700 HP fölötti cél elsőbbséget kap a közelebbi, kisebb célokkal szemben is. Egyébként 490 HP fölötti célra is dupla sortűzzel lő, mert egy lövés kevés lenne hozzá. Ha egy lövés megöli a célt, a másik cső nem pazarlódik rá, hanem a következő ellenségre fordul. Dupla sortűznél, ha mindkét lövedék betalál és átüt, a két sebzés összeadva, egyetlen számként jelenik meg a cél felett; ha az egyik mellé megy, lepattan vagy nem üti át a páncélt, az külön kiíródik, a másik sebzése pedig önmagában látszik. A Flakturm iker 128 mm-es ágyúja ugyanezt a mechanikát használja, csövenként 560 sebzéssel, és gyorsabban tölt újra: csövenként 9 másodperc, összesen 18 másodperc. Nála 560 HP fölötti célra megy dupla sortűz. Az FV230 Canopener másképp működik: alapból egyes lövéseket ad 10 másodpercenként, sortűzt csak akkor ad, ha a két lövéssel ki tudja lőni a célt: vagyis a cél 420 HP fölött, de legfeljebb 840 HP-n van (2x420). Ennél nagyobb HP-jú célra sosem dupláz, akkor sem, ha kevés HP-ja maradt, egyes lövéseket ad rá. A WT auf E 100 táras páncélvadász: 5 lövedéket lő ki 2 másodpercenként, lövedékenként 560 sebzéssel, utána 58 másodpercig töltődik a tár, addig nem tud lőni, a tornya pedig papírpáncélú.</li>
         <li>A pálya 300 hosszú és 130,5 széles, három széles acélhíd van rajta, a folyón a tankok csak hídon kelhetnek át, vízen át sosem. A tankok egymás mellett is elférnek a hidakon, és távolságot is tartanak egymástól: nem torlódnak össze, az előttük haladót inkább oldalról kerülik ki, így az alakzat szétterül a pályán. A tankok az előttük álló mozgásképtelen Flak ágyúkat, roncsokat és más egységeket is kikerülik, nem akadnak el mögöttük: oldalra kormányoznak, elhaladnak mellettük, és folytatják az útjukat a híd és a cél felé. Sok tanknál sem forgolódnak és rezegnek egy helyben: a kormányzás csillapított, a kerülési oldal rögzül, az előttük haladó csapattárs mögött pedig inkább lassítanak és sorban haladnak, nem rángatják a kormányt ide-oda. A mana alapból lassan, 0,36 mana/másodperc ütemben töltődik, legfeljebb 50-ig (a teljes 50 mana kb. 139 másodperc), a kártyák ára 8 és 50 mana között van, a Landkreuzer P. 1000 Ratte 50 manás kártya, hozzá a teljes manakészletet össze kell gyűjteni, minden játékos 10 manával kezd, így a lerakást érdemes időzíteni, nem lehet spammelni, amíg a tankok újratöltenek. A meccs 30. percétől a mana regeneráció megduplázódik: 0,36-ról 0,72 mana/másodpercre, minden játékosnál, a botoknál is, ezt a képernyőn a 2x mana regen jelzés mutatja. Ha a három hídból legalább kettőt a csapatod tart, 30 százalékkal gyorsabban töltődik a manátok. A pálya kinézete csak meccs előtt, a menüben választható (zöld mező, havas, sivatag, vulkáni), meccs közben nem váltható. A pályák csak kinézetben különböznek, a szerkezetük ugyanaz: középen folyó három acélhíddal, a két térfél egymás tükörképe. A harci zónán kívül, a háttérben minden pályának saját díszlete van: a mezőn dombok, erdő, házak és szélmalom, a havason havas hegycsúcsok és fenyves, a sivatagban piramisok, homokdűnék és oázis, a vulkánin pedig aktív, füstölgő vulkán lávafolyásokkal. A díszlet csak látvány, a pályát és a harcot nem befolyásolja. A tankok útvonaltervezéssel kerülnek: a Flak ágyút, a roncsot és egymást kikerülik, a testük mindig a haladási irányba fordul, nem csúsznak oldalra.</li>
         <li>Nincs szintlépés: a HP, a sebzés, a páncél, az átütés, a lőtáv és az újratöltés végig fix érték, a meccs elején és végén is ugyanaz a kártya ugyanazt a járművet adja. Csak a sebzés és az átütés szór lövésenként plusz-mínusz 25 százalékot, ahogy fent is szerepel.</li>
@@ -7500,26 +7500,26 @@ return {roots:[tank],tur,elev,bars,flashes,rolls,secTurs,secBars,secFlashes,coax
   track:{advance:d=>{toff-=d/SC;tracks()}}};
 }
 
-/* ===== AMX 50 Foch B: Robi jóváhagyott modellje (Foch-B-v8.html)
-   geometriája, a kompakt adapterrel a játék
-   modellregiszteréhez igazítva: a test/alváz 10 cm-rel lejjebb ül
-   a futóműhöz képest, az elülső sárvédők szélesebbek és jobban
-   kitüremkednek a frontpáncél elé, a lánctalp eleje és az elülső
-   fogaskerék előrébb került és látszik a frontpáncél előtt, a
-   löveg körüli gömb lövegpajzs nagyobb, hátrébb ül, és egy
-   darabból öntött gallér fut a felső lemeztől a gömbpajzsig:
-   a felső lemez ívesen, varrat és lépcső nélkül olvad a
-   gömbpajzsba (seamless cast blend). Sima cipős
-   doboz találkozás a front és az oldallemez között, teljes kör
-   francia kokárda embléma mindkét oldalon, teljesen sima hátlap,
-   testhossz 7,8 m, teljes hossz löveggel 10,8 m.
-   A festés alapja a francia kék (#16283d) a WoT verzió
-   szerint, Robi kérésére; az applyPaint a Foch B-nél ebből és a
-   francia zöld-barna álcából sorsol, a kék a leggyakoribb. A felső
-   felépítmény a test része, a tur csomópont csak a löveg
-   oldalirány-pivotja (plusz-mínusz 10 fok), az elev az ágyúemelésé
-   (-6/+18 fok). ===== */
-function build_fochb(){
+/* ===== AMX 50 Foch B v12 és AMX 50 Foch 155 v7: Robi által
+   jóváhagyott modellfájlok geometriája a kompakt adapterrel.
+   A test/alváz 10 cm-rel lejjebb ül a futóműhöz képest, az
+   elülső sárvédők szélesebbek és jobban kitüremkednek a
+   frontpáncél elé, a lánctalp eleje és az elülső fogaskerék
+   előrébb került és látszik a frontpáncél előtt. A löveg mögött
+   nincs nagy félkör gömb: a kicsi kerek rész megmarad, a hosszú
+   csőrös felső rész egyben fut bele, a löveg körüli lekerekített
+   rész kicsit előrébb van kihúzva, a muzzle kicsit V alakú, nem
+   full kocka, és a löveg közepén nincs válaszvonal. A muzzle
+   valódi üreges kamra szegmentált oldalfalakkal és sötét belső
+   csővel: Foch B-n oldalanként egy, Foch 155-ön oldalanként két
+   átmenő nyílás van, fekete tömés vagy decal nélkül.
+   Teljes kör francia kokárda embléma mindkét oldalon, teljesen
+   sima hátlap. A festés alapja a francia kék (#16283d), az
+   applyPaint ebből és a francia zöld-barna álcából sorsol.
+   A felső felépítmény a test része, a tur csomópont csak a löveg
+   oldalirány-pivotja (plusz-mínusz 10 fok), az elev az
+   ágyúemelésé (-6/+18 fok). ===== */
+function build_foch(variant){
 const paint=Mat('#16283d',.15,.62);
 const kit=compactKit(paint,g=>{for(const[c,r]of[['#b0281e',100],['#e8e6da',66],['#1f3f8a',33]]){g.fillStyle=c;g.beginPath();g.arc(128,128,r,0,7);g.fill()}});
 const {M,hexa,slab,box,lathe,cyl,plane,triGeo,P,K,ST,BR,RU,nodeAt}=kit;
@@ -7565,30 +7565,59 @@ links.push({n:l,x,s:i*len/nl})}
 let toff=0;
 function tracks(){for(const l of links){const[z,y,a]=at(l.s+toff);l.n.pos=[z,y,-l.x];l.n.rot[2]=-a}}
 tracks();
-/* löveg: nagyobb, hátrébb ülő gömb lövegpajzs, egy darabból
-   öntött seamless gallérral a felső lemezbe olvadva, üreges
+/* löveg: nagy gömb nélkül, kicsi kerek résszel és hosszú
+   csőrös felső résszel, lekerekített lövegpajzs kicsit előrébb
+   kihúzva, V alakú muzzle, középső válaszvonal nélkül, üreges
    csőtorkolat (alapból kiválósági jel nélkül) */
 const tur=nodeAt(tank,[0,1.8,1.68]),elev=nodeAt(tur,[0,0,0]);
 function sqGeo(S){const tris=[],Q=(s,i)=>{const t=i/32*2*Math.PI,c=Math.cos(t),q=Math.sin(t);
-  return[s[1]*Math.sign(c)*Math.abs(c)**.35,s[2]*Math.sign(q)*Math.abs(q)**.35,s[0]]};
+  return[s[1]*Math.sign(c)*Math.abs(c)**.35,(s[3]||0)+s[2]*Math.sign(q)*Math.abs(q)**.35,s[0]]};
 for(let k=0;k<S.length-1;k++)for(let i=0;i<32;i++){const a=Q(S[k],i),b=Q(S[k],i+1),c=Q(S[k+1],i+1),d=Q(S[k+1],i);tris.push([a,b,c],[a,c,d])}
-const l=S[S.length-1];for(let i=0;i<32;i++)tris.push([[0,0,l[0]],Q(l,i),Q(l,i+1)]);
+const l=S[S.length-1];for(let i=0;i<32;i++)tris.push([[0,l[3]||0,l[0]],Q(l,i),Q(l,i+1)]);
 return triGeo(tris)}
 /* egy darabból öntött gallér: a felső lemez ívesen, varrat és
-   lépcső nélkül olvad a gömb lövegpajzsba (seamless cast blend) */
-M(tur,sqGeo([[-1.08,.88,.33],[-.78,.82,.37],[-.42,.74,.40],[-.05,.66,.42],[.3,.57,.40],[.58,.45,.34],[.74,.36,.27]]),[0,.22,0]);
-M(elev,lathe([[0,-.42],[.36,-.41],[.54,-.3],[.61,-.1],[.62,.08],[.57,.28],[.47,.44],[.34,.55],[0,.58]],32),[0,0,.08]);
-M(elev,lathe([[.37,.38],[.32,.84],[.21,.92],[0,.92]],22),[0,0,.08]);
+   lépcső nélkül olvad a kicsi kerek lövegpajzsba (seamless cast blend) */
 const barWrap=nodeAt(elev,[0,0,.45]),bar=node(barWrap);
+let flash;
+if(variant===155){
+M(tur,sqGeo([[-1.08,.90,.35,.22],[-.78,.84,.39,.22],[-.42,.76,.42,.21],[-.05,.68,.44,.19],[.3,.59,.43,.15],[.58,.48,.39,.09],[.78,.38,.33,.02],[.95,.27,.25,-.04]]));
+M(elev,lathe([[.4,.4],[.35,.86],[.25,.94],[0,.94]],22),[0,0,.2]);
+M(bar,lathe([[0,0],[.23,0],[.23,.55],[.185,.68],[.165,2],[.20,2.05],[.20,2.35],[.145,2.42],[.125,4.15],[.16,4.18],[.16,4.32],[0,4.32]],22));
+for(const z of[2.52,2.78,3.04])M(bar,lathe([[.135,0],[.16,0],[.155,.13],[.13,.13]],22),[0,0,z],undefined,[.92,.92,.88]);
+/* V alakú muzzle valódi üreges kamrával: szegmentált oldalfalak,
+   oldalanként két átmenő nyílás, fekete tömés nélkül */
+for(const d of[-1,1]){
+for(const[z0,z1]of[[4.31,4.38],[4.56,4.68],[4.86,4.93]]){
+const x0=.335-(z0-4.31)*.105,x1=.335-(z1-4.31)*.105;
+M(bar,hexa([[d*(x0-.07),-.13,z0],[d*x0,-.13,z0],[d*x1,-.13,z1],[d*(x1-.07),-.13,z1],[d*(x0-.07),.13,z0],[d*x0,.13,z0],[d*x1,.13,z1],[d*(x1-.07),.13,z1]]))}
+M(bar,hexa([[-.335,d*.13,4.31],[.335,d*.13,4.31],[.27,d*.13,4.93],[-.27,d*.13,4.93],[-.335,d*.20,4.31],[.335,d*.20,4.31],[.27,d*.20,4.93],[-.27,d*.20,4.93]]))}
+M(bar,lathe([[.115,4.30],[.115,4.95],[.085,4.95],[.085,4.55]],22),[0,0,0],undefined,[.03,.03,.03],{rough:1,metal:0});
+flash=nodeAt(bar,[0,0,5.0]);
+}else{
+M(tur,sqGeo([[-1.08,.88,.33,.22],[-.78,.82,.37,.22],[-.42,.74,.40,.21],[-.05,.66,.42,.19],[.3,.57,.41,.15],[.58,.46,.37,.09],[.78,.36,.31,.02],[.95,.26,.24,-.04]]));
+M(elev,lathe([[.37,.38],[.32,.84],[.21,.92],[0,.92]],22),[0,0,.2]);
 M(bar,lathe([[0,0],[.18,0],[.18,.55],[.14,.65],[.125,2],[.155,2.05],[.155,2.35],[.11,2.4],[.095,4.2],[.125,4.22],[.125,4.34],[0,4.34]],20));
-M(bar,box(.48,.27,.42),[0,0,4.52]);for(const d of[-.245,.245])M(bar,box(.02,.15,.26),[d,0,4.52],undefined,K);
-M(bar,cyl(.085,.02),[0,0,4.74],undefined,[.02,.02,.02],{rough:1,metal:0});
-const flash=nodeAt(bar,[0,0,4.8]);flash.vis=false;
+for(const z of[2.52,2.78,3.04])M(bar,lathe([[.105,0],[.126,0],[.12,.13],[.1,.13]],20),[0,0,z],undefined,[.92,.92,.88]);
+/* muzzle kicsit V alakban szűkül előre, nem full kocka.
+   Valódi üreges kamra: felső/alsó lemez és szegmentált
+   oldalfalak, mindkét oldalon egy átmenő nyílás z 4,42-4,62
+   között, sötét belső csővel, fekete tömés nélkül */
+for(const d of[-1,1]){
+M(bar,hexa([[-.24,d*.09,4.31],[.24,d*.09,4.31],[.19,d*.09,4.73],[-.19,d*.09,4.73],[-.24,d*.135,4.31],[.24,d*.135,4.31],[.19,d*.135,4.73],[-.19,d*.135,4.73]]));
+M(bar,hexa([[d*.19,-.09,4.31],[d*.24,-.09,4.31],[d*.228,-.09,4.42],[d*.185,-.09,4.42],[d*.19,.09,4.31],[d*.24,.09,4.31],[d*.228,.09,4.42],[d*.185,.09,4.42]]));
+M(bar,hexa([[d*.165,-.09,4.62],[d*.212,-.09,4.62],[d*.19,-.09,4.73],[d*.145,-.09,4.73],[d*.165,.09,4.62],[d*.212,.09,4.62],[d*.19,.09,4.73],[d*.145,.09,4.73]]));
+}
+M(bar,lathe([[.11,4.28],[.11,4.75],[.085,4.75],[.085,4.45]],22),[0,0,0],undefined,[.03,.03,.03],{rough:1,metal:0});
+flash=nodeAt(bar,[0,0,4.8]);
+}
+flash.vis=false;
 const fl={mode:1,a:.75};
 M(flash,lathe([[0,0],[.18,.05],[.45,.6],[0,2]],12),[0,0,0],[0,0,0],[1,.55,.15],fl);
 for(const d of[-1,1])M(flash,lathe([[0,0],[.2,.4],[0,1.2]],8),[0,0,-.3],[0,d*Math.PI/2,0],[1,.7,.3],fl);
 return {roots:[tank],tur,elev,bars:[bar],flashes:[flash],rolls,track:{advance:d=>{toff-=d;tracks()}}};
 }
+function build_fochb(){return build_foch(120)}
+function build_foch155(){return build_foch(155)}
 
 /* ===== T-34: Robi modellfájljának geometriája a kompakt adapterrel.
    Szovjet V. szintű közepes tank, 1942-es hatszögletű torony,
@@ -7834,6 +7863,114 @@ for(const d of[-1,1])M(flash,lathe([[0,0],[.18,.4],[0,1.15]],8),[0,0,-.3],[0,d*P
 return {roots:[tank],tur,elev:gun,bars:[bar],flashes:[flash],rolls,track:{advance:d=>{toff-=d;tracks()}}};
 }
 
+/* ===== FV4005 Stage II v6: Robi által jóváhagyott modellfájl
+   geometriája a kompakt adapterrel. Centurion alváz, hatalmas
+   torony előrébb és hosszabb, hátsó fele rés fölött a test
+   felett, hátul két nagy ajtó kerettel, kilinccsel és
+   zsanérokkal, lekerekített lövegpajzs, 183 mm hosszú cső
+   üreges furattal. A torony oldalán nem Union Jack van, hanem
+   a második világháborús brit tankokon és WoT-ban használt
+   Royal Armoured Corps flash: függőleges piros-fehér-piros
+   sávok, laposan festve mindkét toronyoldalon. A torony
+   körbefordul, nem casemate, ágyúkitérítés -5/+15 fok.
+   A festés alapja a brit zöld (#4b4e38), így az applyPaint
+   történelmi brit sémákat ad neki. ===== */
+function build_fv4005(){
+const paint=Mat('#4b4e38',.15,.62);
+const kit=compactKit(paint,g=>{['#a32a1e','#e8e4d8','#a32a1e'].forEach((c,i)=>{g.fillStyle=c;g.fillRect(70+i*40,56,40,144)})});
+const {M,hexa,slab,box,lathe,cyl,plane,triGeo,P,K,ST,BR,RU,nodeAt}=kit;
+const PI=Math.PI;
+const tank=node(null),hull=node(tank);
+/* páncéltest: Centurion alváz */
+const sh=F=>{const tris=[];for(const f of F)for(let i=1;i<f.length-1;i++){const a=f[0],b=f[i],c=f[i+1];tris.push([a,b,c],[a,c,b])}return triGeo(tris)};
+const sk=(x,w,z0,z1,b0,b1,t0,t1)=>M(hull,hexa([[x-w,b0,z0],[x+w,b0,z0],[x+w,b1,z1],[x-w,b1,z1],[x-w,t0,z0],[x+w,t0,z0],[x+w,t1,z1],[x-w,t1,z1]]));
+M(hull,slab([1.02,.34,-4.05,3.55],[1.02,1.08,-4.05,4.02])); /* alsó test ferde orr */
+M(hull,slab([1.62,1.08,-4.05,3.55],[1.62,1.46,-4.05,2.85])); /* felső test hosszú ferde homlok */
+M(hull,slab([1.58,1.44,2.80,3.62],[1.50,1.50,2.80,3.05])); /* homlok fedéllemez */
+for(const x of[-1,1]){
+ sk(x*1.50,.30,-4.12,3.55,1.02,1.02,1.52,1.52);
+ sk(x*1.50,.30,3.55,4.10,1.02,.78,1.52,1.08);
+ sk(x*1.775,.025,-3.95,3.30,.84,.84,1.50,1.50); /* mély oldalkötény, lánctalpon kívül */
+ sk(x*1.775,.025,3.30,4.05,.84,1.02,1.50,1.10); /* elülső kötény ferde orral */
+ for(let i=0;i<5;i++)M(hull,box(.025,1.0,.025),[x*1.81,1.05,-3.15+i*1.55],undefined,K);
+ M(hull,box(.58,.07,1.25),[x*1.30,1.54,-3.25]);
+ M(hull,box(.52,.08,.85),[x*1.32,1.54,2.30]);
+ for(const dx of[.68,.98]){M(hull,cyl(.105,.12),[x*dx,1.24,3.78]);M(hull,cyl(.08,.035),[x*dx,1.24,3.85],undefined,[.8,.82,.68],{rough:.2})}
+ M(hull,box(.14,.24,.18),[x*.62,.78,4.02],undefined,ST);
+ M(hull,box(.10,.34,.55),[x*1.55,1.30,-4.02]); /* hátsó sárvédő doboz */
+}
+M(hull,box(2.55,.06,1.25),[0,1.50,-3.35],undefined,K);
+for(let i=0;i<9;i++)M(hull,box(2.45,.035,.05),[0,1.55,-3.82+i*.12],undefined,ST);
+M(hull,cyl(.34,.07),[-.58,1.52,2.72],[PI/2,0,0]);
+M(hull,box(.72,.08,.48),[.48,1.53,2.88]);
+M(hull,slab([1.25,.55,3.98,4.06],[1.45,1.42,3.30,3.42])); /* ferde homloklemez */
+M(hull,box(1.7,.10,.16),[0,.62,4.03],undefined,ST); /* vonógerenda */
+/* futómű */
+const rolls=[];
+const wheel=(z,y,r,teeth,dx=0)=>{for(const x of[-1,1]){const w=nodeAt(tank,[x*(1.36+dx),y,z]);rolls.push({g:w,r});
+M(w,lathe([[0,-.24],[r*.82,-.24],[r*.82,-.2],[r,-.2],[r,.2],[r*.82,.2],[r*.72,.14],[r*.25,.17],[r*.22,.27],[0,.27]],20),[0,0,0],[0,x*PI/2,0]);
+M(w,lathe([[r*.98,.2],[r*.98,.215],[r*.84,.215]],20),[0,0,0],[0,x*PI/2,0],K);
+for(let i=0;i<6;i++){const a=i*PI/3;M(w,box(.05,.07,.07),[x*.2,Math.sin(a)*r*.5,Math.cos(a)*r*.5],undefined,ST)}
+if(teeth)for(let i=0;i<14;i++){const a=i*PI/7;M(w,box(.46,.09,.07),[0,Math.sin(a)*r*1.05,Math.cos(a)*r*1.05],[-a,0,0],ST)}}};
+for(let i=0;i<6;i++)wheel(-2.72+i*1.08,.50,.44,0,.02);wheel(3.58,.68,.38,0,.02);wheel(-3.68,.70,.42,1,.02);
+/* lánctalp: ívhossz szerinti LUT */
+const path=[[-2.82,.08],[2.72,.08]],arc=(z,y,r,a,b)=>{for(let i=0;i<=10;i++){const t=(a+(b-a)*i/10)*PI/180;path.push([z+r*Math.cos(t),y+r*Math.sin(t)])}};
+arc(3.55,.72,.42,-60,90);path.push([2.72,1.00],[1.64,.94],[.56,1.00],[-.52,.94],[-1.64,1.00],[-2.82,1.00]);arc(-3.65,.72,.44,90,240);path.push(path[0]);
+const L=[0];for(let i=1;i<path.length;i++)L.push(L[i-1]+Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]));
+const len=L[L.length-1],nl=Math.floor(len/.17),links=[];
+function at(s){s=((s%len)+len)%len;let i=1;while(L[i]<s)i++;const a=path[i-1],b=path[i],t=(s-L[i-1])/(L[i]-L[i-1]||1);return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,Math.atan2(a[1]-b[1],b[0]-a[0])]}
+for(const x of[-1.36,1.36])for(let i=0;i<nl;i++){const l=nodeAt(tank,[x,0,0]);
+M(l,box(.60,.08,.165),[0,0,0],undefined,'#0d0c0a',{metal:.7,rough:.5});M(l,box(.57,.04,.05),[0,-.05,0],undefined,K);M(l,box(.07,.1,.07),[0,.07,0],undefined,ST);
+links.push({n:l,x,s:i*len/nl})}
+let toff=0;
+function tracks(){for(const l of links){const[z,y,a]=at(l.s+toff);l.n.pos=[z,y,-l.x];l.n.rot[2]=-a}}
+tracks();
+/* löveg és hatalmas torony */
+function sq(S){const tris=[],Q=(s,i)=>{const t=i/32*2*PI,c=Math.cos(t),q=Math.sin(t);
+  return[s[1]*Math.sign(c)*Math.abs(c)**.35,s[2]*Math.sign(q)*Math.abs(q)**.35,s[0]]};
+for(let k=0;k<S.length-1;k++)for(let i=0;i<32;i++){const a=Q(S[k],i),b=Q(S[k],i+1),c=Q(S[k+1],i+1),d=Q(S[k+1],i);tris.push([a,b,c],[a,c,d])}
+const l=S[S.length-1];for(let i=0;i<32;i++)tris.push([[0,0,l[0]],Q(l,i),Q(l,i+1)]);
+return triGeo(tris)}
+const tur=nodeAt(tank,[0,2.62,-.34]),elev=nodeAt(tur,[0,.52,1.30]);
+/* hatalmas torony: széles, magas, hosszú ferde homlok, függőleges hát */
+M(tur,slab([1.52,-.78,-2.82,-.15],[1.52,1.14,-2.82,-.15])); /* hátsó dobozrész: hosszabb, alja rés fölött a test felett */
+M(tur,hexa([[-1.52,-1.12,.55],[1.52,-1.12,.55],[1.52,-.78,-.15],[-1.52,-.78,-.15],[-1.52,-.78,.55],[1.52,-.78,.55],[1.52,-.78,-.15],[-1.52,-.78,-.15]])); /* ferde alsó átmenet a toronygyűrűtől a megemelt hát felé */
+M(tur,cyl(1.18,.26,28),[0,-1.02,.42],[PI/2,0,0]); /* toronygyűrű a fedélzeten, csak középen támaszt */
+M(tur,hexa([[-1.52,-1.12,-.15],[1.52,-1.12,-.15],[1.22,-1.12,1.52],[-1.22,-1.12,1.52],[-1.52,1.14,-.15],[1.52,1.14,-.15],[1.08,1.14,1.08],[-1.08,1.14,1.08]])); /* ferde homlok, befelé szűkülő pofák */
+M(tur,box(3.06,.09,2.74),[0,1.18,-1.48]); /* tető hátul */
+M(tur,hexa([[-1.52,1.14,-.15],[1.52,1.14,-.15],[1.08,1.14,1.08],[-1.08,1.14,1.08],[-1.46,1.26,-.15],[1.46,1.26,-.15],[1.02,1.26,.96],[-1.02,1.26,.96]])); /* tető elülső része */
+M(tur,box(3.12,.14,1.85),[0,-1.14,.62]); /* alsó perem elöl */
+M(tur,box(3.10,.10,2.72),[0,-.80,-1.48]); /* megemelt alsó lemez hátul, rés a test felett */
+for(const x of[-1,1]){
+ for(let i=0;i<3;i++)M(tur,box(.04,1.92,.82),[x*1.535,.17,-2.38+i*.90]);
+ for(let i=0;i<4;i++)M(tur,box(.03,1.98,.03),[x*1.565,.17,-2.80+i*.90],undefined,K);
+ M(tur,box(.035,.045,2.68),[x*1.565,.80,-1.48],undefined,K);
+ M(tur,box(.86,1.78,.06),[x*.74,.08,-2.855],undefined,K); /* hátsó ajtókeret */
+ M(tur,box(.78,1.68,.07),[x*.74,.08,-2.885],undefined,'#6d6040'); /* két nagy hátsó ajtó */
+ M(tur,box(.06,.52,.05),[x*.20,.08,-2.94],undefined,ST); /* ajtókilincs a középvonalnál */
+ for(const hy of[-.62,.08,.78])M(tur,box(.09,.18,.05),[x*1.18,hy,-2.93],undefined,ST); /* zsanérok */
+ M(tur,cyl(.32,.08),[x*.60,1.30,-1.55],[PI/2,0,0]);
+ M(tur,box(.38,.16,.55),[x*.98,1.32,.05]);
+ M(tur,box(.16,.42,.62),[x*1.58,.55,-2.48]); /* oldalsó tároló hátul */
+ /* Royal Armoured Corps flash laposan festve mindkét toronyoldalon */
+ M(tur,plane(.34),[x*1.57,.30,-1.48],[0,0,-x*PI/2],[1,1,1],{decal:x});
+}
+M(tur,sq([[.72,.34,.40],[.95,.50,.56],[1.22,.54,.60],[1.44,.46,.52],[1.56,.32,.38]]),[0,.52,0]); /* lekerekített lövegpajzs */
+M(tur,sq([[.80,.52,.20],[1.05,.58,.22],[1.28,.52,.18]]),[0,-.02,0]); /* alsó lekerekített gallér */
+M(tur,lathe([[0,0],[.018,0],[.004,1.7],[0,1.7]],6),[-1.05,1.25,-2.35],[-PI/2,0,0],K);
+M(tur,lathe([[0,0],[.018,0],[.004,1.5],[0,1.5]],6),[.98,1.25,-2.12],[-PI/2,0,0],K);
+const barWrap=nodeAt(elev,[0,0,-.15]),bar=node(barWrap);
+/* 183 mm hosszú cső, üreges furat */
+M(bar,lathe([[0,0],[.31,0],[.31,.70],[.255,.95],[.215,2.4],[.195,4.9],[.175,7.0],[.185,7.22],[0,7.22]],26));
+M(bar,lathe([[.185,7.18],[.185,7.28],[.102,7.28],[.102,6.65]],26),[0,0,0],undefined,[.025,.025,.025],{rough:1,metal:0});
+for(const z of[1.45,3.0,4.55,6.05])M(bar,lathe([[.195,0],[.218,0],[.218,.15],[.195,.15]],26),[0,0,z]);
+const flash=nodeAt(bar,[0,0,7.4]);flash.vis=false;
+const fl={mode:1,a:.75};
+M(flash,lathe([[0,0],[.28,.05],[.75,.9],[0,3.0]],14),[0,0,0],[0,0,0],[1,.55,.15],fl);
+for(const d of[-1,1])M(flash,lathe([[0,0],[.3,.5],[0,1.6]],8),[0,0,-.35],[0,d*PI/2,0],[1,.7,.3],fl);
+return {roots:[tank],tur,elev,bars:[bar],flashes:[flash],rolls,track:{advance:d=>{toff-=d;tracks()}}};
+}
+
 /* ===== Modellregiszter =====
    Új modell hozzáadása később, ebben az egyetlen HTML fájlban:
    1. illeszd be az új modell építőfüggvényét ebbe a modellszakaszba,
@@ -7868,6 +8005,8 @@ registerModel('ratte',build_ratte);
 registerModel('fochb',build_fochb);
 registerModel('t34',build_t34);
 registerModel('superpershing',build_superpershing);
+registerModel('fv4005',build_fv4005);
+registerModel('foch155',build_foch155);
 </script>
 <script>
 "use strict";
@@ -7884,8 +8023,10 @@ registerModel('superpershing',build_superpershing);
    20 százalék eséllyel; tanknál és páncélvadásznál ha hiányzik, a normál
    átütés plusz 30 százaléka számít, Flaknál csak explicit megadva van
    (Flakzwilling 40: 311), önjáró lövegnél nincs),
-   smartAmmo + hePen + heDmg (KV-2: nincs 20 százalékos gold sorsolás,
-   lövésenként a cél páncélja alapján választ Gold AP és HE repesz között),
+   smartAmmo + hePen + heDmg (KV-2 és FV4005: nincs 20 százalékos
+   gold sorsolás, lövésenként a cél páncélja alapján választ AP és
+   HE/HESH repesz között; smartApName/smartHeName adja a kijelzett
+   lőszernevet, alapból Gold AP és HE),
    hullSlope, lowerFront, trackArmor, ammoRack (lőszerrekesz-érzékenység
    szorzó, alapból 1), groundClearance, gunDep/gunElev (ágyúkitérítés
    fokban, alapból -3,4/+17,2), speedKmh (WoT végsebesség kiírása),
@@ -7952,6 +8093,10 @@ const CARD_DEFS=[
   role:"Közepes tank",trait:"700 HP, a játék első közepes tankja és legolcsóbb tankkártyája: 8 mana. Teste elöl 45 mm erősen döntött páncél, oldalt és hátul 40 mm; hatszögletű tornya minden oldalon 52 mm, oldalán vörös csillag. A döntött homloklemez szemből többet ér a névleges 45 mm-nél, de a páncél így is vékony: szinte minden átüti, az alsó lemeze, a parancsnoki kupolája és a 20 mm-es toronyteteje gyenge pont. A 76 mm-es S-54 átlagsebzése 115 (plusz-mínusz 25 százalék, vagyis 86-144), átütése 112 mm, gold lőszerrel 189 mm, újratöltése csak 2,9 másodperc, ágyúkitérítése -5/+25 fok. WoT végsebessége 56 km/h, a játék leggyorsabb tankja: olcsón, gyorsan ér a hídhoz és oldalról támad, de szemtől szemben a nehéztankok ellen kevés."},
  {id:"superpershing",paint:"american",category:"medium",nation:"american",ammoRack:1.0,name:"T26E4 Super Pershing",full:"T26E4 Super Pershing - 90 mm Gun T15E1",kind:"tank",cost:10,hp:1500,dmg:240,pen:202,goldPen:258,shell:"AP",caliber:90,disp:.35,armor:[102,76,51],turretArmor:[102,76,76],hullSlope:45,lowerFront:[76,45],trackArmor:25,reload:8,range:51.2,speed:3.0,speedKmh:40.2,gunDep:-10,gunElev:20,radius:2.45,height:2.9,recoil:.5,traverse:.95,
   role:"Közepes tank",trait:"1500 HP, amerikai közepes tank távközös pótpáncéllal a torony elején és oldalán, fehér csillaggal a torony oldalán. Teste elöl 102 mm döntött páncél, oldalt 76 mm, hátul 51 mm; tornya elöl 102 mm, oldalt és hátul 76 mm, a pótpáncél frontja szemből ennél többet ér. A 90 mm Gun T15E1 átlagsebzése 240 (plusz-mínusz 25 százalék, vagyis 180-300), átütése 202 mm, gold lőszerrel 258 mm, újratöltése 8 másodperc, ágyúkitérítése -10/+20 fok, WoT végsebessége 40,2 km/h. Gyenge pontja az alsó lemez, a parancsnoki kupola és a toronytető."},
+ {id:"fv4005",paint:"british",category:"tankDestroyer",nation:"british",ammoRack:1.15,thumbScale:1.2,name:"FV4005",full:"FV4005 Stage II - 183 mm L4A1",kind:"tank",cost:16,hp:1850,dmg:1150,pen:310,goldPen:310,smartAmmo:true,smartApName:"AP",smartHeName:"HESH",hePen:230,heDmg:1750,shell:"AP" /* FV4005 lőszer: AP 310 mm/1150, HESH repesz 230 mm/1750; nincs 20 százalék gold sorsolás, a cél páncélja dönt AP és HESH között, goldPen ezért nem mehet 403-ra */,caliber:183,disp:.36,armor:[76,51,38],turretArmor:[14,14,14],hullSlope:55,lowerFront:[76,30],trackArmor:30,reload:28.76,range:57.6,speed:2.45,speedKmh:32,gunDep:-5,gunElev:15,radius:2.7,height:3.9,splash:3.5,recoil:.85,traverse:.55,
+  role:"Páncélvadász",trait:"1850 HP, brit X. szintű páncélvadász Centurion alvázon, hatalmas körbeforduló toronnyal, oldalán piros-fehér-piros Royal Armoured Corps jellel. Közvetlen tűzzel lő, nem indirekt arty ívben. Teste elöl 76 mm döntött, oldalt 51 mm, hátul 38 mm, az alsó lemeze gyenge pont; tornya minden oldalon csak 14 mm, a 14 mm-es toronyteteje is gyenge pont, ezért a tornyát szinte minden átüti. A 183 mm-es L4A1 AP lőszerrel 310 mm-t üt át és átlag 1150-et sebez, HESH repesszel 230 mm-t üt át és átlag 1750-et sebez területsérüléssel, újratöltése 28,76 másodperc, DPM-e AP-val 2399, látótávja 390 m. Nincs 20 százalékos gold sorsolás: minden lövésnél a cél látható páncélja alapján választ. Ha a HESH is átüti a célt, HESH-sel lő; ha a HESH már nem, de az AP nagyon nagy eséllyel átütné, AP-val lő; ha az AP sem ütné át nagyon nagy eséllyel, akkor is HESH-sel lő repeszsebzésre. Ágyúkitérítése -5/+15 fok, WoT végsebessége 32 km/h. Ára 16 mana: alphája és átütése nagyobb a Jagdpanzer E 100-énál, de tornya papír, HP-ja kevesebb, újratöltése lassabb és DPM-e alacsony."},
+ {id:"foch155",paint:"french",category:"tankDestroyer",nation:"french",ammoRack:1.05,casemate:true,gunTraverse:10,magazine:3,intraReload:5,clipReload:50,name:"AMX 50 Foch 155",full:"AMX 50 Foch 155 - 155 mm AC SA58, táras",kind:"tank",cost:16,hp:1850,dmg:750,pen:293,goldPen:395,shell:"AP",caliber:155,disp:.36,armor:[180,80,40],turretArmor:[180,80,40],hullSlope:55,lowerFront:[120,55],trackArmor:30,reload:5,range:54.4,speed:3.1,speedKmh:50,gunDep:-6,gunElev:18,radius:2.6,height:2.9,recoil:.7,traverse:.7,
+  role:"Táras páncélvadász",trait:"1850 HP, alacsony, hosszú felső felépítmény, tornya nincs, az oldalán francia kokárda embléma, alapfestése francia kék. Felső felépítménye és teste elöl 180 mm erősen döntött páncél, oldalt 80 mm, hátul 40 mm, ezért szemből kemény, oldalról és hátulról viszont sebezhető, az alsó lemeze, a távmérője és a 30 mm-es teteje is gyenge pont. A 155 mm-es AC SA58 táras: 3 lövedék van a tárban, lövedékenként 750 átlagsebzés (plusz-mínusz 25 százalék, vagyis 563-938, HE 1100), átütése 293 mm, gold lőszerrel 395 mm, HE átütése 90 mm, táron belül 5 másodpercenként lő, vagyis 10 másodperc alatt akár 2250 sebzést is kioszt, a kiürült tár újratöltése viszont 50 másodperc, addig nem tud lőni és taktikailag visszavonul a bázisig, DPM-e 2250, látótávja 380 m. Ágyúkitérítése -6/+18 fok, a löveg csak plusz-mínusz 10 fokot fordul oldalra, azon túl az egész test fordul a cél felé, WoT végsebessége 50 km/h. Ára 16 mana: burstje nagyobb a Foch B-énál, de DPM-e alacsonyabb és tárújratöltése hosszabb."},
 ];
 /* Gyűjtemény-besorolás: az új kártya category és nation mezője alapján
    automatikusan bekerül az infóba. Ha ezek hiányoznak, a kind, role és
@@ -8011,7 +8156,7 @@ function normalizeCard(def){
   c.category=canonicalCategory(c);
   c.nation=canonicalNation(c);
   c.artillery=c.category==='artillery'; /* önjáró löveg: indirekt ív, egész pályás lőtáv, hátul marad */
-  c.goldPen=def.goldPen?def.goldPen:(c.kind==='tank'&&!c.artillery?Math.ceil(c.pen*1.3):0); /* gold lőszer tanknak és páncélvadásznak alapból, Flaknál csak explicit goldPen esetén (Flakzwilling 40), arty-nak nem; a KV-2 smartAmmo kivétel: goldPen értéke a Gold AP 136 mm, de nem 20 százalék eséllyel sorsol, hanem a cél páncélja alapján választ Gold AP és HE repesz között */
+  c.goldPen=def.goldPen?def.goldPen:(c.kind==='tank'&&!c.artillery?Math.ceil(c.pen*1.3):0); /* gold lőszer tanknak és páncélvadásznak alapból, Flaknál csak explicit goldPen esetén (Flakzwilling 40), arty-nak nem; a smartAmmo kivétel: KV-2-nél goldPen a Gold AP 136 mm, FV4005-nél az AP 310 mm, de egyik sem 20 százalék eséllyel sorsol, hanem a cél páncélja alapján választ AP és HE/HESH repesz között */
   c.immobile=c.kind==='flak';
   c.groundClearance=def.groundClearance!==undefined?def.groundClearance:(c.kind==='tank'?.055:.02);
   return c;
@@ -8042,8 +8187,11 @@ const FEATURES={
    Jagdpanzer E 100: 170 mm, IS-7: 130 mm, ISU-152: 152 mm, T95: 155 mm,
    Conqueror GC: 234 mm, T92 HMC: 240 mm, Bat.-Châtillon 155 58: 155 mm, Type 5 Heavy: 150 mm,
    FV230 Canopener: iker 120 mm, WT auf E 100: 128 mm táras,
-   Object 268 Version 4: 152 mm, AMX 50 Foch B: 120 mm táras, Landkreuzer P. 1000 Ratte: iker 280 mm, hátsó Maus tornyok 128 mm */
+   Object 268 Version 4: 152 mm, AMX 50 Foch B: 120 mm táras, AMX 50 Foch 155: 155 mm táras, FV4005: 183 mm, Landkreuzer P. 1000 Ratte: iker 280 mm, hátsó Maus tornyok 128 mm */
 const caliberText=c=>c.caliber+' mm';
+const smartApName=c=>(c&&c.smartApName)||'Gold AP';
+const smartHeName=c=>(c&&c.smartHeName)||'HE';
+const reloadText=v=>String(Math.round(v*100)/100).replace('.',',');
 const LANES=[-38.25,0,38.25],GROUND_Y=.25,TOWER_X=117,DEPLOY_BACK=108,DEPLOY_FRONT=28.5; /* három sáv, 300 hosszú és 130,5 széles pálya (50 százalékkal hosszabb és szélesebb), tornyok a két végén */
 const MAP_LEN=300,MAP_WID=130.5,RIVER_HALF=5.8,BRIDGE_HALF=5.1; /* folyózóna és híd-folyosó félszélessége: tank csak hídon kelhet át */
 const MOVE_X=108,MOVE_Z=58; /* a mozgástér a lerakási zóna teljes szélességét kihasználja, nem csak a sávokat: így van hely kikerülni és hátul szétszórva állni */
@@ -10187,7 +10335,8 @@ const GUN_MARK_BARREL={
   t95:[4.05,.136,.006],conquerorgc:[1.78,.234,.008],t92hmc:[6.55,.208,.008],
   batchatillon:[5.15,.111,.003],type5heavy:[5.05,.152,.002],canopener:[3.25,.105,0],
   wte100:[3.90,.105,.004],object268v4:[3.20,.114,.005],ratte:[3.05,.085,.006],
-  fochb:[3.55,.100,.005],t34:[2.55,.070,.005],superpershing:[4.25,.066,.004]};
+  fochb:[3.95,.096,.003],t34:[2.55,.070,.005],superpershing:[4.25,.066,.004],
+  fv4005:[5.8,.195,.003],foch155:[4.0,.126,.003]};
 const gunMarkMats={};
 function gunMarkMat(nation){
   if(gunMarkMats[nation])return gunMarkMats[nation];
@@ -10267,7 +10416,12 @@ function buildGunMarks(u){
   u.gunMarks=[[],[],[]];
   if(!spec||!u.api.bars)return;
   const nation=u.card.nation;
-  const step=nation==='german'?.40:Math.min(.66,Math.max(.34,spec[1]*2.9));
+  /* Németnél egy jel három csík .115 m osztással, ezért a
+     jelközéppontok lépése pontosan 3*.115=.345 m: így 6 és 9
+     csík is egyenletes, folyamatos sor, csoportközi extra rés
+     nélkül. A többi nemzetnél a jelközéppontok szintén
+     egyenletes osztással követik egymást. */
+  const step=nation==='german'?.345:Math.min(.66,Math.max(.34,spec[1]*2.9));
   for(const bar of u.api.bars){
     for(let i=0;i<3;i++){
       const n=add(bar,gunMarkGeo(nation,spec[0]-i*step,spec[1]+i*spec[2]),
@@ -11779,7 +11933,7 @@ function salvoOther(proj,shown){
    ISU-152 30, Jagdtiger 40, T95 38, Conqueror GC 40,
    T92 HMC nyitott küzdőtér 12, Bat.-Châtillon 155 58: 14,
    Type 5 Heavy 60, FV230 Canopener 40, WT auf E 100 10,
-   Object 268 Version 4 20, AMX 50 Foch B 30, T-34 20, T26E4 Super Pershing 25. A Landkreuzer P. 1000 Ratte toronytetője és parancsnoki kupolája nem gyenge pont, ezért nincs is a WEAK_SPOTS listában; indirekt arty ellen 90 mm tetőpáncél számít nála (roofArmor a kártyán). A papírtankoknál (Jagdpanzer
+   Object 268 Version 4 20, AMX 50 Foch B 30, AMX 50 Foch 155 30, T-34 20, T26E4 Super Pershing 25, FV4005 14. A Landkreuzer P. 1000 Ratte toronytetője és parancsnoki kupolája nem gyenge pont, ezért nincs is a WEAK_SPOTS listában; indirekt arty ellen 90 mm tetőpáncél számít nála (roofArmor a kártyán). A papírtankoknál (Jagdpanzer
    E 100, Conqueror GC, Bat.-Châtillon, Canopener) nincs nyilvános
    pontos tetőadat, ott a WoT modellhez közeli érték szerepel. */
 const WEAK_SPOTS={
@@ -11803,6 +11957,8 @@ const WEAK_SPOTS={
   fochb:[['távmérő',150,5,'h',[0,1,2],15],['felső felépítmény tető',30,3,'h',[0,1,2],40]], /* a távmérő a Foch B fő gyenge pontja szemből, a teteje 30 mm */
   t34:[['parancsnoki kupola',45,6,'t',[0,1,2],15],['toronytető',20,3,'t',[0,1,2],40]], /* alsó lemez a lowerFront alapján, kupola és 20 mm-es toronytető */
   superpershing:[['parancsnoki kupola',64,6,'t',[0,1,2],15],['toronytető',25,2.5,'t',[0,1,2],40]], /* alsó lemez a lowerFront alapján (76 mm döntött), kupola és 25 mm-es toronytető; a távközös pótpáncél frontja a torony 102 mm-es elején felül értendő */
+  fv4005:[['toronytető',14,5,'t',[0,1,2],40]], /* alsó lemez a lowerFront alapján, test oldala/hátulja és a 14 mm-es torony minden oldala a páncélértékekből számít */
+  foch155:[['távmérő',150,5,'h',[0,1,2],15],['felső felépítmény tető',30,3,'h',[0,1,2],40]], /* mint a Foch B: távmérő, 30 mm-es tető, alsó lemez a lowerFront alapján */
   ratte:[] /* a Ratte toronytetője és parancsnoki kupolája nem gyenge pont: közvetlen tanktűz nem célozza és nem overmatch-eli őket, a modellen természetesen ott maradnak; szemből csak az alsó lemeze a gyenge pont, az arty viszont felülről repesszel sebezheti a 90 mm-es tetőt */
 };
 function weakSpotText(c){
@@ -11811,6 +11967,7 @@ function weakSpotText(c){
   if(c.lowerFront&&(c.lowerFront[0]<c.armor[0]||c.lowerFront[1]<(c.hullSlope||0)))
     parts.unshift('alsó lemez '+c.lowerFront[0]+' mm'+(c.lowerFront[1]?' döntött':''));
   parts.push('test oldala '+c.armor[1]+' mm, hátulja '+c.armor[2]+' mm');
+  if(c.id==='fv4005')parts.push('torony eleje, oldala és hátulja 14 mm');
   if(c.id==='ratte')parts.push('toronytető és kupola nem gyenge pont: közvetlen tanktűz nem célozza és nem overmatch-eli, de az arty felülről a 90 mm-es tetőn repesszel mindig sebez');
   return parts.join(', ');
 }
@@ -12098,7 +12255,7 @@ function armorHit(target,proj){
       aim:{frame:'h',lx:0,lz:0,yOff:H*.45},frame:'h',tilt:0,sideSign:1,nAng:toShooter});
   let total=0;for(const c of cands)total+=c.weight;
   if(proj.probe){
-    /* Csak becsléshez (KV-2 lőszer-választás): a látható találati
+    /* Csak becsléshez (smartAmmo lőszer-választás): a látható találati
        pontok súlyozott listája, tényleges találat sorsolása nélkül. */
     const elevSideP=Math.atan2(fromY-(baseY+H*.4),Math.max(dist,1.5));
     const hullSideImpactP=Math.acos(clamp(Math.cos(elevSideP)*Math.cos(hull.angle),-1,1));
@@ -12141,20 +12298,20 @@ function penChance(probe,pen,shell){
   }
   return total>0?acc/total:0;
 }
-/* KV-2 lőszer-választás (Robi szabálya, WoT értékekkel):
-   sima AP 110 mm/700, Gold AP 136 mm/700, HE repesz 86 mm/910.
+/* smartAmmo lőszer-választás (Robi szabálya, WoT értékekkel).
+   KV-2: sima AP 110 mm/700, Gold AP 136 mm/700, HE repesz 86 mm/910.
+   FV4005: AP 310 mm/1150, HESH repesz 230 mm/1750.
    Amit a repesz is át tud ütni (becsült esély legalább kb. 50
-   százalék, például 50 mm effektív páncélra a 86 mm-es HE
-   biztosan jó), arra repesz megy, nem AP. Amit a repesz már nem,
-   de a Gold AP nagyon nagy eséllyel átütne (legalább kb. 70
-   százalék a plusz-mínusz 25 százalékos átütésdobással és a
-   távolsági csökkenéssel együtt, például 105 mm effektív
-   páncélra), arra Gold AP 136 mm. Amit a Gold AP sem üt át nagyon
-   nagy eséllyel (például 200 mm effektív páncélt), arra is
+   százalék), arra repesz megy, nem AP. Amit a repesz már nem,
+   de az AP (KV-2-nél Gold AP) nagyon nagy eséllyel átütne
+   (legalább kb. 70 százalék a plusz-mínusz 25 százalékos
+   átütésdobással és a távolsági csökkenéssel együtt), arra AP
+   megy. Amit az AP sem üt át nagyon nagy eséllyel, arra is
    repesz, mert átütés nélkül is repeszsebzést okoz. Harang-
-   görbe: nagyon papír célra repesz, kevésbé papírra Gold AP,
-   keményre megint repesz. Sima AP nem megy, a Gold AP ugyanazzal a
-   700-as sebzéssel mindig jobban átüt. */
+   görbe: nagyon papír célra repesz, kevésbé papírra AP,
+   keményre megint repesz. KV-2-nél sima AP nem megy, a Gold AP
+   ugyanazzal a 700-as sebzéssel mindig jobban átüt; FV4005-nél
+   az AP nem gold lőszer, nyomvonala sem gold színű. */
 function kv2AmmoChoice(shooter,target,from,gunDep,gunElev){
   const base={caliber:shooter.caliber||152,disp:shooter.disp||.60,
     fromX:from[0],fromY:from[1],fromZ:from[2],gunDep,gunElev,probe:true};
@@ -12162,7 +12319,7 @@ function kv2AmmoChoice(shooter,target,from,gunDep,gunElev){
   const heP=penChance(armorHit(target,Object.assign({},base,{pen:shooter.hePen,shell:'HE'})),shooter.hePen,'HE');
   if(heP>=.5)return Object.assign({},he,{heP,goldP:null});
   const goldP=penChance(armorHit(target,Object.assign({},base,{pen:shooter.goldPen,shell:'AP'})),shooter.goldPen,'AP');
-  if(goldP>=.70)return{shell:'AP',pen:shooter.goldPen,dmg:shooter.dmg,gold:true,splash:0,heP,goldP};
+  if(goldP>=.70)return{shell:'AP',pen:shooter.goldPen,dmg:shooter.dmg,gold:shooter.goldPen!==shooter.pen,splash:0,heP,goldP}; /* KV-2: Gold AP, FV4005: sima AP, nem gold */
   return Object.assign({},he,{heP,goldP});
 }
 const ricochetMat=Mat('#ffe9b0',0,1,null,{unlit:1,additive:1,fog:0,alpha:.98});
@@ -12455,9 +12612,9 @@ function fireBarrel(shooter,target,barrelIdx,salvo){
      páncélvadász és a Flakzwilling 40) minden egyes lövésénél külön
      20 százalék esély, ilyenkor a gold átütés számít. A Flak 40, a
      Flak 41, az önjáró löveg és a Flakturm nem sorsol: a Flakturm
-     átütése továbbra is fix 352 mm. Kivétel a KV-2 (smartAmmo): nem
-     sorsol, a csőtorkolat ismeretében, lentebb választ Gold AP és
-     HE repesz között a cél páncélja alapján. */
+     átütése továbbra is fix 352 mm. Kivétel a smartAmmo (KV-2 és
+     FV4005): nem sorsol, a csőtorkolat ismeretében, lentebb
+     választ AP és HE/HESH repesz között a cél páncélja alapján. */
   let gold=isUnit&&!!shooter.goldPen&&!shooter.smartAmmo&&Math.random()<.20;
   let shotPen=gold?(shooter.goldPen||Math.ceil(shooter.pen*1.3)):shooter.pen;
   let shotShell=shooter.shell,shotDmg=shooter.dmg,shotSplash=shooter.splash||0;
@@ -12491,10 +12648,10 @@ function fireBarrel(shooter,target,barrelIdx,salvo){
     playSound((shooter.caliber||128)>=128?'bigshoot':'shoot',{caliber:shooter.caliber||128,x:from[0],z:from[2]});
   }
   if(isUnit&&shooter.smartAmmo){
-    /* KV-2: a lőszer a cél látható páncélja és gyenge pontjai
-       alapján dől el (kv2AmmoChoice): repesz, ha az is átüt;
-       különben Gold AP 136 mm, ha nagyon nagy eséllyel átüt;
-       különben repesz repeszsebzésre. */
+    /* smartAmmo: a lőszer a cél látható páncélja és gyenge
+       pontjai alapján dől el (kv2AmmoChoice): repesz, ha az is
+       átüt; különben AP, ha nagyon nagy eséllyel átüt; különben
+       repesz repeszsebzésre. */
     const gunDep0=shooter.card.gunDep!==undefined?shooter.card.gunDep:-10;
     const gunElev0=shooter.card.gunElev!==undefined?shooter.card.gunElev:20;
     const choice=kv2AmmoChoice(shooter,target,from,gunDep0,gunElev0);
@@ -14997,7 +15154,7 @@ function renderHand(){
       +'<span class="nm">'+c.name+'</span>'
       +'<span class="stats">'+(FEATURES.cardCaliber?'<span class="s-cal"><i>Ágyú</i><b>'+caliberText(c)+'</b></span>':'')+'<span><i>HP</i><b>'+c.hp+'</b></span><span><i>Átl.sebz.</i><b>'+(c.smartAmmo?c.dmg+'/'+c.heDmg:c.barrels>1?c.barrels+'×'+c.dmg:c.dmg)+'</b></span>'
       +'<span><i>Átüt.</i><b>'+(c.smartAmmo?c.hePen+'/'+c.goldPen:c.pen+(c.goldPen?'/'+c.goldPen:''))+'</b></span><span><i>Pánc.</i><b>'+(c.kind==='flak'?'nincs':c.armor[0]+'/'+c.turretArmor[0])+'</b></span>'
-      +'<span><i>'+(c.magazine?'Tár':'Töltés')+'</i><b>'+(c.magazine?c.magazine+'×'+String(c.intraReload).replace('.',',')+'/'+String(c.clipReload).replace('.',',')+' mp':c.reload.toFixed(1).replace('.',',')+' mp')+'</b></span>'
+      +'<span><i>'+(c.magazine?'Tár':'Töltés')+'</i><b>'+(c.magazine?c.magazine+'×'+String(c.intraReload).replace('.',',')+'/'+String(c.clipReload).replace('.',',')+' mp':reloadText(c.reload)+' mp')+'</b></span>'
       +'<span><i>Lőtáv</i><b>'+(c.artillery?'egész':rangeText(c))+'</b></span></span>'
       +'<span class="role">'+c.role+'</span>';
     b.addEventListener('click',()=>{
@@ -15040,17 +15197,17 @@ function renderDetail(){
     +(FEATURES.cardCaliber?'<div class="d"><small>Ágyú űrméret</small>'+caliberText(c)+'</div>':'')
     +'<div class="d"><small>Mana költség</small>'+c.cost+'</div>'
     +'<div class="d"><small>HP</small>'+c.hp+'</div>'
-    +'<div class="d"><small>Átlagsebzés</small>'+(c.smartAmmo?'AP / Gold AP '+c.dmg+', HE repesz '+c.heDmg+' (területre)':(c.barrels>1?c.barrels+'×'+c.dmg+' (csövenként)':c.dmg)+(c.splash?' (területre)':''))+'<br><small style="text-transform:none;letter-spacing:0">plusz-mínusz 25%: '+(c.smartAmmo?'AP '+Math.round(c.dmg*.75)+'-'+Math.round(c.dmg*1.25)+', HE '+Math.round(c.heDmg*.75)+'-'+Math.round(c.heDmg*1.25):Math.round(c.dmg*.75)+'-'+Math.round(c.dmg*1.25))+'</small></div>'
-    +'<div class="d"><small>Átlagos átütés</small>'+(c.smartAmmo?'Sima AP '+c.pen+' mm, Gold AP '+c.goldPen+' mm, HE repesz '+c.hePen+' mm ('+c.caliber+' mm)<br><small style="text-transform:none;letter-spacing:0">nincs 20% gold sorsolás: ha a repesz is átüt, repesz; különben Gold AP, ha nagyon nagy eséllyel átüt; különben repesz</small>':c.pen+' mm ('+c.shell+', '+c.caliber+' mm)'+(c.goldPen?'<br>Gold lőszer 20% eséllyel: '+c.goldPen+' mm':''))+'<br><small style="text-transform:none;letter-spacing:0">plusz-mínusz 25% szórás</small></div>'
+     +'<div class="d"><small>Átlagsebzés</small>'+(c.smartAmmo?(c.smartApName?c.smartApName+' ':'AP / Gold AP ')+c.dmg+', '+smartHeName(c)+' repesz '+c.heDmg+' (területre)':(c.barrels>1?c.barrels+'×'+c.dmg+' (csövenként)':c.dmg)+(c.splash?' (területre)':''))+'<br><small style="text-transform:none;letter-spacing:0">plusz-mínusz 25%: '+(c.smartAmmo?'AP '+Math.round(c.dmg*.75)+'-'+Math.round(c.dmg*1.25)+', '+smartHeName(c)+' '+Math.round(c.heDmg*.75)+'-'+Math.round(c.heDmg*1.25):Math.round(c.dmg*.75)+'-'+Math.round(c.dmg*1.25))+'</small></div>'
+     +'<div class="d"><small>Átlagos átütés</small>'+(c.smartAmmo?(c.smartApName?c.smartApName+' '+c.pen+' mm, '+smartHeName(c)+' repesz '+c.hePen+' mm':'Sima AP '+c.pen+' mm, Gold AP '+c.goldPen+' mm, HE repesz '+c.hePen+' mm')+' ('+c.caliber+' mm)<br><small style="text-transform:none;letter-spacing:0">nincs 20% gold sorsolás: ha a repesz is átüt, repesz; különben '+smartApName(c)+', ha nagyon nagy eséllyel átüt; különben repesz</small>':c.pen+' mm ('+c.shell+', '+c.caliber+' mm)'+(c.goldPen?'<br>Gold lőszer 20% eséllyel: '+c.goldPen+' mm':''))+'<br><small style="text-transform:none;letter-spacing:0">plusz-mínusz 25% szórás</small></div>'
     +'<div class="d"><small>Pontosság (szórás)</small>'+c.disp.toFixed(2).replace('.',',')+' - '+(c.disp<=.31?'nagyon pontos':c.disp<=.34?'pontos':c.disp<=.37?'közepes':c.disp<=.42?'pontatlan':'nagyon pontatlan')+'<br><small style="text-transform:none;letter-spacing:0">kisebb érték pontosabb löveg, messziről és pontatlan ágyúval ritkább a gyengepont-találat</small></div>'
     +'<div class="d"><small>Test páncél</small>'+(c.kind==='flak'?'gyakorlatilag nincs':'elöl '+c.armor[0]+(c.hullSlope?' mm döntött':' mm')+', oldalt '+c.armor[1]+', hátul '+c.armor[2]+' mm')+'</div>'
     +'<div class="d"><small>'+(c.casemate?'Felső felépítmény páncél':'Torony páncél')+'</small>'+(c.kind==='flak'?'csak lövegpajzs':'elöl '+c.turretArmor[0]+', oldalt '+c.turretArmor[1]+', hátul '+c.turretArmor[2]+' mm')+'</div>'
     +'<div class="d wide"><small>Gyenge pontok</small>'+weakSpotText(c)+'<br><small style="text-transform:none;letter-spacing:0">mindenki ezekre törekszik lőni, de csak ha a lövész magasságából és szögéből az a felület látszik: tető csak felülről található el</small></div>'
-    +'<div class="d"><small>Újratöltés</small>'+(c.magazine?'Tár: '+c.magazine+' lövedék, táron belül '+c.intraReload+' mp, tárújratöltés '+c.clipReload+' mp':c.reload.toFixed(1).replace('.',',')+' mp'+(c.salvoReload?' (egyes lövés '+(c.reload/c.barrels).toFixed(1).replace('.',',')+' mp, sortűz után mindkét cső egyszerre '+c.reload.toFixed(1).replace('.',',')+' mp)':c.splitReload?' (csövenként '+(c.reload/c.barrels).toFixed(1).replace('.',',')+' mp, egymás után)':c.barrels>1?' (mindkét cső)':''))+ '</div>'
+    +'<div class="d"><small>Újratöltés</small>'+(c.magazine?'Tár: '+c.magazine+' lövedék, táron belül '+c.intraReload+' mp, tárújratöltés '+c.clipReload+' mp':reloadText(c.reload)+' mp'+(c.salvoReload?' (egyes lövés '+(c.reload/c.barrels).toFixed(1).replace('.',',')+' mp, sortűz után mindkét cső egyszerre '+c.reload.toFixed(1).replace('.',',')+' mp)':c.splitReload?' (csövenként '+(c.reload/c.barrels).toFixed(1).replace('.',',')+' mp, egymás után)':c.barrels>1?' (mindkét cső)':''))+ '</div>'
     +(c.frontGun?'<div class="d wide"><small>Első testlöveg</small>Testbe épített '+c.frontGun.caliber+' mm-es löveg, lő is: '+c.frontGun.dmg+' sebzés, '+c.frontGun.pen+' mm átütés (gold 20%: '+c.frontGun.goldPen+' mm), '+c.frontGun.reload+' mp újratöltés, '+fmtRange(c.frontGun.range)+' m lőtáv, oldaliránya plusz-mínusz kb. 15 fok, azon túl a test fordul lassan célra.</div>':'')
     +(c.secondary?'<div class="d wide"><small>Hátsó Maus tornyok</small>Külön-külön forognak és lőnek, csak szabad rálátással: előrefelé néző testnél nem lőnek át a saját fő tornyon és testen, csak oldalra, hátra, vagy a fő torony mellett tisztán elhaladó átlós irányba. Tornyonként '+c.secondary.dmg+' sebzés, '+c.secondary.pen+' mm átütés (gold 20%: '+c.secondary.goldPen+' mm), '+c.secondary.caliber+' mm, '+c.secondary.reload+' mp újratöltés, '+fmtRange(c.secondary.range)+' m lőtáv.'+(c.coax?' A 7,5 cm koaxiális is lő, szintén csak szabad rálátással, újratöltése '+c.coax.reload+' mp: tornyonként '+c.coax.dmg+' sebzés, '+c.coax.pen+' mm átütés, '+fmtRange(c.coax.range)+' m lőtáv.':'')+'</div>':'')
     +(c.smallTurrets?'<div class="d wide"><small>Kis tornyok</small>4 kerek torony, fejenként 4 cső, összesen 4x4x'+c.smallTurrets.caliber+' mm Flak, külön-külön forognak és lőnek, csak szabad rálátással, a saját testen át nem, és csak olyan ellenségre, amit valahol át tudnak ütni: tornyonként a négy cső egymás után lő, nem egyszerre, csövenként '+c.smallTurrets.dmg+' sebzés, '+c.smallTurrets.pen+' mm átütés, csövenként '+String(c.smallTurrets.reload).replace('.',',')+' mp újratöltés (tornyonként kb. 0,44 mp-ként egy lövés), '+fmtRange(c.smallTurrets.range)+' m lőtáv</div>':'')
-    +'<div class="d"><small>Sebzés / perc (DPM)</small>'+(c.smartAmmo?Math.round(c.dmg/c.reload*60)+' AP / '+Math.round(c.heDmg/c.reload*60)+' HE':(dpm+(c.frontGun?Math.round(gunDps(c.frontGun)*60):0)+(c.secondary?Math.round(gunDps(c.secondary)*60):0)+(c.coax?Math.round(gunDps(c.coax)*60):0)+(c.smallTurrets?Math.round(gunDps(c.smallTurrets)*60):0))+(c.secondary?' (fő löveg '+dpm+(c.frontGun?' + első löveg '+Math.round(gunDps(c.frontGun)*60):'')+' + Maus tornyok '+Math.round(gunDps(c.secondary)*60)+(c.coax?' + koaxiális '+Math.round(gunDps(c.coax)*60):'')+(c.smallTurrets?' + kis tornyok '+Math.round(gunDps(c.smallTurrets)*60):'')+')':''))+'</div>'
+    +'<div class="d"><small>Sebzés / perc (DPM)</small>'+(c.smartAmmo?Math.round(c.dmg/c.reload*60)+' AP / '+Math.round(c.heDmg/c.reload*60)+' '+smartHeName(c):(dpm+(c.frontGun?Math.round(gunDps(c.frontGun)*60):0)+(c.secondary?Math.round(gunDps(c.secondary)*60):0)+(c.coax?Math.round(gunDps(c.coax)*60):0)+(c.smallTurrets?Math.round(gunDps(c.smallTurrets)*60):0))+(c.secondary?' (fő löveg '+dpm+(c.frontGun?' + első löveg '+Math.round(gunDps(c.frontGun)*60):'')+' + Maus tornyok '+Math.round(gunDps(c.secondary)*60)+(c.coax?' + koaxiális '+Math.round(gunDps(c.coax)*60):'')+(c.smallTurrets?' + kis tornyok '+Math.round(gunDps(c.smallTurrets)*60):'')+')':''))+'</div>'
     +'<div class="d"><small>Lőtáv</small>'+rangeText(c)+'</div>'
     +(c.splash?'<div class="d"><small>Szórás (splash)</small>'+fmtRange(c.splash)+' m sugár, távolsággal csökkenő sebzés</div>':'')
     +'<div class="d"><small>Sebesség</small>'+(c.kind==='flak'?'mozgásképtelen':c.speed.toFixed(2).replace('.',',')+' m/mp')+'</div>'
@@ -15068,7 +15225,7 @@ function renderDeckList(){
     const b=document.createElement('button');b.type='button';b.className='deck-row';
     b.innerHTML='<span class="c">'+c.cost+'</span>'
       +'<span class="n">'+c.name+'<small>'+c.full+' - '+c.role+'</small></span>'
-      +'<span class="s">HP '+c.hp+' - Átl. sebz. '+(c.smartAmmo?c.dmg+' AP / '+c.heDmg+' HE':c.barrels>1?c.barrels+'×'+c.dmg:c.dmg)+' (±25%) - Átüt. '+(c.smartAmmo?'HE '+c.hePen+' / Gold AP '+c.goldPen+' mm (sima AP '+c.pen+' mm, cél páncélja alapján választ)':c.pen+' mm'+(c.goldPen?' (gold 20%: '+c.goldPen+' mm)':''))+'<br>'+(c.kind==='flak'?'Páncél: gyakorlatilag nincs':'Test '+c.armor[0]+'/'+c.armor[1]+'/'+c.armor[2]+' - '+(c.casemate?'Felső felépítmény ':'Torony ')+c.turretArmor[0]+'/'+c.turretArmor[1]+'/'+c.turretArmor[2]+' mm')+' - '+(c.magazine?c.magazine+'-as tár, '+c.intraReload+' mp/lövés, tár '+c.clipReload+' mp':c.reload.toFixed(1).replace('.',',')+' mp')+' - '+rangeText(c)+'</span>';
+      +'<span class="s">HP '+c.hp+' - Átl. sebz. '+(c.smartAmmo?c.dmg+' AP / '+c.heDmg+' '+smartHeName(c):c.barrels>1?c.barrels+'×'+c.dmg:c.dmg)+' (±25%) - Átüt. '+(c.smartAmmo?smartHeName(c)+' '+c.hePen+' / '+smartApName(c)+' '+c.goldPen+' mm ('+(c.smartApName?'':'sima AP '+c.pen+' mm, ')+'cél páncélja alapján választ)':c.pen+' mm'+(c.goldPen?' (gold 20%: '+c.goldPen+' mm)':''))+'<br>'+(c.kind==='flak'?'Páncél: gyakorlatilag nincs':'Test '+c.armor[0]+'/'+c.armor[1]+'/'+c.armor[2]+' - '+(c.casemate?'Felső felépítmény ':'Torony ')+c.turretArmor[0]+'/'+c.turretArmor[1]+'/'+c.turretArmor[2]+' mm')+' - '+(c.magazine?c.magazine+'-as tár, '+c.intraReload+' mp/lövés, tár '+c.clipReload+' mp':reloadText(c.reload)+' mp')+' - '+rangeText(c)+'</span>';
     b.addEventListener('click',()=>{if(selectedUnit)selectUnit(null);detailId=c.id;renderDetail();
       $('detail').scrollIntoView({behavior:'smooth',block:'nearest'})});
     box.appendChild(b);
@@ -15323,9 +15480,9 @@ function gunDps(gun,card){
 function gunBlockHtml(title,gun,opts){
   opts=opts||{};
   const barrels=gun.barrels||1;
-  const caliberLabel=(opts.count?opts.count+'×':'')+(barrels>1?barrels+'×':'')+(gun.barrelsPerTurret>1?gun.barrelsPerTurret+'×':'')+gun.caliber+' mm '+(gun.smartAmmo?'AP/HE':gun.shell);
-  const damageText=opts.damageText||(gun.smartAmmo?gun.dmg+' AP / '+gun.heDmg+' HE (±25%)':(barrels>1?barrels+'×'+gun.dmg:gun.dmg)+' (±25%)');
-  const penText=gun.smartAmmo?'HE '+gun.hePen+' / Gold AP '+gun.goldPen+' mm (sima AP '+gun.pen+')':gun.pen+' mm'+(gun.goldPen?' (gold 20% '+gun.goldPen+')':'');
+  const caliberLabel=(opts.count?opts.count+'×':'')+(barrels>1?barrels+'×':'')+(gun.barrelsPerTurret>1?gun.barrelsPerTurret+'×':'')+gun.caliber+' mm '+(gun.smartAmmo?'AP/'+smartHeName(gun.card):gun.shell);
+  const damageText=opts.damageText||(gun.smartAmmo?gun.dmg+' AP / '+gun.heDmg+' '+smartHeName(gun.card)+' (±25%)':(barrels>1?barrels+'×'+gun.dmg:gun.dmg)+' (±25%)');
+  const penText=gun.smartAmmo?smartHeName(gun.card)+' '+gun.hePen+' / '+smartApName(gun.card)+' '+gun.goldPen+' mm'+(gun.card&&gun.card.smartApName?'':' (sima AP '+gun.pen+')'):gun.pen+' mm'+(gun.goldPen?' (gold 20% '+gun.goldPen+')':'');
   const dps=opts.dps!==undefined?opts.dps:gunDps(gun,opts.card);
   const extra=[opts.note,opts.statsText].filter(Boolean).join(' · ');
   return '<div class="uc-gun"><b>'+title+': '+caliberLabel+'</b>'
@@ -15385,7 +15542,7 @@ function unitCardHtml(u){
     :'Toronyfordulás '+Math.round(card.traverse*57.3)+'°/mp';
   let gunNote='Kitérítés '+fmtStatNum(dep)+' / +'+fmtStatNum(elev)+'° · '+traverseText;
   if(u.splash)gunNote+=' · Terület '+fmtRange(u.splash)+' m sugárban';
-  if(u.smartAmmo)gunNote+=' · Lőszer a cél páncélja alapján: HE, ha az is átüt; különben Gold AP, ha nagyon nagy eséllyel átüt; különben HE';
+  if(u.smartAmmo)gunNote+=' · Lőszer a cél páncélja alapján: '+smartHeName(card)+', ha az is átüt; különben '+smartApName(card)+', ha nagyon nagy eséllyel átüt; különben '+smartHeName(card);
   if(card.splitReload)gunNote+=' · Sortűz '+u.dmg+'+ HP célra';
   if(card.salvoReload)gunNote+=' · Sortűz csak két lövéssel kilőhető célra (421-840 HP)';
   const ready=card.magazine?'tár '+u.magLeft+'/'+card.magazine
