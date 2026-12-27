@@ -189,6 +189,9 @@
   .mp-box h2{margin:0 0 .45rem;font-family:"Chakra Petch","Segoe UI",system-ui,sans-serif;font-size:1rem;letter-spacing:.04em;color:var(--gold)}
   .mp-row{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;margin:.45rem 0}
   .mp-row label{font-weight:700;color:#dbe4ec}
+  .mp-field-row{flex-wrap:nowrap}
+  .mp-field-row label{flex:0 0 8.5rem}
+  .mp-field-row .mp-select{flex:1;min-width:0}
   .mp-input,.mp-select,.mp-textarea{background:#0b1118;color:#fff;border:1px solid #475569;border-radius:.55rem;padding:.45rem .6rem;font-family:inherit;font-weight:700;font-size:1rem;-webkit-user-select:text;user-select:text}
   .mp-input:focus,.mp-select:focus,.mp-textarea:focus{outline:2px solid #22d3ee;border-color:#22d3ee}
   #mpName{width:min(14rem,60vw)}
@@ -511,7 +514,7 @@
            Minden patch +0,01 (0.51, 0.52, ...), kivéve ha új tank
            kerül be, akkor +0,1 (például 0.5 után 0.6, a százados
            rész nullázódik). Minden módosításnál itt kell emelni. -->
-      <div class="version-tag" id="versionTag">Béta: 1.08</div>
+      <div class="version-tag" id="versionTag">Béta: 1.09</div>
       <p id="cardCountIntro">A saját 3D modelleid kártyaként kerülnek a csatatérre. Minden játékosnak egy hatalmas beton Flakturmja van. Törd át a három széles acélhíd valamelyikén, és rombold le az ellenség tornyát.</p>
       <div class="row">
         <button class="btn primary big-btn" id="start1v1" type="button">1 vs 1 bot ellen</button>
@@ -551,7 +554,7 @@
               <button class="btn" id="mpFormat1" type="button">1 vs 1</button>
               <button class="btn active" id="mpFormat2" type="button">2 vs 2</button>
             </div>
-            <div class="mp-row">
+            <div class="mp-row mp-field-row">
               <label for="mpMapSel">Pálya:</label>
               <select class="mp-select" id="mpMapSel">
                 <option value="mezo">Mező</option>
@@ -559,6 +562,8 @@
                 <option value="sivatag">Sivatag</option>
                 <option value="vulkani">Vulkáni</option>
               </select>
+            </div>
+            <div class="mp-row mp-field-row">
               <label for="mpDiffSel">Bot nehézség:</label>
               <select class="mp-select" id="mpDiffSel">
                 <option value="0">Könnyű</option>
