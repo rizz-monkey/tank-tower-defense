@@ -14,10 +14,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: cp index.html Tank-Tower-Defense.html
+      - run: cp index.html Flakturm-Tank-Defense.html
       - name: Publish release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release delete latest --yes --cleanup-tag || true
-          gh release create latest Tank-Tower-Defense.html --title "Tank Tower Defense - latest"
+          gh release create latest Flakturm-Tank-Defense.html --title "Flakturm Tank Defense - latest" --notes "Latest build of Flakturm Tank Defense. Download Flakturm-Tank-Defense.html and open it in your browser." --target "$GITHUB_SHA"
