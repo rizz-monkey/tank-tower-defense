@@ -806,7 +806,7 @@
            Minden patch +0,01 (0.51, 0.52, ...), kivéve ha új tank
            kerül be, akkor +0,1 (például 0.5 után 0.6, a százados
            rész nullázódik). Minden módosításnál itt kell emelni. -->
-      <div class="version-tag" id="versionTag">Béta: 1.71</div>
+      <div class="version-tag" id="versionTag">Béta: 1.72</div>
       <p id="cardCountIntro">A saját 3D modelleid kártyaként kerülnek a csatatérre. Minden játékosnak egy hatalmas beton Flakturmja van. Törd át a három széles acélhíd valamelyikén, és rombold le az ellenség tornyát.</p>
       <div class="row">
         <button class="btn primary big-btn" id="start1v1" type="button">1 vs 1 bot ellen</button>
@@ -18806,7 +18806,7 @@ function askStartMatch(m,invoker){
   askConfirm(c[0],c[1],c[2],()=>startMatch(m),invoker);
 }
 function startMatch(m){
-  ensureAudio();closePauseMenu();
+  ensureAudio();closePauseMenu();clearTutorialState();
   mpLeaveIfActive(); /* offline mód indítása kilép a multiplayerből */
   setSettingsOpen(false);setStatsOpen(false);
   clearShowcase();
@@ -18835,7 +18835,7 @@ $('waveStartBtn').addEventListener('click',()=>{
    módválasztóhoz, ahol a mód, a pálya és a nehézség újra választható.
    A futó meccs leáll, mögötte tiszta pálya és bemutató modellek vannak. */
 function showModeSelector(){
-  ensureAudio();closePauseMenu();
+  ensureAudio();closePauseMenu();clearTutorialState();
   mpLeaveIfActive();
   setSettingsOpen(false);setStatsOpen(false);
   $('resultOverlay').hidden=true;$('upgradeOverlay').hidden=true;$('menuOverlay').hidden=false;
@@ -18898,12 +18898,19 @@ function startTutorial(){
   $('tutorialPanel').hidden=false;
   renderTutorialStep();
 }
-function endTutorial(startGame){
-  tutorialActive=false;
-  $('tutorialPanel').hidden=true;
+/* Oktató UI teljes takarítása (Béta 1.72, Robi bugjelentése):
+   főmenübe kilépéskor, új meccsnél, módváltásnál, kihagyásnál
+   és oktatás végén sem maradhat ott panel, kiemelés vagy állapot. */
+function clearTutorialState(){
+  tutorialActive=false;tutorialStep=0;
+  const panel=$('tutorialPanel');
+  if(panel)panel.hidden=true;
   const mana=document.querySelector('.mana-wrap');
   if(mana)mana.style.outline='';
   selected=-1;hideDeployGhost();
+}
+function endTutorial(startGame){
+  clearTutorialState();
   if(startGame)startMatch('1v1');
   else showModeSelector();
 }
