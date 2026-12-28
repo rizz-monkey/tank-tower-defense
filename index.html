@@ -806,7 +806,7 @@
            Minden patch +0,01 (0.51, 0.52, ...), kivéve ha új tank
            kerül be, akkor +0,1 (például 0.5 után 0.6, a százados
            rész nullázódik). Minden módosításnál itt kell emelni. -->
-      <div class="version-tag" id="versionTag">Béta: 1.69</div>
+      <div class="version-tag" id="versionTag">Béta: 1.70</div>
       <p id="cardCountIntro">A saját 3D modelleid kártyaként kerülnek a csatatérre. Minden játékosnak egy hatalmas beton Flakturmja van. Törd át a három széles acélhíd valamelyikén, és rombold le az ellenség tornyát.</p>
       <div class="row">
         <button class="btn primary big-btn" id="start1v1" type="button">1 vs 1 bot ellen</button>
@@ -18470,7 +18470,7 @@ function updateDeployGhost(VP,rect){
    egérgörgő zoom, dupla koppintás zoom ki-be. A koppintás csak akkor
    rak le kártyát, ha nem húzás volt. */
 function deployAt(clientX,clientY){
-  if(!S||!S.running||S.over||S.paused||selected<0)return;
+  if(!S||!S.running||S.over||(S.paused&&!tutorialActive)||selected<0)return;
   const r=cv.getBoundingClientRect();
   const ndcX=((clientX-r.left)/r.width)*2-1,ndcY=1-((clientY-r.top)/r.height)*2;
   const fwd=V3.norm(V3.sub(camTarget,camEye));
@@ -18559,7 +18559,7 @@ function nearestSpotBesideUnit(cardId,unit){
   return best;
 }
 function deployBesideUnit(unit){
-  if(!S||!S.running||S.over||S.paused||selected<0)return false;
+  if(!S||!S.running||S.over||(S.paused&&!tutorialActive)||selected<0)return false;
   const h=human(),c=CARD_BY_ID[h.hand[selected]];
   if(limitReached(h,c)){
     const li=limitInfo(h,c);
@@ -18868,7 +18868,7 @@ const TUTORIAL_STEPS=[
   {title:'Kártya lerakása',pan:[-55,0],zoom:1.7,selectCard:true,
    text:'Válassz egy kártyát lent, majd koppints a saját lerakási zónádra. Lerakás előtt zöld szellemkép, talpnyom és hatótávkör mutatja a leendő egységet; érvénytelen helyen piros a jelzés. Ugyanarra a kártyára újra koppintva visszaléphetsz.'},
   {title:'Mana',pan:[-55,0],zoom:1.4,highlightMana:true,
-   text:'A mana lassan töltődik, legfeljebb 50-ig. A drága kártyákra érdemes gyűjteni, a Ratte például 50 manába kerül. A meccs 30. percétől a mana regeneráció megduplázódik.'},
+   text:'A mana lassan töltődik, legfeljebb 50-ig, oktató módban is. Ha egy kártya 10 manánál drágább, várj egy kicsit, és lerakható lesz. A drága kártyákra érdemes gyűjteni, a Ratte például 50 manába kerül. A meccs 30. percétől a mana regeneráció megduplázódik.'},
   {title:'Hidak',pan:[0,0],zoom:1.5,
    text:'A folyón csak a három hídon lehet átkelni. A tankok maguktól a megfelelő híd felé haladnak, forgalmi sávokban kelnek át, és a túlparton folytatják az utat az ellenséges Flakturm felé.'},
   {title:'A Flakturm',pan:[-88,0],zoom:1.8,
@@ -18906,6 +18906,15 @@ function endTutorial(startGame){
   selected=-1;hideDeployGhost();
   if(startGame)startMatch('1v1');
   else showModeSelector();
+}
+/* Oktató mód mana (Béta 1.70, Robi bugjelentése): a csata
+   szünetel oktatás alatt, de a játékos manája normál ütemben
+   töltődik, különben 10 kezdő manával a 10 feletti kártya
+   sosem lenne lerakható. Lerakás oktatás alatt engedélyezett. */
+function updateTutorialMana(dt){
+  if(!tutorialActive||!S||!S.running||S.over)return;
+  const h=human();
+  h.mana=Math.min(MANA_MAX,h.mana+MANA_RATE*dt);
 }
 $('startTutorial').addEventListener('click',startTutorial);
 $('tutorialSkip').addEventListener('click',()=>{ensureAudio();endTutorial(false)});
@@ -21599,7 +21608,7 @@ function frame(now){
     if(shake>0)shake=Math.max(0,shake-dt*1.6);
     if(MP.active&&MP.role==='guest'&&MP.inMatch&&S&&S.running)mpGuestTick(dt); /* vendég: snapshot interpoláció */
     else if(S&&S.running&&!S.paused)update(dt);
-    else if(S){updateEffects(dt);riverMat.uvOff[1]=(riverMat.uvOff[1]+dt*.12)%1}
+    else if(S){updateTutorialMana(dt);updateEffects(dt);riverMat.uvOff[1]=(riverMat.uvOff[1]+dt*.12)%1}
     updateEngineSounds(dt);
     if(S&&S.over)shake=0; /* eredményképernyőn sosem rázkódik, akkor sem, ha egy effekt utólag állítaná */
     if(showcase.length){
