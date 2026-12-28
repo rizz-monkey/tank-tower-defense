@@ -76,29 +76,9 @@
   .hp-enemy>i{background:linear-gradient(90deg,#ef4444,#f97316)}
   .clock{background:rgba(10,15,20,.72);border:1px solid #ffffff2e;border-radius:.6rem;padding:.3rem .7rem;font-family:"Chakra Petch","Segoe UI",system-ui,sans-serif;font-size:1.3rem;font-weight:700;text-align:center;line-height:1.1;min-width:0;max-width:100%;overflow:hidden}
   .clock small{display:block;font-size:.66rem;color:#cfdae3;letter-spacing:.08em;font-family:Rajdhani,"Segoe UI",system-ui,sans-serif}
-  /* Hídbónusz-jelzés a mana mellett (Béta 1.22): mindig látszik,
-     nem csak akkor, amikor már aktív. A három pont a három híd
-     tulajdonosát mutatja kék, szürke és piros színnel, a szöveg
-     pedig az állást és a legalább két hídért járó +30 százalék
-     mana regenerációt. A 30. perc utáni dupla regen is ebben a
-     jelzésben szerepel, hogy mobilon ne kelljen két címke. */
   .mana-label{display:inline-flex;align-items:center;gap:.45rem;flex-wrap:wrap;min-width:0}
-  .bridge-status{display:inline-flex;align-items:center;gap:.38rem;padding:.08rem .55rem;border-radius:99px;background:#26313d;border:1px solid #7c8a99;color:#eef2f5;font-size:.78rem;font-weight:700;line-height:1.25;vertical-align:middle;white-space:nowrap}
-  .bridge-status[hidden]{display:none}
-  .bridge-status.is-mine{background:#6d28d9;border-color:#d8b4fe;color:#fff}
-  .bridge-status.is-enemy{background:#991b1b;border-color:#fca5a5;color:#fff}
-  .bridge-status.is-double{box-shadow:inset 0 0 0 1px #fbbf24}
-  .bridge-pips{display:inline-flex;gap:.18rem;flex:none}
-  .bridge-pips i{width:.52rem;height:.52rem;border-radius:50%;background:#9ca3af;border:1px solid #ffffff88}
-  .bridge-pips i.mine{background:#38bdf8}
-  .bridge-pips i.enemy{background:#f87171}
-  .bridge-status .bridge-short{display:none}
   @media (max-width:820px){
-    .bridge-status{font-size:.7rem;padding:.05rem .42rem;gap:.3rem;min-width:0;max-width:100%}
-    .bridge-status .bridge-full{display:none}
-    .bridge-status .bridge-short{display:inline;overflow:hidden;text-overflow:ellipsis}
-    .bridge-pips i{width:.44rem;height:.44rem}
-  }
+          }
   .toast{position:absolute;left:50%;top:16%;transform:translateX(-50%);background:rgba(10,14,18,.88);border:1px solid var(--gold);color:#fff;font-weight:700;padding:.4rem .9rem;border-radius:99px;z-index:6;pointer-events:none;opacity:0;transition:opacity .25s;text-align:center;max-width:94%}
   .toast.show{opacity:1}
   /* Kijelölt egység statisztikakártyája a csatatéren: a tank fölött
@@ -225,10 +205,6 @@
   /* Verziószám a menüben, a cím alatt: mindig látszik, mobilon is. */
   .overlay .version-tag{font-family:"Chakra Petch","Segoe UI",system-ui,sans-serif;font-size:.92rem;font-weight:700;letter-spacing:.06em;color:var(--gold);background:rgba(10,15,20,.72);border:1px solid #fbbf2466;border-radius:99px;padding:.14rem .8rem;margin-top:-.35rem;text-shadow:0 1px 3px #000;white-space:nowrap}
   .overlay p{margin:0;color:#dbe4ec;max-width:34rem;font-size:1.05rem;font-weight:600;text-shadow:0 1px 4px #000}
-  /* A hídbónusz szabálya a főmenüben is mindig látszik, mobilon
-     sem rejtjük el a többi menüjegyzettel együtt. */
-  #menuOverlay .bridge-bonus-note{max-width:min(38rem,94vw);background:rgba(46,16,101,.82);border:1px solid #c084fc;border-radius:.75rem;padding:.42rem .75rem;color:#f5f3ff;font-size:.92rem;line-height:1.35;text-shadow:0 1px 3px #000}
-  #menuOverlay .bridge-bonus-note b{color:#fbbf24}
   .result-stats{background:rgba(10,15,20,.94);border:1px solid #ffffff38;border-radius:.8rem;padding:.55rem .9rem .7rem;width:min(24rem,92vw);max-height:min(26rem,44dvh);overflow-y:auto;box-shadow:0 10px 28px #000a;color:#fff;text-align:left}
   .result-stats .rs-head{font-family:"Chakra Petch","Segoe UI",system-ui,sans-serif;font-weight:700;letter-spacing:.04em;color:var(--gold);padding:.45rem 0 .2rem}
   .result-stats .rs-head:first-child{padding-top:.1rem}
@@ -521,9 +497,6 @@
     .dock{padding:.3rem .45rem calc(.35rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     .dock-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.55rem;align-items:start;min-width:0}
     .dock-inner>*{min-width:0}
-    /* A hídjelzésnek teljes szélesség kell mobilon: a Következő
-       sor és a mana külön sort kap, így a mana értéke, a
-       hídjelzés és a következő kártya neve nem fedik egymást. */
     .hand-head{grid-column:1/-1;grid-row:1;gap:.4rem;padding-top:.05rem;min-width:0}
     .hand-head h2{display:none}
     .next-chip{font-size:.76rem;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
@@ -554,8 +527,7 @@
     .overlay p{font-size:.92rem}
     .result-stats{max-height:52dvh;font-size:.9rem;padding:.45rem .75rem .55rem}
     .overlay .menu-note{display:none}
-    #menuOverlay .bridge-bonus-note{font-size:.86rem;padding:.35rem .6rem}
-    body.menu-open .hint{display:none}
+      body.menu-open .hint{display:none}
     .survival-hud{left:.35rem;top:3.55rem;padding:.32rem .48rem;max-width:66vw}
     .survival-hud .sv-title{font-size:.86rem}
     .survival-hud .sv-line{font-size:.74rem}
@@ -598,10 +570,7 @@
     .setting-row.res-row,.res-note{display:none}
   }
   @media (max-width:1150px){
-    .bridge-status{font-size:.72rem;padding:.05rem .42rem;gap:.3rem}
-    .bridge-status .bridge-full{display:none}
-    .bridge-status .bridge-short{display:inline}
-  }
+        }
   /* ===== Tájoláshoz igazodó elrendezés (Béta 1.23) =====
      Fekvő telefonon és tableten, valamint álló tableten a játék
      pontosan egy képernyőmagasságot tölt ki: vékony felső sáv,
@@ -638,10 +607,7 @@
     .mana-wrap{grid-column:2;grid-row:1;margin:0;min-width:0}
     .mana-head{font-size:.88rem;gap:.5rem;align-items:center}
     .mana-label{flex-wrap:nowrap;min-width:0}
-    .bridge-status{min-width:0;overflow:hidden}
-    .bridge-status .bridge-full{display:none}
-    .bridge-status .bridge-short{display:inline;overflow:hidden;text-overflow:ellipsis}
-    .mana-head .val{flex:none;white-space:nowrap}
+          .mana-head .val{flex:none;white-space:nowrap}
     .mana-bar{height:.6rem;margin-top:.14rem}
     .hand{grid-column:1/-1;grid-row:2;height:5.9rem;max-width:none;margin:0;padding:.55rem .35rem .25rem;gap:.45rem}
     /* Vízszintes kártya: balra a kép, jobbra név és két oszlopos
@@ -739,8 +705,7 @@
     #menuOverlay .version-tag{font-size:.8rem;padding:.1rem .65rem}
     #cardCountIntro{display:none}
     #menuOverlay .menu-note.mp-menu-note{display:none}
-    #menuOverlay .bridge-bonus-note{font-size:.8rem;padding:.32rem .55rem;max-width:96%}
-    #menuOverlay .big-btn{font-size:.9rem;padding:.42rem .75rem}
+      #menuOverlay .big-btn{font-size:.9rem;padding:.42rem .75rem}
     #menuOverlay .diff-row{font-size:.88rem;gap:.32rem}
     #menuOverlay .diff-row .btn{padding:.26rem .55rem;font-size:.86rem;min-height:2rem}
     .overlay{gap:.42rem;padding:.55rem}
@@ -841,9 +806,8 @@
            Minden patch +0,01 (0.51, 0.52, ...), kivéve ha új tank
            kerül be, akkor +0,1 (például 0.5 után 0.6, a százados
            rész nullázódik). Minden módosításnál itt kell emelni. -->
-      <div class="version-tag" id="versionTag">Béta: 1.56</div>
+      <div class="version-tag" id="versionTag">Béta: 1.57</div>
       <p id="cardCountIntro">A saját 3D modelleid kártyaként kerülnek a csatatérre. Minden játékosnak egy hatalmas beton Flakturmja van. Törd át a három széles acélhíd valamelyikén, és rombold le az ellenség tornyát.</p>
-      <p class="bridge-bonus-note"><b>Hídbónusz:</b> ha a három hídból legalább kettőt a csapatod tart, <b>+30% mana regenerációt</b> kaptok. Ugyanez az ellenségre is vonatkozik. Túlélő módban nincs hídbónusz.</p>
       <div class="row">
         <button class="btn primary big-btn" id="start1v1" type="button">1 vs 1 bot ellen</button>
         <button class="btn primary big-btn" id="start2v2" type="button">2 vs 2 bot csapattárssal</button>
@@ -1053,7 +1017,7 @@
         <button class="cards-toggle" id="cardsToggle" type="button" aria-expanded="true">Kártyák ▾</button>
       </div>
       <div class="mana-wrap">
-        <div class="mana-head"><span class="mana-label">Mana<span class="bridge-status" id="bridgeStatus" role="status" aria-live="polite" title="Legalább két híd birtoklása +30% mana regenerációt ad. Túlélő módban nincs hídbónusz."><span class="bridge-pips" aria-hidden="true"><i></i><i></i><i></i></span><span class="bridge-full">Hidak 0-0 · legalább 2 hídtól +30% mana regen</span><span class="bridge-short">Hidak 0-0 · 2-től +30%</span></span></span><span class="val" id="manaVal">10 / 50</span></div>
+        <div class="mana-head"><span class="mana-label">Mana</span></span><span class="val" id="manaVal">10 / 50</span></div>
         <div class="mana-bar" id="manaBar" role="progressbar" aria-label="Mana" aria-valuemin="0" aria-valuemax="50" aria-valuenow="10"><i id="manaFill"></i><div class="mana-ticks"></div></div>
       </div>
       <div class="hand" id="hand"></div>
@@ -1087,12 +1051,12 @@
         <li>Páncél és átütés: a találat helye dönt. Külön számít a test és a torony eleje, oldala és hátulja, a döntött homloklemez és az alsó lemez, oldalt pedig a lánctalp is eltalálható. Szemből a Maus tornya 260 mm, döntött teste még vastagabbnak számít, a KV-2 Gold AP lövedéke sem üti át megbízhatóan, ezért ilyenkor repesz (HE) lőszerrel lő rá, és csak kis repeszsebzést okoz: sem a 700-as AP, sem a 910-es HE teljes sebzését nem kapja be a Maus. Oldalról és hátulról viszont minden sokkal sebezhetőbb. A becsapódási szög is számít: rossz szögnél a lövedék láthatóan és hallhatóan lepattan a fémről, meredekebb találatnál pedig átütés nélkül szétfröccsen. A becsapódási szög háromdimenziós: a vízszintes szög mellett a magasságkülönbség is számít, ezért a döntött homloklemez felülről kevésbé döntöttnek, az alsó lemez felülről meredekebbnek számít, a függőleges toronyoldalt pedig felülről érkező lövés is szögben találja el. Az overmatch pontosan úgy működik, minden páncéllemezre, a toronytetőre is: AP lövedék 70 foknál nagyobb becsapódási szögnél automatikusan lepattan, kivéve ha a kalibere több mint háromszorosa a lemez névleges vastagságának, akkor extrém szögben sem pattan le, csak az effektív vastagság dönti el az átütést. Ha a kaliber több mint kétszerese a lemeznek, a normalizálás is megnő a képlet szerint (5 fok szorozva 1,4-gyel és a kaliber osztva a lemezvastagság kétszeresével), így a döntött lemez effektív vastagsága csökken. HE lövedékre egyik szabály sem vonatkozik, az sosem pattan le. A játék a gyenge pont neve mellett ki is írja, ha overmatch volt. Például a 128 mm-es ágyú a 40 mm-es toronytetőt overmatch-eli, mert 128 nagyobb mint 120, az IS-7 50 mm-es tetőjét viszont nem, ahhoz 150 mm feletti kaliber kellene, a Maus 60 mm-es tetőjét pedig még a 170 mm-es Jagdpanzer E 100 sem, ahhoz 180 mm feletti kaliber kellene. A toronytető, illetve a felső felépítmény tetejének vastagsága járművenként: Maus 60 mm, KV-2 40 mm, Tiger I 40 mm, Tiger II 40 mm, Object 279 (e) 30 mm, Jagdpanzer E 100 70 mm, IS-7 50 mm, ISU-152 30 mm, Jagdtiger 40 mm, T95 38 mm, Conqueror GC 40 mm, T92 HMC nyitott küzdőtér 12 mm, Bat.-Châtillon 155 58: 14 mm, Type 5 Heavy 60 mm, FV230 Canopener 40 mm, WT auf E 100 10 mm, Object 268 Version 4 20 mm, AMX 50 Foch B 30 mm, AMX 50 Foch 155 30 mm, T-34 20 mm, T26E4 Super Pershing 25 mm, M4A3E8 Sherman 25 mm, FV4005 14 mm. Ezek a kártya részleteinél is fel vannak sorolva a gyenge pontok között, és az indirekt arty találat is ezzel a valódi tetővastagsággal számol. Kivétel a Landkreuzer P. 1000 Ratte: a toronytetője és a parancsnoki kupolája nem gyenge pont, közvetlen tanktűz nem célozza és nem overmatch-eli őket, indirekt arty találatnál viszont 90 mm tetőpáncél számít nála: az arty a tetejét nem üti át, de repeszsebzéssel mindig sebez rajta, a sebzése sosem nulla. Az Object 279 (e) teste elöl 240 mm döntött, tornya elöl 305 mm, ezért szemből szinte semmi nem üti át, az alsó lemeze viszont gyengébb pont, oldalról (test 182 mm, torony 217 mm) és hátulról (100, illetve 97 mm) pedig sebezhető. A Jagdpanzer E 100-nak nincs tornya: felső felépítménye elöl 250 mm, oldalt 120 mm, hátul 150 mm, teste elöl 200 mm döntött, oldalt 120 mm, hátul 150 mm. A 170 mm-es lövege 299 mm-t üt át és átlag 1050-et sebez, de a löveg csak plusz-mínusz 8 fokot fordul oldalra, azon túl az egész testnek kell a cél felé fordulnia, ezért oldalról meglepve lassan reagál. Az IS-7 teste elöl 150 mm erősen döntött V alakú csukaorr, oldalt 150 mm, hátul 100 mm; tornya elöl 240 mm, oldalt 185 mm, hátul 94 mm, az alsó lemeze gyengébb pont. A 130 mm-es S-70 250 mm-t üt át és átlag 490-et sebez, a tank pedig gyors. Az ISU-152-nek sincs tornya: felső felépítménye elöl 90 mm, oldalt 75 mm, hátul 60 mm, teste elöl 90 mm, oldalt 90 mm, hátul 60 mm, ezért oldalról és hátulról könnyen átüthető. A 152 mm-es BL-10 260 mm-t üt át és átlag 750-et sebez, de a löveg csak plusz-mínusz 8 fokot fordul oldalra, azon túl az egész testnek kell a cél felé fordulnia. A Jagdtigernek sincs tornya: felső felépítménye elöl 250 mm, oldalt 80 mm, hátul 80 mm, teste elöl felül 250 mm, alsó lemeze csak 100 mm döntött gyenge pont, oldalt és hátul 80 mm, ezért szemből a felső része rendkívül kemény, az alsó lemezre, oldalra és hátra viszont sebezhető. A 128 mm-es Pak 44 276 mm-t üt át és átlag 560-at sebez, a löveg plusz-mínusz 10 fokot fordul oldalra, azon túl az egész testnek kell a cél felé fordulnia. A T95-nek sincs tornya: felső felépítménye és teste elöl 305 mm, oldalt 152 mm, hátul viszont csak 51 mm, ezért szemből szinte semmi nem üti át, hátulról nagyon sebezhető. A 155 mm-es AT Gun T7 276 mm-t üt át és átlag 750-et sebez, de a löveg oldalra csak -10/+11 fokot fordul, azon túl az egész testnek kell a cél felé fordulnia, és a tank lassú is. A japán Type 5 Heavy teste elöl 310 mm, oldalt 160 mm, hátul 150 mm; tornya elöl 315 mm, oldalt 210 mm, hátul 170 mm, ezért szemből és oldalról is rendkívül kemény. A 150 mm-es lövege 257 mm-t üt át és átlag 700-at sebez, de lassú és 18,7 másodpercenként lő. Az FV230 Canopener teste elöl 200 mm, oldalt 100 mm, hátul 40 mm; tornya elöl 260 mm, oldalt 110 mm, hátul 70 mm, ezért szemből kemény, hátulról viszont nagyon sebezhető. Az FV4005 brit páncélvadász Centurion alvázon, hatalmas, körbeforduló toronnyal, közvetlen tűzzel lő, nem indirekt arty ívben. Teste elöl 76 mm döntött, oldalt 51 mm, hátul 38 mm, az alsó lemeze gyenge pont; tornya minden oldalon csak 14 mm, a toronyteteje is 14 mm, ezért a tornyát szinte minden átüti, HESH és HE lövedékkel is. A 183 mm-es L4A1 AP lőszerrel 310 mm-t üt át és átlag 1150-et sebez, HESH repesszel 230 mm-t üt át és átlag 1750-et sebez, újratöltése viszont lassú, 28,76 másodperc, DPM-e AP-val 2399. A WT auf E 100 teste elöl 80 mm döntött, oldalt 50 mm, hátul 40 mm; hatalmas tornya viszont csak 20 mm elöl, 10 mm oldalt és 8 mm hátul, ezért a tornyát szinte minden átüti, HE lövedékkel is, a 128 mm-es ágyúja pedig táras. Az Object 268 Version 4 felső felépítménye elöl 300 mm, oldalt 100 mm, hátul 45 mm; teste elöl 260 mm döntött, oldalt 100 mm, hátul 45 mm, ezért szemből rendkívül kemény, az alsó lemeze alsó része, a búvónyílása, oldala és hátulja viszont sebezhető. Az AMX 50 Foch B felső felépítménye és teste elöl 180 mm erősen döntött, oldalt 80 mm, hátul 40 mm, ezért szemből kemény, az alsó lemeze viszont csak 120 mm döntött, a távmérője és a 30 mm-es teteje is gyenge pont, oldala és hátulja pedig sebezhető. A 120 mm-es AC SA46 táras: 6 lövedék, lövedékenként 400 átlagsebzés, 257 mm átütés, táron belül 2 másodpercenként lő, vagyis 10 másodperc alatt akár 2400 sebzést is kioszt, a kiürült tár újratöltése viszont 38 másodperc. A löveg csak plusz-mínusz 10 fokot fordul oldalra, azon túl az egész testnek kell a cél felé fordulnia, de a tank gyors, Végsebessége 50 km/h, alapfestése francia kék. Az AMX 50 Foch 155 felső felépítménye és teste elöl 180 mm erősen döntött, oldalt 80 mm, hátul 40 mm, ezért szemből kemény, az alsó lemeze viszont csak 120 mm döntött, a távmérője és a 30 mm-es teteje is gyenge pont, oldala és hátulja pedig sebezhető. A 155 mm-es AC SA58 táras: 3 lövedék, lövedékenként 750 átlagsebzés, 293 mm átütés, gold lőszerrel 395 mm, táron belül 5 másodpercenként lő, vagyis 10 másodperc alatt akár 2250 sebzést is kioszt, a kiürült tár újratöltése viszont 50 másodperc, DPM-e 2250. A löveg csak plusz-mínusz 10 fokot fordul oldalra, azon túl az egész testnek kell a cél felé fordulnia, Végsebessége 50 km/h, alapfestése francia kék, a tár kifogyása után ő is taktikailag visszavonul a bázisig. A T-34 közepes tank teste elöl 45 mm erősen döntött, oldalt és hátul 40 mm; tornya minden oldalon 52 mm, ezért gyors és olcsó, de szinte minden átüti, az alsó lemeze, a kupolája és a 20 mm-es toronyteteje gyenge pont. A 76 mm-es S-54 átlag 115-öt sebez, 112 mm-t üt át, gold lőszerrel 189 mm-t, és 2,9 másodpercenként lő. Az amerikai T26E4 Super Pershing közepes tank teste elöl 102 mm döntött, oldalt 76 mm, hátul 51 mm; tornya elöl 102 mm, oldalt és hátul 76 mm, elöl távközös pótpáncél lemezzel és oldalsó szárnyakkal, ezért szemből a tornya a névlegesnél keményebb, az alsó lemeze, a parancsnoki kupolája és a 25 mm-es toronyteteje viszont gyenge pont. A 90 mm Gun T15E1 átlag 240-et sebez, 202 mm-t üt át, gold lőszerrel 258 mm-t, és 8 másodpercenként lő. Az amerikai M4A3E8 Sherman közepes tank teste elöl 64 mm döntött, oldalt és hátul 38 mm; öntött tornya minden oldalon 64 mm, ezért a T-34-nél keményebb, de a nehéztankok így is átütik, a parancsnoki kupolája és a 25 mm-es toronyteteje gyenge pont. A 76 mm Gun M1A2 átlag 115-öt sebez (HE 185), 143 mm-t üt át, gold lőszerrel 185 mm-t, és 3,16 másodpercenként lő, DPM-e 2181, HP-ja 1000, ára 7 mana. A Maus 7,5 cm koaxiális lövege is valódi fegyver: a fő torony céljára lő 110 átlagsebzéssel, 150 mm átütéssel, 4 másodpercenként. A Landkreuzer P. 1000 Ratte teste és fő tornya elöl 360 mm, oldalt 200 mm, hátul 150 mm, ezért szemből szinte semmi nem üti át, az alsó lemeze viszont csak 220 mm döntött gyenge pont, oldala és hátulja is sebezhető, a toronytetője és a parancsnoki kupolája viszont nem gyenge pont, közvetlen tanktűz nem célozza és nem overmatch-eli őket, az arty viszont felülről a 90 mm-es tetőn repesszel mindig sebezheti. Az iker 280 mm-es SK C/34 csövenként 1400-at sebez és 380 mm-t üt át, az első, testbe épített 128 mm-es löveg 490-et sebez 246 mm átütéssel, 12 másodpercenként, plusz-mínusz kb. 15 fok oldaliránnyal, a két hátsó Maus torony külön-külön, saját célra fordulva tornyonként 490-et sebez 246 mm átütéssel, 12 másodpercenként, a 7,5 cm koaxiálisuk is lő tornyonként 110 sebzéssel, 150 mm átütéssel, 4 másodpercenként, a négy kerek kis torony pedig fejenként négycsöves, összesen 4x4x20 mm-es Flakként lő külön-külön: tornyonként a négy cső egymás után tüzel, nem egyszerre, csövenként 35 sebzés, 60 mm átütés, egy cső 1,75 másodperc alatt tölt újra, így tornyonként kb. 0,44 másodpercenként jön a következő lövés. A kis tornyok csak olyan ellenségre lőnek, amit valahol át tudnak ütni: ha a cél minden elérhető pontja, a gyenge pontokkal, a lánctalppal és a plusz 25 százalékos átütésdobással együtt is túl vastag, arra nem lőnek. A Ratte minden lövege 80 m lőtávval lő, és mindegyiket használja is: minden tornya külön forog és lő, égéskor viszont egyik sem tüzel. A hátsó Maus tornyok, a 7,5 cm koaxiálisuk (4 másodpercenként lő) és a négy kis torony csak szabad rálátással tüzel: előrefelé néző testnél nem lőnek át a saját fő tornyon és testen, csak oldalra, hátra, vagy a fő torony mellett tisztán elhaladó átlós irányba. A teste sokkal lassabban fordul, mint a többi tanké, kb. 7,5 fok másodpercenként. A Flak ágyúkon gyakorlatilag nincs páncél, róluk semmi nem pattan le.</li>
         <li>Minden sebzés átlagsebzés: minden lövés plusz-mínusz 25 százalékot szór, és az átütés is ugyanígy szór. A 490-es átlagsebzés tehát 368 és 613 között sebez. A KV-2 és az FV4005 kivételével minden tank és páncélvadász, valamint a Flakzwilling 40 minden lövésénél 20 százalék eséllyel prémium gold lőszert használ, ilyenkor az átlagos átütés a gold érték: Flakzwilling 40 311, Pak 43 265, Maus 311, Tiger I 237, Tiger II 285, Object 279 (e) 320, Jagdpanzer E 100 420, IS-7 303, ISU-152 292, Jagdtiger 352, T95 320, Type 5 Heavy 290, FV230 Canopener 318, WT auf E 100 352, Object 268 Version 4 360, AMX 50 Foch B 325, AMX 50 Foch 155 395, T-34 189, T26E4 Super Pershing 258, M4A3E8 Sherman 185, Matilda 135, KV-4 289, Landkreuzer P. 1000 Ratte fő löveg 460, első 128 mm-es és hátsó Maus tornyok 311 mm. A többi 80 százalékban a normál átütés számít, és a gold átütés is plusz-mínusz 25 százalékot szór. A gold lövedék nyomvonala sötétebb narancssárga. A KV-2 nem sorsol 20 százalékos gold esélyt, hanem minden lövésnél a célpont látható páncélja és gyenge pontjai, a becsapódási szög és a távolság alapján választ lőszert az értékek közül: sima AP 110 mm átütés és 700 átlagsebzés, Gold AP 136 mm átütés és 700 átlagsebzés, repesz (HE) 86 mm átütés és 910 átlagsebzés. Ha a repesz is át tudja ütni a célt, vagyis a becsült átütési esélye legalább kb. 50 százalék (például 50 mm effektív páncélra a 86 mm-es HE biztosan jó), akkor repesszel lő, nem AP-val. Ha a repesz már nem ütné át megbízhatóan, de a Gold AP nagyon nagy, legalább kb. 70 százalékos eséllyel átütné a plusz-mínusz 25 százalékos átütésdobással és a távolsági csökkenéssel együtt (például 105 mm effektív páncélra a 86 mm-es repesz már nem jó, a 136 mm-es Gold AP viszont igen), akkor Gold AP-val lő 136 mm átütéssel. Ha a Gold AP sem ütné át nagyon nagy eséllyel (például 200 mm effektív páncélt biztosan nem), akkor is repesszel lő, mert az átütés nélkül is repeszsebzést okoz. Így harang-görbe szerint választ: nagyon papír célra repesz, kevésbé papír célra Gold AP, kemény célra megint repesz. A sima AP-t a játékban nem használja, mert a Gold AP ugyanazzal a 700-as sebzéssel mindig jobban átüt. Az FV4005 sem sorsol 20 százalékos gold esélyt, hanem ugyanígy a cél látható páncélja alapján választ AP és HESH repesz között: AP 310 mm átütés és 1150 átlagsebzés, HESH 230 mm átütés és 1750 átlagsebzés. Ha a HESH is át tudja ütni a célt, azzal lő; ha a HESH már nem, de az AP nagyon nagy eséllyel átütné, AP-val lő; ha az AP sem ütné át nagyon nagy eséllyel, akkor is HESH-sel lő, és csak repeszsebzést okoz. A Flak 40, a Flak 41 és az önjáró lövegek nem kapnak gold lőszert, a Pak 43 viszont igen, Pzgr. 40/43 lőszerrel, a Flakturm ikerágyújának átütése továbbra is 352 mm, a sarok 88 mm-es Flakoké 237 mm, gold lőszer nélkül. A sebzésszám és a statisztika mindig a tényleges HP-veszteséget mutatja: egy 300 HP-s célt 1100-as alfa sem vihet nulla alá, ilyenkor -300 jelenik meg. Mellélövés minden lövedéknél 1-5 százalék között van: a pontos löveg közelről 1-2 százalék körül téveszt, a pontatlan ágyú és a messziről lövő gyakrabban, de 5 százalék fölé sosem megy. Nagyon közelről viszont nem lehet mellé lőni: 15 méteren belül sosem téveszt senki, 15 és 30 méter között a mellélövés esélye fokozatosan nő a teljes értékre, 30 méter fölött pedig változatlan. A Mellé, Lepattant, Nem ütötte át, Gyenge pont és hasonló feliratok a tank neve fölött jelennek meg, hogy ne takarják ki a HP-t és a sebzésszámokat.</li>
         <li>Modulsebzés is van: átütő találatnál kigyulladhat a tank, főleg hátulról, és pár másodpercig hatalmas, messziről is jól látható lángokkal, sűrű fekete füsttel ég. Amíg ég, nem tud lőni, mozogni viszont igen. Átütő találatnál a lőszerrekesz is felrobbanhat, akár teljes HP-ról is: ilyenkor a torony lerepül a testről (a felső felépítményes Jagdpanzer E 100-nál, ISU-152-nél, Jagdtigernél, T95-nél, Conqueror GC-nél és T92 HMC-nél a felső felépítmény a testen marad, a Bat.-Châtillon 155 58 zárt forgótornya viszont lerepül), és egy lőszer ikon is felvillan a tank felett. Az esély a találat helyétől és a lövedék űrméretétől függ: a torony hátulja és oldala, valamint a test oldala a legveszélyesebb, szemből sokkal ritkább, a 152 mm-es lövedék pedig jóval nagyobb eséllyel robbantja be, mint a 88 mm-es. Oldalsó találat a lánctalpat is leszakíthatja, ilyenkor a tank véletlenszerűen 5 és 6,8 másodperc közötti ideig nem tud mozogni, de lőni igen.</li>
-        <li>A Flakturm félelmetes, második világháborús beton erőd a bécsi és hamburgi tornyok mintájára: döntött, vastag falak sarokbástyákkal és támpillérekkel, acélzsalus lőrésablakok, páncélozott kapu, lépcsős tető mellvéddel, fényszórók és légvédelmi távmérő. A tető közepén erősen páncélozott iker 128 mm-es löveg áll, a Flakzwilling 40 mintájára: két hosszú cső, három csapágy-pofa, bölcső, előretoló és fékező hengerek, töltőtálcák és kiegyenlítők, körülötte vastag, döntött páncélház lőrésekkel, páncéltetővel, szegecsekkel és a tetőn forgó távmérővel. Körülötte a tető négy sarkában, páncélozott lövegállásban egy-egy 88 mm-es Flak ágyú áll, mind a négy a 8,8 cm Flak 41 mintájára, hosszú vékony csővel, döntött lövegpajzzsal és forgózsámollyal. Mind a négy saroklöveg él: körbefordul, célra áll, emel és süllyeszt, hátrasiklik és lő, ha ellenség kerül a lőtávjába. Egyenként 280 átlagsebzésük van, 237 mm-t ütnek át, a lőtávjuk 110 m, és rendesen, egyenként 9 másodperc alatt töltődnek újra, egymástól függetlenül. Nem pazarolják mind a négy lövést ugyanarra a kis célra: külön célpontokat választanak, a kilőhető és a toronyhoz legközelebbi ellenséget részesítik előnyben, gyenge pontra céloznak, és ha a céljuk meghal, a következőre fordulnak. Ellenség nélkül lassan pásztáznak a sarkuk körül, felemelt csővel. A Flakturm iker 128 mm-es ágyújának lőtávja 110 m, ugyanannyi, mint a négy sarok 88-asé, vagyis a torony minden lövege 110 m-re lő, kb. a pálya felét fedi le: a saját térfelén a hídtól kezdve mindent lő. Csövenként 560-at sebez, vagyis 2x560 az alfája, és 352 mm-t üt át, a két cső egymás után töltődik újra, csövenként 9 másodperc, összesen 18 másodperc alatt, és ugyanaz a mechanikája, mint a Flakzwillingnek: egy töltött csővel is lőhet, ha mindkét cső töltve van és megéri, azonnali dupla sortűz megy, ha pedig az első lövés megöli a célt, a második cső a következő ellenségre fordul. A fő ikerágyú tornya célzáskor emelkedik és süllyed is, mint a négy sarok 88-as: közeli célra erősen lesüllyed, távolira laposabban áll, cél nélkül lassan pásztáz felemelt csővel, lövéskor pedig visszarúg, torkolattüzet, füstöt és porfelhőt ad. A hátsó két 88-as emelt, lépcsős felépítményen áll, hogy az előttük lévő elülső lövegek fölött is el tudjanak lőni előre. A Flakturm minden lövege, a fő ikerágyú és a négy sarok 88-as is, csak szabad rálátással lő: saját főtornyon, betontesten, másik saroklövegen, távmérőn, fényszórón vagy zászlóárbócon át egyik sem tüzel, ilyenkor a löveg szabad rálátású célra áll át, ha van ilyen. A torony címkéjén a HP mellett az ikerágyú két csövének és a négy sarok 88-asnak a töltöttsége is látszik. Két ujjal nagyíthatsz a kamerán akár 15x-ig, egy ujjal húzva mozgathatod, egérrel a görgő is zoomol, a jobb alsó gombokkal pedig visszaállíthatod.</li>
+        <li>A Flakturm félelmetes, második világháborús beton erőd a bécsi és hamburgi tornyok mintájára: döntött, vastag falak sarokbástyákkal és támpillérekkel, acélzsalus lőrésablakok, páncélozott kapu, lépcsős tető mellvéddel, fényszórók és légvédelmi távmérő. A tető közepén erősen páncélozott iker 128 mm-es löveg áll, a Flakzwilling 40 mintájára: két hosszú cső, három csapágy-pofa, bölcső, előretoló és fékező hengerek, töltőtálcák és kiegyenlítők, körülötte vastag, döntött páncélház lőrésekkel, páncéltetővel, szegecsekkel és a tetőn forgó távmérővel. Körülötte a tető négy sarkában, páncélozott lövegállásban egy-egy 88 mm-es Flak ágyú áll, mind a négy a 8,8 cm Flak 41 mintájára, hosszú vékony csővel, döntött lövegpajzzsal és forgózsámollyal. Mind a négy saroklöveg él: körbefordul, célra áll, emel és süllyeszt, hátrasiklik és lő, ha ellenség kerül a lőtávjába. Egyenként 280 átlagsebzésük van, 237 mm-t ütnek át, a lőtávjuk 110 m, és rendesen, egyenként 9 másodperc alatt töltődnek újra, egymástól függetlenül. Nem pazarolják mind a négy lövést ugyanarra a kis célra: külön célpontokat választanak, a kilőhető és a toronyhoz legközelebbi ellenséget részesítik előnyben, gyenge pontra céloznak, és ha a céljuk meghal, a következőre fordulnak. Ellenség nélkül lassan pásztáznak a sarkuk körül, felemelt csővel. A Flakturm iker 128 mm-es ágyújának lőtávja 110 m, ugyanannyi, mint a négy sarok 88-asé, vagyis a torony minden lövege 110 m-re lő, kb. a pálya felét fedi le: a saját térfelén a hídtól kezdve mindent lő. Csövenként 560-at sebez, vagyis 2x560 az alfája, és 352 mm-t üt át, a két cső egymás után töltődik újra, csövenként 9 másodperc, összesen 18 másodperc alatt, és ugyanaz a mechanikája, mint a Flakzwillingnek: egy töltött csővel is lőhet, ha mindkét cső töltve van és megéri, azonnali dupla sortűz megy, ha pedig az első lövés megöli a célt, a második cső a következő ellenségre fordul. A fő ikerágyú tornya célzáskor emelkedik és süllyed is, mint a négy sarok 88-as: közeli célra erősen lesüllyed, távolira laposabban áll, cél nélkül lassan pásztáz felemelt csővel, lövéskor pedig visszarúg, torkolattüzet, füstöt és porfelhőt ad. A hátsó két 88-as emelt, lépcsős felépítményen áll, hogy az előttük lévő elülső lövegek fölött is el tudjanak lőni előre. A Flakturm minden lövege, a fő ikerágyú és a négy sarok 88-as is, csak szabad rálátással lő: saját főtornyon, betontesten, másik saroklövegen, távmérőn vagy fényszórón át egyik sem tüzel, ilyenkor a löveg szabad rálátású célra áll át, ha van ilyen. A torony címkéjén a HP mellett az ikerágyú két csövének és a négy sarok 88-asnak a töltöttsége is látszik. Két ujjal nagyíthatsz a kamerán akár 15x-ig, egy ujjal húzva mozgathatod, egérrel a görgő is zoomol, a jobb alsó gombokkal pedig visszaállíthatod.</li>
         <li>Újratöltési idők: Maus 12 mp, koaxiális 7,5 cm 4 mp, Flakzwilling 20 mp a két csőre együtt, csövenként egymás után töltve, Flak 40 és Flak 41 9 mp, Pak 43 8 mp, KV-2 17 mp, Tiger I 5,9 mp, Tiger II 8 mp, Object 279 (e) 11 mp, Jagdpanzer E 100 25,7 mp, IS-7 13,7 mp, ISU-152 16,87 mp, Jagdtiger 10,93 mp, T95 19 mp, Conqueror GC 46 mp, T92 HMC 49 mp, Bat.-Châtillon 155 58 táras: 3 lövedék, táron belül 10 mp, tárújratöltés 52 mp, Type 5 Heavy 18,7 mp, WT auf E 100 táras: 5 lövedék, táron belül 2 mp, tárújratöltés 58 mp, Object 268 Version 4 17 mp, AMX 50 Foch B táras: 6 lövedék, táron belül 2 mp, tárújratöltés 38 mp, AMX 50 Foch 155 táras: 3 lövedék, táron belül 5 mp, tárújratöltés 50 mp, T-34 2,9 mp, T26E4 Super Pershing 8 mp, M4A3E8 Sherman 3,16 mp, Matilda 2,1 mp, FV4005 28,76 mp, KV-4 8,25 mp, Landkreuzer P. 1000 Ratte fő löveg 36 mp a két csőre együtt, csövenként 18 mp, egymás után töltve, első 128 mm-es löveg 12 mp, hátsó Maus tornyok 12 mp, koaxiális 7,5 cm 4 mp, kis tornyok csövenként 1,75 mp (a négy cső egymás után lő, tornyonként kb. 0,44 mp-ként egy lövés), FV230 Canopener egyes lövésnél 10 mp, sortűz után mindkét cső egyszerre 20 mp alatt töltődik újra, Flakturm iker 128 mm 18 mp a két csőre együtt, csövenként 9 mp, egymás után töltve, a négy sarok 88 mm-es Flak egyenként 9 mp, egymástól függetlenül.</li>
         <li>A Flakzwilling csövenként 490-et sebez, és a két cső egymás után töltődik újra: a 20 másodperces teljes újratöltésből 10 másodperc után az egyik cső már lövésre kész, újabb 10 másodperc után a másik is. Egy töltött csővel is lehet lőni, nem kell megvárni a másikat. Ha mindkét cső töltve van, és van 700 HP fölötti ellenség lőtávon belül, arra azonnal dupla sortűz megy mindkét csővel egyszerre, két jól látható lövedékkel, tu-tu várakozás nélkül, akár egy 3000 HP-s Mausra is. A 700 HP fölötti cél elsőbbséget kap a közelebbi, kisebb célokkal szemben is. Egyébként 490 HP fölötti célra is dupla sortűzzel lő, mert egy lövés kevés lenne hozzá. Ha egy lövés megöli a célt, a másik cső nem pazarlódik rá, hanem a következő ellenségre fordul. Dupla sortűznél, ha mindkét lövedék betalál és átüt, a két sebzés összeadva, egyetlen számként jelenik meg a cél felett; ha az egyik mellé megy, lepattan vagy nem üti át a páncélt, az külön kiíródik, a másik sebzése pedig önmagában látszik. A Flakturm iker 128 mm-es ágyúja ugyanezt a mechanikát használja, csövenként 560 sebzéssel, és gyorsabban tölt újra: csövenként 9 másodperc, összesen 18 másodperc. Nála 560 HP fölötti célra megy dupla sortűz. Az FV230 Canopener másképp működik: alapból egyes lövéseket ad 10 másodpercenként, sortűzt csak akkor ad, ha a két lövéssel ki tudja lőni a célt: vagyis a cél 420 HP fölött, de legfeljebb 840 HP-n van (2x420). Ennél nagyobb HP-jú célra sosem dupláz, akkor sem, ha kevés HP-ja maradt, egyes lövéseket ad rá. A WT auf E 100 táras páncélvadász: 5 lövedéket lő ki 2 másodpercenként, lövedékenként 560 sebzéssel, utána 58 másodpercig töltődik a tár, addig nem tud lőni, a tornya pedig papírpáncélú.</li>
-        <li>A pálya 300 hosszú és 130,5 széles, három széles acélhíd van rajta, a folyón a tankok csak hídon kelhetnek át, vízen át sosem. A hidakon forgalmi rend van: az egyik irány az egyik, a szemben jövő a másik oldalon halad, az azonos irányúak sorban követik egymást és távolságot tartanak, így nem torlódnak össze és nem forgolódnak a hídfő előtt. Ha álló szövetséges, mozgásképtelen ágyú vagy roncs áll a sávban a hídfőnél vagy a hídon, a mögötte érkezők rögzített oldalon, konvojban kikerülik és visszaállnak a sávba, a szembejövő sávba csak akkor mennek át, ha ott nem jön forgalom. A tankok az előttük álló mozgásképtelen Flak ágyúkat, roncsokat és más egységeket is kikerülik, nem akadnak el mögöttük: oldalra kormányoznak, elhaladnak mellettük, és folytatják az útjukat a híd és a cél felé. Sok tanknál sem forgolódnak és rezegnek egy helyben: a kormányzás csillapított, a kerülési oldal rögzül, az előttük haladó csapattárs mögött pedig inkább lassítanak és sorban haladnak, nem rángatják a kormányt ide-oda. A mana alapból lassan, 0,36 mana/másodperc ütemben töltődik, legfeljebb 50-ig (a teljes 50 mana kb. 139 másodperc), a kártyák ára 8 és 50 mana között van, a Landkreuzer P. 1000 Ratte 50 manás kártya, hozzá a teljes manakészletet össze kell gyűjteni, minden játékos 10 manával kezd, így a lerakást érdemes időzíteni, nem lehet spammelni, amíg a tankok újratöltenek. A meccs 30. percétől a mana regeneráció megduplázódik: 0,36-ról 0,72 mana/másodpercre, minden játékosnál, a botoknál is, ezt a képernyőn a 2x mana regen jelzés mutatja. Ha a három hídból legalább kettőt a csapatod tart, +30 százalék mana regenerációt kaptok; ugyanez az ellenségre is vonatkozik, egy híd önmagában nem ad bónuszt. Ezt a mana sáv melletti Hidak jelzés folyamatosan mutatja a hidak állásával és a tényleges mana regenerációval, a bónusz be- és kikapcsolásakor pedig üzenet jelenik meg. Túlélő módban nincs hídbónusz. A pálya kinézete csak meccs előtt, a menüben választható (zöld mező, havas, sivatag, vulkáni), meccs közben nem váltható. A pályák csak kinézetben különböznek, a szerkezetük ugyanaz: középen folyó három acélhíddal, a két térfél egymás tükörképe. A harci zónán kívül, a háttérben minden pályának saját díszlete van: a mezőn dombok, erdő, házak és szélmalom, a havason havas hegycsúcsok és fenyves, a sivatagban piramisok, homokdűnék és oázis, a vulkánin pedig aktív, füstölgő vulkán lávafolyásokkal. A díszlet csak látvány, a pályát és a harcot nem befolyásolja. A tankok útvonaltervezéssel kerülnek: a Flak ágyút, a roncsot és egymást kikerülik, a testük mindig a haladási irányba fordul, nem csúsznak oldalra.</li>
+        <li>A pálya 300 hosszú és 130,5 széles, három széles acélhíd van rajta, a folyón a tankok csak hídon kelhetnek át, vízen át sosem. A hidakon forgalmi rend van: az egyik irány az egyik, a szemben jövő a másik oldalon halad, az azonos irányúak sorban követik egymást és távolságot tartanak, így nem torlódnak össze és nem forgolódnak a hídfő előtt. Ha álló szövetséges, mozgásképtelen ágyú vagy roncs áll a sávban a hídfőnél vagy a hídon, a mögötte érkezők rögzített oldalon, konvojban kikerülik és visszaállnak a sávba, a szembejövő sávba csak akkor mennek át, ha ott nem jön forgalom. A tankok az előttük álló mozgásképtelen Flak ágyúkat, roncsokat és más egységeket is kikerülik, nem akadnak el mögöttük: oldalra kormányoznak, elhaladnak mellettük, és folytatják az útjukat a híd és a cél felé. Sok tanknál sem forgolódnak és rezegnek egy helyben: a kormányzás csillapított, a kerülési oldal rögzül, az előttük haladó csapattárs mögött pedig inkább lassítanak és sorban haladnak, nem rángatják a kormányt ide-oda. A mana alapból lassan, 0,36 mana/másodperc ütemben töltődik, legfeljebb 50-ig (a teljes 50 mana kb. 139 másodperc), a kártyák ára 8 és 50 mana között van, a Landkreuzer P. 1000 Ratte 50 manás kártya, hozzá a teljes manakészletet össze kell gyűjteni, minden játékos 10 manával kezd, így a lerakást érdemes időzíteni, nem lehet spammelni, amíg a tankok újratöltenek. A meccs 30. percétől a mana regeneráció megduplázódik: 0,36-ról 0,72 mana/másodpercre, minden játékosnál, a botoknál is, ezt a képernyőn a 2x mana regen jelzés mutatja. A pálya kinézete csak meccs előtt, a menüben választható (zöld mező, havas, sivatag, vulkáni), meccs közben nem váltható. A pályák csak kinézetben különböznek, a szerkezetük ugyanaz: középen folyó három acélhíddal, a két térfél egymás tükörképe. A harci zónán kívül, a háttérben minden pályának saját díszlete van: a mezőn dombok, erdő, házak és szélmalom, a havason havas hegycsúcsok és fenyves, a sivatagban piramisok, homokdűnék és oázis, a vulkánin pedig aktív, füstölgő vulkán lávafolyásokkal. A díszlet csak látvány, a pályát és a harcot nem befolyásolja. A tankok útvonaltervezéssel kerülnek: a Flak ágyút, a roncsot és egymást kikerülik, a testük mindig a haladási irányba fordul, nem csúsznak oldalra.</li>
         <li>Nincs szintlépés: a HP, a sebzés, a páncél, az átütés, a lőtáv és az újratöltés végig fix érték, a meccs elején és végén is ugyanaz a kártya ugyanazt a járművet adja. Csak a sebzés és az átütés szór lövésenként plusz-mínusz 25 százalékot, ahogy fent is szerepel.</li>
-        <li><b>Kártya előnézet, pályaesemények, oktató mód:</b> kiválasztott kártyánál zöld szellemkép, talpnyom és hatótávkör mutatja a leendő egységet a célpozíción, érvénytelen helyen piros a jelzés; egérrel és érintéssel is követi a pozíciót, lerakás vagy visszalépés után eltűnik. Meccs közben pályaesemények érkezhetnek: ködben 10 százalékkal, éjszaka 5 százalékkal rövidebb a lőtáv, esőben 5 százalékkal lassabb a mozgás és 3 százalékkal rövidebb a lőtáv, sárban hídon kívül 15 százalékkal lassabb a mozgás. Az esemény kezdete és vége jelzést kap, a hátralévő idő a pálya tetején látszik. A menü Oktató mód gombja lépésenként mutatja be a kártyalerakást, a manát, a hidak foglalását és a Flakturmot, kihagyható és újraindítható. Túlélő módban a hullámok közötti fejlesztések között ritka és epikus kártyák is megjelenhetnek, például túlfeszített töltők, keménymagvas lőszer, háborús gazdaság, erődítmény vagy gyorstöltő reaktor, világos ritkaságjelöléssel. A botok helyzetfüggően játszanak: reagálnak a fenyegetésre, a hidakra, a manára és az egységösszetételre, drága egységekre, akár a Ratte-ra is gyűjtenek manát, és megfelelő helyzetben le is rakják őket.</li>
+        <li><b>Kártya előnézet, pályaesemények, oktató mód:</b> kiválasztott kártyánál zöld szellemkép, talpnyom és hatótávkör mutatja a leendő egységet a célpozíción, érvénytelen helyen piros a jelzés; egérrel és érintéssel is követi a pozíciót, lerakás vagy visszalépés után eltűnik. Meccs közben pályaesemények érkezhetnek: ködben 10 százalékkal, éjszaka 5 százalékkal rövidebb a lőtáv, esőben 5 százalékkal lassabb a mozgás és 3 százalékkal rövidebb a lőtáv, sárban hídon kívül 15 százalékkal lassabb a mozgás. Minden esemény 5 percig tart. Induláskor a hatása 5 másodpercig látszik a pálya tetején, a végén fokozatosan elhalványulva tűnik el, visszaszámlálás nincs. A menü Oktató mód gombja lépésenként mutatja be a kártyalerakást, a manát, a hidakat és a Flakturmot, kihagyható és újraindítható. Túlélő módban a hullámok közötti fejlesztések között ritka és epikus kártyák is megjelenhetnek, például túlfeszített töltők, keménymagvas lőszer, háborús gazdaság, erődítmény vagy gyorstöltő reaktor, világos ritkaságjelöléssel. A botok helyzetfüggően játszanak: reagálnak a fenyegetésre, az átkelőkre, a manára és az egységösszetételre, drága egységekre, akár a Ratte-ra is gyűjtenek manát, és megfelelő helyzetben le is rakják őket.</li>
         <li><b>FPS beállítás:</b> a Beállításokban FPS kijelzés kapcsolható be, ez csak az aktuális FPS értéket mutatja, például 60 FPS. Csatára külön 30, 60, 90 vagy 120 FPS lock választható, alapból 60. A menü ettől függetlenül mindig 30 FPS lockkal fut. A játéklogika sebessége a locktól nem változik.</li>
         <li>A bal alsó fogaskerék Beállítások gombbal bármikor külön-külön ki- és bekapcsolhatod a tankok nevét, a HP csíkot, a HP számot, az újratöltési csíkot és az újratöltési számlálót (a neveket billentyűzettel az N gombbal is). Alapból a nevek, a HP szám és az újratöltési számláló be van kapcsolva, a HP csík és az újratöltési csík ki van kapcsolva. Az újratöltési számláló azt mutatja, hány másodperc van hátra az újratöltésből, a csíktól függetlenül kapcsolható.</li>
         <li>A baráti egységek neve és HP száma zöld, az ellenségeseké piros, így csata közben is könnyű megkülönböztetni őket. A kilőtt tank nem tűnik el azonnal: elszenesedett, égő roncs marad a pályán pár másodpercig, aztán elsüllyed.</li>
@@ -1980,7 +1944,7 @@ function nodeInFrustum(n){
    transzformációjukkal. A mozgó részek (forgó torony, sarokágyúk,
    zászló, szélmalom-vitorlák) külön csomópontként maradnak, a
    dynamic listában kell őket megadni. Az anyagobjektum közös marad,
-   ezért a pályatéma szín- és textúracseréje, a híd zászlójának
+   ezért a pályatéma szín- és textúracseréje
    színe és a folyó UV-animációja összevonás után is működik.
    Az összevont csomópont a bakeRoot gyermeke (toronynál a gyökér,
    így a torony lerakási helye és pusztuláskori elrejtése is
@@ -8966,8 +8930,9 @@ function registerModel(id,builder){MODEL_BUILDERS[id]=builder}
    oldalsó döntött lemezei közös éllel illeszkednek, színe ugyanaz a
    paint anyag, mint az ágyú többi része. Alsó él teljes 360 fokos
    forgatáskor is a lábak felett marad, clipping nélkül. Cső üreges,
-   csőszájfék nyílásai valódi lyukak. Tűzállásban leválasztott
-   Sd.Ah. 204 futóművek és lőszerek az ágyú mellett. ===== */
+   csőszájfék nyílásai valódi lyukak. Játékban futómű nélkül,
+   csak tűzállású ágyúként jelenik meg, lőszerekkel. A futóművek
+   csak a standalone HTML fájlban vannak jelen. ===== */
 function build_pak43(){
 const paint=Mat('#53595b'),dark=Mat('#2b2c29',.6,.5),steel=Mat('#8d9092',.85,.3),brass=Mat('#b08a42',.8,.35),
 leather=Mat('#4a2f1f',0,.8),white=Mat('#e8e4d6',0,.7),bore=Mat('#050505',0,1,null,{unlit:1});
@@ -9118,28 +9083,6 @@ cyl(bar,.10,.018,brass,-.91,0,0,'x');cyl(bar,.062,.022,dark,-.92,0,0,'x');
 rod(bar,[-.76,.05,.27],[-.58,.27,.32],.022,steel);cyl(bar,.036,.09,leather,-.58,.27,.33,'z');
 box(elev,.82,.025,.22,steel,-1.34,-.16,0);
 for(const s of[-1,1])box(elev,.82,.075,.02,paint,-1.34,-.12,s*.115);
-// Levett Sd.Ah. 204 futóművek tűzállásban oldalt, szállításban a gerenda alatt
-function bogie(){
-  const g=node(null);
-  box(g,.34,.18,1.72,paint,0,.58,0);
-  box(g,.52,.12,.34,paint,0,.72,0);
-  cyl(g,.07,1.82,steel,0,.48,0,'z');
-  for(const s of[-1,1]){
-    const w=node(g);w.pos=[0,.48,s*.82];
-    const tire=add(w,torusGeo(.40,.085,36,12),dark);tire.rot[1]=0;
-    cyl(w,.34,.10,paint,0,0,0,'z',.34,28);
-    cyl(w,.11,.16,steel,0,0,0,'z');
-    for(let i=0;i<8;i++){const a=i*Math.PI/4;cyl(w,.028,.13,dark,Math.cos(a)*.23,Math.sin(a)*.23,0,'z',.028,8)}
-    rod(g,[0,.72,s*.45],[0,.48,s*.78],.035,paint);
-  }
-  rod(g,[.28,.62,-.55],[.72,.42,-.55],.028,dark);
-  return g;
-}
-const bogies=[bogie(),bogie()];
-const bogieFire=[{p:[-2.05,0,-1.82],r:.16},{p:[2.10,0,1.82],r:-.12}];
-const bogieTravel=[{p:[-2.05,-.02,0],r:0},{p:[2.05,-.02,0],r:0}];
-
-bogies.forEach((g,i)=>{g.pos=[...bogieFire[i].p];g.rot[1]=bogieFire[i].r});
 const ammoRoot=node(null);
 
 // 88 x 822 mm lőszerek és lőszerláda
@@ -9147,8 +9090,7 @@ const caseMat=Mat('#b08a42',.8,.35,wear,{twoSide:1});
 const caseGeo=latheGeo([[0,0],[.072,0],[.072,.035],[.062,.06],[.056,.82],[.048,.82],[.050,.09],[0,.09]],20);
 const shellGeo=latheGeo([[0,0],[.070,0],[.070,.035],[.060,.06],[.058,.72],[.045,.80],[.045,.84],[0,.84]],18);
 const tipGeo=latheGeo([[.044,0],[.045,.12],[.032,.24],[.012,.33],[0,.34]],16);
-// Lőszerek és láda 0,75 m-rel hátrébb, mint v1-ben, így tűzállásban és
-// a futóművek szállítási helyzetbe mozgása közben sem érnek kerékhez.
+// Lőszerek és láda az ágyú mögött, alacsonyan, a cső forgása alatt.
 for(let i=0;i<6;i++){
   const g=node(ammoRoot);g.pos=[-3.30+(i%3)*.20,.18,-1.25-Math.floor(i/3)*.22];g.rot[0]=Math.PI/2;
   add(g,shellGeo,brass);add(g,tipGeo,i%2?dark:paint,0,.84,0);
@@ -9159,7 +9101,7 @@ const flMat=Mat('#ffc55a',0,1,null,{unlit:1,alpha:.92,additive:1,fog:0});
 const fMainG=cylGeo(.34,0,1.8,12,true),fCoreG=sphereGeo(.24,14,10);
 const fm=add(flash,fMainG,flMat,.85,0,0,addList);fm.rot[2]=-Math.PI/2;fm.shadow=false;
 const fc=add(flash,fCoreG,flMat,.05,0,0,addList);fc.shadow=false;
-return {roots:[base,trav,...bogies,ammoRoot],tur:trav,elev,bars:[bar],flashes:[flash]};
+return {roots:[base,trav,ammoRoot],tur:trav,elev,bars:[bar],flashes:[flash]};
 }
 
 registerModel('maus',build_maus);
@@ -9431,7 +9373,7 @@ window.addEventListener('error',e=>{const b=$('errbar');b.style.display='block';
 
 /* ================= Aréna felépítése ================= */
 const arena={roots:[],opaque:[],decal:[],add:[],puff:[]};
-let skyNode,deployZone,riverMat,bridgeFlags=[],structureViews=[];
+let skyNode,deployZone,riverMat,structureViews=[];
 let groundTop,groundLanes=[],holedGroundTop,holedGroundLanes; /* talajrétegek és a lerakási zóna alatti kivágással készült változatuk */
 let backdropStores={},activeBackdrop=null; /* pályánkénti háttérdíszlet a harci zónán kívül */
 function collectInto(store,fn){const prev=COLLECT;COLLECT=store;try{return fn()}finally{COLLECT=prev}} /* hiba esetén sem marad rossz gyűjtőn */
@@ -9793,12 +9735,6 @@ function buildArena(){
           }
         }
       }
-      box(br,.7,.8,.7,stoneMat,0,-.05,9.6); /* zászlórúd beton talpa a híd mellett */
-      cyl(br,.06,3.8,steelRail,0,2.2,9.6); /* zászlórúd is acél */
-      add(br,icoGeo(.11),goldMat,0,4.18,9.6); /* arany gomb a rúd tetején */
-      const flagMat=Mat('#9ca3af',0,.8);
-      const flag=add(br,planeGeo(1.6,.9),flagMat,.82,3.55,9.6);flag.shadow=false;
-      bridgeFlags.push({mat:flagMat,flag});
     }
     /* Lerakási zóna: széles, a hídhoz közelebb ér (19 m-re a középponttól).
        Átlátszatlan (opaque, alpha:1), festett felület: zöldessárga
@@ -9841,7 +9777,7 @@ function buildArena(){
   sortOpaque(arena);
   /* Álló aréna anyagonként és 64 méteres térbeli darabokban összevonva:
      a lerakási zóna és a talajrétegek külön maradnak, mert ki-be
-     kapcsolódnak. A híd zászlóinak
+     kapcsolódnak.
      anyaga közös objektum marad, a színük továbbra is állítható. */
   mergeStatic(arena,{exclude:[deployZone,groundTop,...groundLanes,holedGroundTop,holedGroundLanes],chunk:64});
   /* A lerakási zóna mindig a talajrétegek (fű, sávok) után rajzolódik,
@@ -11533,7 +11469,7 @@ function clearMatchViews(){
   for(const st of structureViews)for(const list of[st.opaque,st.decal,st.add,st.mergedFrom||[]])
     for(const n of list)if(n.geo&&!n.geo.shared&&!seen.has(n.geo)){seen.add(n.geo);
       gl.deleteBuffer(n.geo.p.b);gl.deleteBuffer(n.geo.n.b);gl.deleteBuffer(n.geo.u.b)}
-  structureViews=[];bridgeFlags.forEach(b=>b.mat.color=hex2rgb('#9ca3af'));
+  structureViews=[];
   if(S){S.booms=[];S.craters=[]} /* robbanások és kráterek sem maradnak az új meccsre */
   if(deployZone)deployZone.vis=false; /* újraindításkor nem maradhat kint a lerakási zóna kiválasztás nélkül */
   document.querySelectorAll('.unit-tag,.floater').forEach(e=>e.remove());
@@ -11568,7 +11504,7 @@ function newMatch(m,roster,localIdx){
     for(const gun of structures[0].cornerGuns)gun.range=86;
   }
   S={running:false,paused:false,over:false,time:0,players,units:[],projectiles:[],puffs:[],floaters:[],ricochets:[],wrecks:[],booms:[],craters:[],
-    structures,bridges:LANES.map(()=>({owner:-1})),kills:[0,0],
+    structures,kills:[0,0],
     stats:{destroyed:[{},{}],dmg:[0,0],towerDmg:[0,0],blocked:[0,0],ammoKills:[0,0],fires:[0,0],deployed:[0,0]},
     survival:m==="survival"?{wave:0,phase:'prep',prepT:14,queue:[],spawnT:0,total:0,spawned:0,
       killed:0,rewardTotal:0,lastReward:0,upgradesChosen:[],bossWave:false}:null};
@@ -14275,11 +14211,12 @@ function keepOutOfRiver(u,prevX){
    hátramenetet ugyanahhoz az álláshelyhez; a hátulját elérve
    oldalra tér ki. */
 
-/* ===== Pályaesemények: köd, eső, éjszaka, sár (Béta 1.21) =====
-   Meccs közben időnként egy esemény érkezik 45-75 másodpercre,
-   fokozatos ki- és beúszással, toast és HUD jelzéssel. Hatásuk
-   enyhe és érthető: ködben és éjszaka rövidebb a lőtáv, esőben
-   és sárban lassabb a mozgás. A híd bónusz szabálya változatlan. */
+/* ===== Pályaesemények: köd, eső, éjszaka, sár =====
+   Meccs közben időnként egy esemény érkezik, minden esemény
+   pontosan 5 percig tart, fokozatos ki- és beúszással. A hatás
+   felirata csak induláskor, 5 másodpercig látszik, visszaszámlálás
+   nincs. Hatásuk enyhe és érthető: ködben és éjszaka rövidebb a
+   lőtáv, esőben és sárban lassabb a mozgás. */
 const WEATHER_DEFS={
   fog:{name:'Köd',effect:'lőtáv -10%',fogNear:85,fogFar:265,dim:.94,fogCol:'#cfd9dd',clearCol:'#c3ced2',range:.90,speed:1},
   rain:{name:'Eső',effect:'sebesség -5%, lőtáv -3%',fogNear:150,fogFar:380,dim:.88,fogCol:'#93a9b8',clearCol:'#8fa5b5',range:.97,speed:.95},
@@ -14296,7 +14233,7 @@ function resetWeather(){
 }
 function startWeather(type,dur){
   if(!WEATHER_DEFS[type])return false;
-  weather.type=type;weather.t=0;weather.dur=dur||rand(45,75);weather.lastType=type;
+  weather.type=type;weather.t=0;weather.dur=dur||300;weather.lastType=type; /* minden pályaesemény 5 perc */
   const d=WEATHER_DEFS[type];
   showToast('Pályaesemény: '+d.name+' - '+d.effect);
   return true;
@@ -14355,12 +14292,15 @@ function applyWeatherVisuals(){
     ov.style.opacity=d?String(Math.min(1,k*(weather.type==='rain'?.85:1))):'0';
   }
   if(chip){
-    if(d&&S&&S.running&&!S.over){
+    if(d&&S&&S.running&&!S.over&&weather.t<5){
       chip.hidden=false;
-      const left=Math.max(0,Math.ceil(weather.dur-weather.t));
-      const txt=d.name+' · '+d.effect+' · '+left+' mp';
+      /* Hatásfelirat csak az első 5 mp-ben, visszaszámláló nélkül.
+         Az utolsó másodpercben fade out: fokozatosan halványul,
+         nem hirtelen tűnik el. */
+      chip.style.opacity=String(clamp(5-weather.t,0,1));
+      const txt=d.name+' · '+d.effect;
       if(chip.textContent!==txt)chip.textContent=txt;
-    }else chip.hidden=true;
+    }else{chip.hidden=true;chip.style.opacity='0'}
   }
 }
 /* Multiplayer szinkron (Béta 1.23): a pályaeseményt csak a host
@@ -15605,13 +15545,6 @@ function updateUnit(u,dt){
     u.api.roots[0].rot[2]=u.groundPitch+rock*Math.cos(rel);
     u.api.roots[0].rot[0]=u.groundRoll-rock*Math.sin(rel);
   }
-  if(Math.abs(u.x)<RIVER_HALF){
-    const bl=nearestLane(u.z);
-    if(Math.abs(u.z-LANES[bl])<BRIDGE_HALF+1.6&&S.bridges[bl].owner!==u.team){
-      S.bridges[bl].owner=u.team;
-      bridgeFlags[bl].mat.color=hex2rgb(u.team===0?'#38bdf8':'#f87171');
-    }
-  }
 }
 
 /* Külön forgó és lövő tornyok (Landkreuzer P. 1000 Ratte), minden
@@ -16136,7 +16069,7 @@ function botThink(bot){
     if(c.cost<=bot.mana&&!limitReached(bot,c))affordable.push(i)}); /* arty-limitnél a bot mást választ, nem ragad be; Flakból bármennyit lerakhat */
   if(!affordable.length)return;
   /* Helyzetfüggő bot (Béta 1.21): a pályaállapot, a fenyegetés, a
-     hidak, a mana és az egységösszetétel együtt dönt. Drága
+     átkelők, a mana és az egységösszetétel együtt dönt. Drága
      kártyára (Ratte 50 mana, Maus és társai) a bot gyűjt is:
      a gyűjtés utolsó szakaszában nem költi el a manát olcsó
      kártyákra, kivéve ha ellenség már a Flakturmot veszélyezteti.
@@ -16149,8 +16082,6 @@ function botThink(bot){
   const foeUnits=S.units.filter(u=>u.team!==bot.team&&!u.dead);
   const strength=list=>list.reduce((a,u)=>a+u.hp+u.dmg*2,0);
   const ownStrength=strength(ownUnits),foeStrength=strength(foeUnits);
-  const bridgesHeld=S.bridges.filter(b=>b.owner===bot.team).length;
-  const bridgesLost=S.bridges.filter(b=>b.owner===1-bot.team).length;
   const foeArty=foeUnits.filter(u=>u.card&&u.card.artillery).length;
   const foeHeavy=foeUnits.filter(u=>u.card&&(u.card.category==='heavy'||u.card.category==='superHeavy')).length;
   const foeFast=foeUnits.filter(u=>u.card&&u.card.category==='medium').length;
@@ -16181,7 +16112,6 @@ function botThink(bot){
       if(!ownArty&&c.artillery&&foeUnits.length>=3)score+=160;
       if(ownArty>=2&&c.artillery)score-=260;
       if(ownFlak>=3&&c.kind==='flak')score-=200;
-      if(bridgesLost>bridgesHeld&&c.speed>=2.9)score+=170; /* híd visszafoglalásához gyors egység */
       if(prefer==='defense'){
         score+=dps(c)*3+Math.min(c.range,70)*8+(c.kind==='flak'?180:0)+(c.artillery?-120:0);
         if(threat&&c.pen>threat.card.armor[0])score+=260; /* átüti a fenyegetést szemből is */
@@ -16216,7 +16146,7 @@ function botThink(bot){
   for(const st of S.structures)if(st.team===et&&!st.dead&&st.lane>=0)towerHpLane[st.lane]=st.hp;
   const towerLanes=[0,1,2].filter(i=>towerHpLane[i]<1e9);
   let lane=towerLanes.length?towerLanes.reduce((a,b)=>towerHpLane[a]<=towerHpLane[b]?a:b):1;
-  /* Sávválasztás helyzet alapján: ellenséges híd, gyenge helyi
+  /* Sávválasztás helyzet alapján: gyenge helyi
      védelem és saját túlerő vonzó, erős ellenséges csoport taszít. */
   {
     let bestLane=lane,bestScore=-1e9;
@@ -16224,8 +16154,6 @@ function botThink(bot){
       const ownNear=ownUnits.filter(u=>Math.abs(u.z-LANES[i])<19).length;
       const foeNear=foeUnits.filter(u=>Math.abs(u.z-LANES[i])<19).length;
       let sc=Math.random()*90+ownNear*55-foeNear*70;
-      if(S.bridges[i].owner===1-bot.team)sc+=150; /* híd visszafoglalása mana bónuszért is */
-      if(S.bridges[i].owner===bot.team)sc+=45;
       if(towerHpLane[i]<1e9)sc+=(5200-towerHpLane[i])*.03;
       if(sc>bestScore){bestScore=sc;bestLane=i}
     }
@@ -16621,12 +16549,6 @@ function endMatch(winner,reason){
   }else{
     row('Csapatod kilövései',S.kills[0],true);
     row('Ellenfél kilövései',S.kills[1],true);
-    const bridgesHeld=[0,0];
-    for(const b of S.bridges)if(b.owner>=0)bridgesHeld[b.owner]++;
-    row('Hidak a végén',bridgesHeld[0]+' - '+bridgesHeld[1]
-      +(bridgesHeld[0]>=2?' (hídbónusz nálatok: +30% mana regen)'
-        :bridgesHeld[1]>=2?' (hídbónusz az ellenségnél: +30% mana regen)'
-        :' (hídbónusz egyik félnél sem)'),true);
   }
   if(st){
     row('Sebzés egységekre',Math.round(st.dmg[0]));
@@ -16673,16 +16595,13 @@ function update(dt){
     else endMatch(h0>h1?0:1,'Lejárt az idő, a több Flakturm HP-val álló csapat nyer.');
     return;
   }
-  const bonus=[1,1];
-  const held=[0,0];for(const b of S.bridges)if(b.owner>=0)held[b.owner]++;
-  if(held[0]>=2)bonus[0]=1.3;else if(held[1]>=2)bonus[1]=1.3; /* három hídból legalább kettő */
   const regenMult=S.time>=MANA_DOUBLE_AT?2:1; /* 30 perc után 2x mana regen mindenkinek, botoknak is */
   if(mode!=='survival'&&regenMult===2&&S.time-dt<MANA_DOUBLE_AT)
     showToast('2x mana regen! Mostantól dupla ütemben töltődik a mana: 0,72/s, botoknak is.');
   for(const p of S.players){
     if(mode==='survival'&&!p.isHuman)continue; /* hullámoldal: nincs bot, nincs mana */
-    let rate=mode==='survival'?survivalManaRate() /* túlélőben nincs hídbónusz mana */
-      :MANA_RATE*regenMult*bonus[p.team];
+    let rate=mode==='survival'?survivalManaRate()
+      :MANA_RATE*regenMult;
     if(!p.isHuman)rate*=DIFFS[difficulty].mana;
     if(mode==='2v2')rate*=.92;
     p.mana=Math.min(MANA_MAX,p.mana+rate*dt);
@@ -17166,13 +17085,11 @@ function placeTag(ent,p,tagScale,hpPct,reloadPct,rTxt,rColor,hpTxt,rectW){
     return;
   }
   if(st.disp!=='block'){ent.tag.style.display='block';st.disp='block'}
-  /* A címke az egység felett marad, de keskeny csatatéren (fekvő
-     telefon oldalsó panellel) a szélén álló Flakturm címkéje nem
-     vágódhat le: csak annyit csúszik befelé, amennyi a teljes
-     láthatósághoz kell. */
-  let tx=p[0];
-  if(rectW>140)tx=clamp(tx,54*tagScale,rectW-54*tagScale);
-  tx=Math.round(tx*2)/2;
+  /* A címke világkoordinátához kötve, pontosan az egység felett
+     marad. Nincs képernyőszélre szorítás: kamera mozgatásakor a
+     tankkal együtt megy ki a képből. */
+  const tx0=p[0];
+  const tx=Math.round(tx0*2)/2;
   const ty=Math.round(p[1]*2)/2;
   if(st.x!==tx||st.y!==ty||st.sc!==tagScale){
     st.x=tx;st.y=ty;st.sc=tagScale;
@@ -17189,9 +17106,9 @@ function placeTag(ent,p,tagScale,hpPct,reloadPct,rTxt,rColor,hpTxt,rectW){
 function updateTags(VP){
   if(!S)return;
   const tagScale=clamp(.72+camZoom*.22,.85,1.35),rect=cv.getBoundingClientRect();
-  /* A címke a fej fölött marad, csak a csatatér szélén csúszik
-     annyit befelé, hogy ne vágódjon le (Béta 1.23). Ha az egység
-     a képernyőn kívülre esik, a címkéje elrejtődik. A vászon
+  /* A címke a fej fölött marad világkoordinátához kötve, képernyő-
+     szélre szorítás nélkül (Béta 1.57). Ha az egység horgonypontja
+     a képernyőn kívülre esik, a címkéje vele együtt eltűnik. A vászon
      méretét képkockánként egyszer kérdezzük le, nem címkénként. */
   const onScreen=p=>!!p&&p[0]>=0&&p[0]<=rect.width&&p[1]>=0&&p[1]<=rect.height;
   for(const u of S.units){
@@ -17859,76 +17776,7 @@ function setHintDefault(){
       :'Válassz egy kártyát, majd koppints a lerakási zónádra.')
     :'Indíts meccset az 1 vs 1, 2 vs 2, Túlélő vagy Multiplayer gombbal.';
 }
-let hudTimer=0,handTimer=0,bridgeBonusState=0,bridgeStatusSig='';
-/* Hídbónusz-jelzés (Béta 1.22): a mana mellett folyamatosan
-   látszik a hidak állása, az aktív +30 százalék mana regen és
-   az is, ha a bónusz az ellenségnél van. Állapotváltáskor toast
-   is érkezik. Multiplayer vendégnél a snapshot hídadataiból
-   frissül, túlélő módban pedig rejtve marad, mert ott nincs
-   hídbónusz. A kiírt regen a helyi játékos tényleges üteme,
-   2 vs 2-ben a 0,92-es szorzóval együtt. */
-function updateBridgeStatus(){
-  const el=$('bridgeStatus');
-  if(!el||!S)return;
-  if(mode==='survival'){
-    el.hidden=true;bridgeBonusState=0;bridgeStatusSig='survival';return;
-  }
-  el.hidden=false;
-  const mineTeam=human().team,enemyTeam=1-mineTeam;
-  let mine=0,enemy=0;
-  for(const b of S.bridges){
-    if(b.owner===mineTeam)mine++;
-    else if(b.owner===enemyTeam)enemy++;
-  }
-  const state=mine>=2?1:enemy>=2?-1:0;
-  const regen2x=S.time>=MANA_DOUBLE_AT;
-  const rate=MANA_RATE*(regen2x?2:1)*(state===1?1.3:1)*(mode==='2v2'?.92:1);
-  const rateText=rate.toFixed(2).replace('.',',')+'/s';
-  let full,short;
-  if(state===1){
-    full=(regen2x?'2x mana regen + hídbónusz: ':'Hídbónusz aktív: ')
-      +'+30% mana regen ('+rateText+') · Hidak '+mine+'-'+enemy;
-    short=(regen2x?'2x + hídbónusz +30%':'Hídbónusz +30%')+' · '+mine+'-'+enemy;
-  }else if(state===-1){
-    full=(regen2x?'2x mana regen · ellenséges hídbónusz: ':'Ellenséges hídbónusz: ')
-      +'nekik +30% mana regen · Hidak '+mine+'-'+enemy+' · nektek '+rateText;
-    short=(regen2x?'2x · ellenség +30%':'Ellenség +30%')+' · '+mine+'-'+enemy;
-  }else{
-    full=(regen2x?'2x mana regen ('+rateText+') · ':'')
-      +'Hidak '+mine+'-'+enemy+' · legalább 2 hídtól +30% mana regen'
-      +(regen2x?'':' (most '+rateText+')');
-    short=(regen2x?'2x · Hidak ':'Hidak ')+mine+'-'+enemy+' · 2-től +30%';
-  }
-  const sig=S.bridges.map(b=>b.owner).join(',')+'|'+regen2x+'|'+full;
-  if(sig!==bridgeStatusSig){
-    bridgeStatusSig=sig;
-    el.className='bridge-status'+(state===1?' is-mine':state===-1?' is-enemy':'')
-      +(regen2x?' is-double':'');
-    el.innerHTML='<span class="bridge-pips" aria-hidden="true">'
-      +S.bridges.map(b=>'<i class="'+(b.owner===mineTeam?'mine':b.owner===enemyTeam?'enemy':'')+'"></i>').join('')
-      +'</span><span class="bridge-full">'+full+'</span>'
-      +'<span class="bridge-short">'+short+'</span>';
-    el.setAttribute('aria-label',full+'. Legalább két híd birtoklása +30% mana regenerációt ad.');
-  }
-  if(state!==bridgeBonusState){
-    const prev=bridgeBonusState;
-    bridgeBonusState=state;
-    if(S.running&&!S.over){
-      if(state===1&&prev===-1)
-        showToast('Hídbónusz átkerült hozzátok! Legalább 2 híd a tiétek: nektek +30% mana regen, az ellenségnek megszűnt.');
-      else if(state===1)
-        showToast('Hídbónusz aktív! Legalább 2 híd a tiétek: +30% mana regen.');
-      else if(state===-1&&prev===1)
-        showToast('Hídbónusz átkerült az ellenséghez! Legalább 2 híd az övék: nekik +30% mana regen, nektek megszűnt.');
-      else if(state===-1)
-        showToast('Ellenséges hídbónusz! Legalább 2 híd az övék: nekik +30% mana regen.');
-      else if(prev===1)
-        showToast('Hídbónusz elveszett: már nincs legalább 2 hidatok, megszűnt a +30% mana regen.');
-      else if(prev===-1)
-        showToast('Ellenséges hídbónusz megszűnt: már nincs legalább 2 hídjuk.');
-    }
-  }
-}
+let hudTimer=0,handTimer=0;
 function updateHud(force){
   const now=performance.now();
   if(!force&&now-hudTimer<120)return;
@@ -17971,9 +17819,6 @@ function updateHud(force){
     $('playerBaseHpText').textContent=Math.ceil(towerHp(0));
     $('enemyBaseHpText').textContent=Math.ceil(towerHp(1));
   }
-  /* A hidak állása, a hídbónusz és a 30. perc utáni 2x mana
-     regen egy közös jelzésben látszik a mana sáv mellett. */
-  updateBridgeStatus();
   /* Felső HUD a visszaszámlálás alatt: mód (1 vs 1 / 2 vs 2), pálya
      neve és nehézség meccs közben végig látszik, mobilon is. */
   const mi=$('matchInfo');
@@ -17999,16 +17844,11 @@ function renderStats(){
   const grid=$('statsGrid');
   if(!grid||!S.stats||$('statsPanel').hidden)return;
   const st=S.stats,row=(label,a,b)=>'<span>'+label+'</span><b class="mi">'+a+'</b><b class="them">'+b+'</b>';
-  const bridgesHeld=[0,0];
-  for(const b of S.bridges)if(b.owner>=0)bridgesHeld[b.owner]++;
   let h='<span class="h"></span><span class="h mi">Mi</span><span class="h them">'+(mode==='survival'?'Hullám':'Ők')+'</span>'
     +row('Kilövés',S.kills[0],S.kills[1])
     +row('Sebzés egységekre',Math.round(st.dmg[0]),Math.round(st.dmg[1]))
     +row('Toronysebzés',Math.round(st.towerDmg[0]),Math.round(st.towerDmg[1]))
     +row('Lerakott egység',st.deployed[0],st.deployed[1])
-    +(mode==='survival'?''
-      :row('Hidak',bridgesHeld[0]+' / 3',bridgesHeld[1]+' / 3')
-      +row('Hídbónusz mana regen',bridgesHeld[0]>=2?'+30%':'-',bridgesHeld[1]>=2?'+30%':'-'))
     +row('Védelmi löveg lent',S.units.filter(u=>u.team===0&&!u.dead&&u.card.kind==='flak').length,S.units.filter(u=>u.team===1&&!u.dead&&u.card.kind==='flak').length)
     +row('Önjáró löveg lent',S.units.filter(u=>u.team===0&&!u.dead&&u.card.artillery).length,S.units.filter(u=>u.team===1&&!u.dead&&u.card.artillery).length)
     +row('Lőszerrobbanás',st.ammoKills[0],st.ammoKills[1])
@@ -18291,8 +18131,8 @@ function renderUnitCard(VP,rect){
     rangeRing.style.transform='translate3d('+Math.round(cxr)+'px,'+Math.round(cyr)+'px,0) translate(-50%,-50%)';
     rangeLabel.hidden=false;
     rangeLabel.textContent=wholeMap?'Lőtáv: egész pálya':'Lőtáv '+fmtRange(fullRange)+' m';
-    const lx=clamp(cxr+wr/2,54,Math.max(54,rect.width-54)),
-          ly=clamp(cyr,16,Math.max(16,rect.height-16));
+    const lx=cxr+wr/2,ly=cyr;
+    rangeLabel.hidden=!(lx>=0&&lx<=rect.width&&ly>=0&&ly<=rect.height);
     rangeLabel.style.transform='translate3d('+Math.round(lx)+'px,'+Math.round(ly)+'px,0) translate(-50%,-50%)';
   }else{rangeRing.hidden=true;rangeLabel.hidden=true}
 }
@@ -18762,7 +18602,7 @@ $('btnRestart').addEventListener('click',e=>{
 /* ===== Oktató mód (Béta 1.21) =====
    Rövid, lépésenkénti bemutató élő pályán, szüneteltetett
    meccsel: kártyalerakás szellemképpel, mana, hidak és
-   foglalásuk, Flakturm. Kihagyható, a menüből újraindítható,
+   hidak, Flakturm. Kihagyható, a menüből újraindítható,
    a végén módválasztóba vagy indítható meccshez tér vissza. */
 let tutorialActive=false,tutorialStep=0;
 const TUTORIAL_STEPS=[
@@ -18771,9 +18611,9 @@ const TUTORIAL_STEPS=[
   {title:'Kártya lerakása',pan:[-55,0],zoom:1.7,selectCard:true,
    text:'Válassz egy kártyát lent, majd koppints a saját lerakási zónádra. Lerakás előtt zöld szellemkép, talpnyom és hatótávkör mutatja a leendő egységet; érvénytelen helyen piros a jelzés. Ugyanarra a kártyára újra koppintva visszaléphetsz.'},
   {title:'Mana',pan:[-55,0],zoom:1.4,highlightMana:true,
-   text:'A mana lassan töltődik, legfeljebb 50-ig. A drága kártyákra érdemes gyűjteni, a Ratte például 50 manába kerül. A mana melletti Hidak jelzés mutatja, hány hidat tartotok: legalább két hídtól +30% mana regeneráció jár. A meccs 30. percétől a mana regeneráció megduplázódik.'},
-  {title:'Hidak és foglalás',pan:[0,0],zoom:1.5,
-   text:'A folyón csak a három hídon lehet átkelni. Amelyik csapat tankja átkel egy hídon, azé lesz a híd, amíg az ellenség vissza nem foglalja. Legalább két híd birtoklása +30% mana regenerációt ad, egy híd önmagában nem ad bónuszt. A mana sáv melletti Hidak jelzés mutatja az állást és azt is, kinél aktív a bónusz.'},
+   text:'A mana lassan töltődik, legfeljebb 50-ig. A drága kártyákra érdemes gyűjteni, a Ratte például 50 manába kerül. A meccs 30. percétől a mana regeneráció megduplázódik.'},
+  {title:'Hidak',pan:[0,0],zoom:1.5,
+   text:'A folyón csak a három hídon lehet átkelni. A tankok maguktól a megfelelő híd felé haladnak, forgalmi sávokban kelnek át, és a túlparton folytatják az utat az ellenséges Flakturm felé.'},
   {title:'A Flakturm',pan:[-88,0],zoom:1.8,
    text:'A Flakturm iker fő lövege és négy sarok 88 mm-es lövege csak szabad rálátással lő. Erős védelem, de tankokkal és Flak ágyúkkal lerombolható, ezért a hidakat is védened kell, nem csak támadni.'},
   {title:'Indulhat a meccs',pan:[0,0],zoom:1.18,
@@ -20739,7 +20579,7 @@ function mpBuildSnapshot(forSlot){
   const me=S.players[forSlot];
   const snap={
     t:'snap',time:mpR2(S.time),paused:!!S.paused,over:!!S.over,
-    kills:S.kills.slice(),bridges:S.bridges.map(b=>b.owner),
+    kills:S.kills.slice(),
     weather:weatherSnapshot(), /* pályaesemény: típus, hátralévő idő, erősség */
     mana:S.players.map(p=>mpR2(p.mana)),
     me:me?{hand:me.hand.slice(),deckNext:me.deck[0]}:null,
@@ -20928,15 +20768,6 @@ function mpApplySnapshot(snap){
     showToast('2x mana regen! Mostantól dupla ütemben töltődik a mana.');
   }
   S.kills=MP.mirror?[snap.kills[1],snap.kills[0]]:snap.kills.slice();
-  snap.bridges.forEach((owner,i)=>{
-    const localBridge=MP.mirror?2-i:i;
-    const localOwner=owner<0?-1:(MP.mirror?1-owner:owner);
-    S.bridges[localBridge].owner=localOwner;
-    if(bridgeFlags[localBridge]){
-      bridgeFlags[localBridge].mat.color=hex2rgb(localOwner<0?'#9ca3af'
-        :localOwner===0?'#38bdf8':'#f87171');
-    }
-  });
   MP.localOrder.forEach((canon,li)=>{
     if(S.players[li]&&snap.mana[canon]!==undefined)S.players[li].mana=snap.mana[canon];
   });
