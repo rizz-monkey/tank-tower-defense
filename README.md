@@ -1,11 +1,13 @@
-# Tank Tower Defense
+# Flakturm Tank Defense
 
-**[Play online](https://robot2006.github.io/tank-tower-defense/)**
+**[Játék online](https://robot2006.github.io/tank-tower-defense/)**
 
-Tower defense card battler with 31 tank, flak, anti-tank gun and self-propelled gun units: Pz.Kpfw. VIII Maus, 128 mm Flakzwilling 40, 128 mm Flak 40, 88 mm Flak 41, KV-2, Tiger I, Tiger II, Object 279 (e), Jagdpanzer E 100, IS-7, ISU-152, Jagdtiger, T95, Conqueror Gun Carriage, T92 HMC, Bat.-Chatillon 155 58, Type 5 Heavy, FV230 Canopener, WT auf E 100, Object 268 Version 4, AMX 50 Foch B, T-34, T26E4 Super Pershing, FV4005 Stage II, AMX 50 Foch 155, M4A3E8 Sherman, Matilda, KV-4, 88 mm Pak 43, 128 mm Pak 44 and Landkreuzer P. 1000 Ratte.
+Magyar nyelvű toronyvédelmi kártyajáték 31 tank, légvédelmi löveg, páncéltörő ágyú és önjáró löveg egységgel: Pz.Kpfw. VIII Maus, 128 mm-es Flakzwilling 40, 128 mm-es Flak 40, 88 mm-es Flak 41, KV-2, Tiger I, Tiger II, Object 279 (e), Jagdpanzer E 100, IS-7, ISU-152, Jagdtiger, T95, Conqueror Gun Carriage, T92 HMC, Bat.-Châtillon 155 58, Type 5 Heavy, FV230 Canopener, WT auf E 100, Object 268 Version 4, AMX 50 Foch B, T-34, T26E4 Super Pershing, FV4005 Stage II, AMX 50 Foch 155, M4A3E8 Sherman, Matilda, KV-4, 88 mm-es Pak 43, 128 mm-es Pak 44 és Landkreuzer P. 1000 Ratte.
 
-Each player defends one huge concrete Flakturm. Armor and penetration mechanics: hit location and angle decide penetration, ricochet or non-penetration, with fire and ammo rack module damage. Average damage with plus/minus 25% spread, fixed HP and damage values, no level scaling.
+Minden játékos egy hatalmas beton Flakturmot véd. Páncél és átütés: a találat helye és szöge dönti el az átütést, a lepattanást vagy a nem átütő találatot, tűz és lőszerrekesz-robbanás is lehetséges. Átlagsebzés plusz-mínusz 25 százalék szórással, rögzített HP és sebzésértékekkel, szintlépéses erősödés nélkül.
 
-Modes: 1 vs 1 against a bot, 2 vs 2 with a bot teammate against two bots, online multiplayer (1 vs 1 and 2 vs 2 in any player/bot mix, short lobby code, host-authoritative WebRTC; joining needs internet for the free public signaling relays, with manual invite-code fallback), and Survival: defend your Flakturm through 15 escalating waves across the three bridges, earn mana for kills and cleared waves, and choose visible Flakturm upgrades between waves (armor plates, larger corner and main guns, range, mana regen, repairs), with boss waves led by a Maus, a Type 5 Heavy and finally a Ratte with escort. Four maps: field, snow, desert and volcanic. Settings for unit names, HP bars and reload bars with countdown.
+Módok: 1 az 1 ellen bot ellen, 2 a 2 ellen bot csapattárssal két bot ellen, online többjátékos mód (1 az 1 ellen és 2 a 2 ellen minden játékos és bot felállásban, rövid lobbi kóddal, gazda által vezérelt WebRTC kapcsolattal; csatlakozáshoz internet kell az ingyenes nyilvános jelzésközvetítőkhöz, kézi meghívókódos tartalékkal), valamint Túlélés: védd meg a Flakturmodat 15 egyre nehezebb hullámon át a három hídnál, szerezz manát kilövésekért és teljesített hullámokért, hullámok között válassz látható Flakturm fejlesztéseket (páncéllemezek, nagyobb sarok- és fő lövegek, hatótáv, mana visszatöltés, javítás), boss hullámokkal Maus, Type 5 Heavy és végül kísérettel érkező Ratte vezetésével. Négy pálya: mező, hó, sivatag és vulkáni. Beállítások egységnevekhez, HP sávokhoz és visszaszámlálós újratöltési sávokhoz.
 
-Single self-contained HTML file, no external dependencies. All offline modes work without internet; only multiplayer joining needs a connection. Open `index.html` in any browser to play.
+Egyetlen önálló HTML fájl, külső függőségek nélkül. Minden offline mód internet nélkül működik; csak a többjátékos csatlakozáshoz kell kapcsolat. Nyisd meg az `index.html` fájlt bármelyik böngészőben, és játszhatsz.
+
+A játékban szereplő modellek külön is megtalálhatók a [3D-Models](https://github.com/robot2006/3D-Models) repóban.
