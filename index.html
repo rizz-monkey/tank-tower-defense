@@ -841,7 +841,7 @@
            Minden patch +0,01 (0.51, 0.52, ...), kivéve ha új tank
            kerül be, akkor +0,1 (például 0.5 után 0.6, a százados
            rész nullázódik). Minden módosításnál itt kell emelni. -->
-      <div class="version-tag" id="versionTag">Béta: 1.34</div>
+      <div class="version-tag" id="versionTag">Béta: 1.35</div>
       <p id="cardCountIntro">A saját 3D modelleid kártyaként kerülnek a csatatérre. Minden játékosnak egy hatalmas beton Flakturmja van. Törd át a három széles acélhíd valamelyikén, és rombold le az ellenség tornyát.</p>
       <p class="bridge-bonus-note"><b>Hídbónusz:</b> ha a három hídból legalább kettőt a csapatod tart, <b>+30% mana regenerációt</b> kaptok. Ugyanez az ellenségre is vonatkozik. Túlélő módban nincs hídbónusz.</p>
       <div class="row">
@@ -8731,7 +8731,7 @@ return {roots:[tank],tur,elev,bars:[bar],flashes:[flash],rolls,track:{advance:d=
 }
 
 
-/* ===== KV-4 v3: Robi által jóváhagyott modell, a kompakt adapterrel
+/* ===== KV-4 v4: Robi által jóváhagyott modell, a kompakt adapterrel
    a játék modellregiszteréhez igazítva. A geometria és az üreges
    csőfurat az eredeti fájlból való: hosszú test, nagy torony kisegítő
    toronnyal, oldalanként 7 futógörgő, 4 visszafutó görgő, elöl
@@ -8743,7 +8743,7 @@ return {roots:[tank],tur,elev,bars:[bar],flashes:[flash],rolls,track:{advance:d=
 function build_kv4(){
 const paint=Mat('#4f5b3c',.15,.62);
 const kit=compactKit(paint,()=>{},'#3b3833');
-const {M,hexa,box,lathe,cyl,P,K,ST,nodeAt}=kit;
+const {M,hexa,box,lathe,cyl,triGeo,P,K,ST,nodeAt}=kit;
 const PI=Math.PI,LZ=1.14;
 const tank=node(null),hull=node(tank);
 hull.scale=[LZ,1,1.08]; /* az eredeti modell testnyújtása: hossz x1,14, szélesség x1,08 */
@@ -8794,6 +8794,12 @@ function prism(par,y0,y1,k0,k1,T=PL){const n=node(par);for(let i=1;i<4;i++){cons
 const tur=nodeAt(tank,[0,1.95,1]);
 M(tur,cyl(1.1,.14,32),[0,.02,0],[PI/2,0,0]);
 prism(tur,0,.24,.93,1);prism(tur,.24,1.26,1,.97);prism(tur,1.26,1.33,1,1);
+/* vörös csillag fehér szegéllyel a torony mindkét oldalán,
+   a hátsó oldalfelületre simulva (KV-4 v4) */
+const starTris=r=>{const pt=i=>{const t=i*Math.PI/5,q=i%2?r*.42:r;return[0,Math.cos(t)*q,Math.sin(t)*q]},tris=[];
+for(let i=0;i<10;i++)tris.push([[0,0,0],pt(i),pt(i+1)]);return tris};
+for(const sd of[-1,1]){M(tur,triGeo(starTris(.43)),[sd*1.365,.78,-1.45],[0,sd*.349,0],[.91,.89,.85]);
+M(tur,triGeo(starTris(.39)),[sd*1.373,.78,-1.453],[0,sd*.349,0],[.64,.16,.12])}
 const bell=lathe([[0,0],[.13,0],[.13,.17],[.08,.27],[0,.3]],12),
 bell75=lathe([[0,0],[.0975,0],[.0975,.1275],[.06,.2025],[0,.225]],12),
 ring=lathe([[.08,-.03],[.14,-.03],[.14,.03],[.08,.03],[.08,-.03]],12);
@@ -8960,7 +8966,7 @@ const CARD_DEFS=[
  {id:"foch155",paint:"french",category:"tankDestroyer",nation:"french",ammoRack:1.05,casemate:true,gunTraverse:10,magazine:3,intraReload:5,clipReload:50,name:"AMX 50 Foch 155",full:"AMX 50 Foch 155 - 155 mm AC SA58, táras",kind:"tank",cost:16,hp:1850,dmg:750,pen:293,goldPen:395,shell:"AP",caliber:155,disp:.36,armor:[180,80,40],turretArmor:[180,80,40],hullSlope:55,lowerFront:[120,55],trackArmor:30,reload:5,range:54.4,speed:3.1,speedKmh:50,gunDep:-6,gunElev:18,radius:2.6,height:2.9,recoil:.7,traverse:.7,
   role:"Táras páncélvadász",trait:"1850 HP, alacsony, hosszú felső felépítmény, tornya nincs, az oldalán francia kokárda embléma, alapfestése francia kék. Felső felépítménye és teste elöl 180 mm erősen döntött páncél, oldalt 80 mm, hátul 40 mm, ezért szemből kemény, oldalról és hátulról viszont sebezhető, az alsó lemeze, a távmérője és a 30 mm-es teteje is gyenge pont. A 155 mm-es AC SA58 táras: 3 lövedék van a tárban, lövedékenként 750 átlagsebzés (plusz-mínusz 25 százalék, vagyis 563-938, HE 1100), átütése 293 mm, gold lőszerrel 395 mm, HE átütése 90 mm, táron belül 5 másodpercenként lő, vagyis 10 másodperc alatt akár 2250 sebzést is kioszt, a kiürült tár újratöltése viszont 50 másodperc, addig nem tud lőni és taktikailag visszavonul a bázisig, DPM-e 2250, látótávja 380 m. Ágyúkitérítése -6/+18 fok, a löveg csak plusz-mínusz 10 fokot fordul oldalra, azon túl az egész test fordul a cél felé, Végsebessége 50 km/h. Ára 16 mana: burstje nagyobb a Foch B-énál, de DPM-e alacsonyabb és tárújratöltése hosszabb."},
  {id:"kv4",paint:"soviet",category:"heavy",nation:"soviet",ammoRack:1.0,hePen:62,heDmg:420,thumbScale:1.25,name:"KV-4",full:"KV-4 - 107 mm ZiS-24",kind:"tank",cost:14,hp:1860,dmg:320,pen:227,goldPen:289,shell:"AP",caliber:107,disp:.33,armor:[180,150,90],turretArmor:[220,150,140],hullSlope:30,lowerFront:[180,30],trackArmor:40,reload:8.25,range:48,speed:2.45,speedKmh:32,gunDep:-5,gunElev:20,radius:2.7,height:4.1,recoil:.55,traverse:.6,
-  role:"Nehéztank",trait:"1860 HP, szovjet nehéztank hosszú testtel, nagy toronnyal és kisegítő toronnyal. Teste elöl 180 mm, oldalt 150 mm, hátul 90 mm; tornya elöl 220 mm, oldalt 150 mm, hátul 140 mm, ezért körpáncélja erős. A 107 mm-es ZiS-24 átlagsebzése 320 (plusz-mínusz 25 százalék, vagyis 240-400, HE 420), penetrációja 227/289/62 mm (AP/gold/HE), újratöltése 8,25 másodperc, DPM-e 2329, szórása 0,33, látótávja 350 m, ágyúkitérítése -5/+20 fok, végsebessége 32 km/h, ezért lassú. Ára 14 mana: a Tiger II és az IS-7 is 14 mana; a KV-4 körpáncélja és DPM-e erős, de lassú és alfája kisebb az IS-7-énél."},
+  role:"Nehéztank",trait:"1860 HP, szovjet nehéztank hosszú testtel, nagy toronnyal és kisegítő toronnyal, tornya oldalán vörös csillaggal. Teste elöl 180 mm, oldalt 150 mm, hátul 90 mm; tornya elöl 220 mm, oldalt 150 mm, hátul 140 mm, ezért körpáncélja erős. A 107 mm-es ZiS-24 átlagsebzése 320 (plusz-mínusz 25 százalék, vagyis 240-400, HE 420), penetrációja 227/289/62 mm (AP/gold/HE), újratöltése 8,25 másodperc, DPM-e 2329, szórása 0,33, látótávja 350 m, ágyúkitérítése -5/+20 fok, végsebessége 32 km/h, ezért lassú. Ára 14 mana: a Tiger II és az IS-7 is 14 mana; a KV-4 körpáncélja és DPM-e erős, de lassú és alfája kisebb az IS-7-énél."},
 ];
 /* Gyűjtemény-besorolás: az új kártya category és nation mezője alapján
    automatikusan bekerül az infóba. Ha ezek hiányoznak, a kind, role és
