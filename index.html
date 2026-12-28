@@ -806,7 +806,7 @@
            Minden patch +0,01 (0.51, 0.52, ...), kivéve ha új tank
            kerül be, akkor +0,1 (például 0.5 után 0.6, a százados
            rész nullázódik). Minden módosításnál itt kell emelni. -->
-      <div class="version-tag" id="versionTag">Béta: 1.57</div>
+      <div class="version-tag" id="versionTag">Béta: 1.58</div>
       <p id="cardCountIntro">A saját 3D modelleid kártyaként kerülnek a csatatérre. Minden játékosnak egy hatalmas beton Flakturmja van. Törd át a három széles acélhíd valamelyikén, és rombold le az ellenség tornyát.</p>
       <div class="row">
         <button class="btn primary big-btn" id="start1v1" type="button">1 vs 1 bot ellen</button>
@@ -8935,7 +8935,7 @@ function registerModel(id,builder){MODEL_BUILDERS[id]=builder}
    csak a standalone HTML fájlban vannak jelen. ===== */
 function build_pak43(){
 const paint=Mat('#53595b'),dark=Mat('#2b2c29',.6,.5),steel=Mat('#8d9092',.85,.3),brass=Mat('#b08a42',.8,.35),
-leather=Mat('#4a2f1f',0,.8),white=Mat('#e8e4d6',0,.7),bore=Mat('#050505',0,1,null,{unlit:1});
+leather=Mat('#4a2f1f',0,.8),white=Mat('#e8e4d6',0,.7),bore=Mat('#34383a',.78,.38,wear,{twoSide:1}),rifling=Mat('#5a6062',.82,.30,wear,{twoSide:1});
 const base=node(null), trav=node(null);
 const TY=0.98, EX=-0.18;
 function plateYZ(p,pts,thick,m,x=0){
@@ -9061,7 +9061,7 @@ for(const s of[-1,1]){
 
 // Hosszú 88 mm L/71 cső, üreges furattal
 const bar=node(elev);
-const prof=[[0,-.58],[.175,-.58],[.175,-.18],[.158,-.10],[.150,1.05],[.132,1.12],[.124,2.45],[.136,2.48],[.136,2.58],[.108,2.62],[.092,4.05],[.098,4.08],[.098,4.15],[.086,4.18],[.076,5.18],[.082,5.22],[.082,5.34],[.070,5.38],[.052,5.38]];
+const prof=[[.175,-.58],[.175,-.18],[.158,-.10],[.150,1.05],[.132,1.12],[.124,2.45],[.136,2.48],[.136,2.58],[.108,2.62],[.092,4.05],[.098,4.08],[.098,4.15],[.086,4.18],[.076,5.18],[.082,5.22],[.082,5.34],[.070,5.38],[.052,5.38]];
 add(bar,latheGeo(prof,42),paint).rot[2]=-Math.PI/2;
 // Kétkamrás csőszájfék: gyűrűk és felső/alsó hidak, oldalt valódi nyílások
 function brakeRing(x){
@@ -9073,16 +9073,56 @@ for(const s of[-1,1]){
   box(bar,.58,.045,.075,paint,5.72,s*.089,0);
   box(bar,.58,.075,.035,paint,5.72,0,s*.098);
 }
-// Sötét belső cső és perem, zárt sapka nélkül
-const boreTube=add(bar,cylGeo(.052,.052,.90,28,true),bore,5.59,0,0);boreTube.rot[2]=-Math.PI/2;boreTube.material={...bore,twoSide:1};
-add(bar,cylGeo(.052,.052,.02,28),bore,5.15,0,0).rot[2]=-Math.PI/2;
+// Valóban üreges furat és kamra egy folytonos belső felület: hátul a
+// 0,088 m sugarú töltőnyílás és kamra, előrefelé kúpos átmenettel a
+// 0,052 m sugarú huzagolt furatba, egészen a nyitott torkolatig. Nincs
+// fekete rúd, tömör sapka vagy festett kör sem elöl, sem hátul.
+const boreWall=add(bar,latheGeo([[.088,-1.00],[.088,-.42],[.052,-.30],[.052,6.02],[.082,6.02]],56),bore);
+boreWall.rot[2]=-Math.PI/2;
 add(bar,torusGeo(.068,.018,32,8),paint,6.04,0,0).rot[1]=Math.PI/2;
-// Félautomata függőleges ékzár, töltőtálca
-box(bar,.42,.42,.42,dark,-.72,0,0);box(bar,.18,.28,.50,steel,-.78,0,.02);
-cyl(bar,.10,.018,brass,-.91,0,0,'x');cyl(bar,.062,.022,dark,-.92,0,0,'x');
-rod(bar,[-.76,.05,.27],[-.58,.27,.32],.022,steel);cyl(bar,.036,.09,leather,-.58,.27,.33,'z');
-box(elev,.82,.025,.22,steel,-1.34,-.16,0);
-for(const s of[-1,1])box(elev,.82,.075,.02,paint,-1.34,-.12,s*.115);
+// Finom huzagolási bordák a furat elülső részén, a belső falba ágyazva.
+for(let i=0;i<20;i++)for(let j=0;j<6;j++){
+  const a=i/20*6.283185+j*.055,x=5.56+j*.078;
+  const rib=box(bar,.088,.005,.010,rifling,x,Math.cos(a)*.0495,Math.sin(a)*.0495);
+  rib.rot[0]=-a;
+}
+// Félautomata csúszó ékzár nyitott töltőnyílással, a Pak 44 kész
+// megoldása szerint. A závárzatház nem tömör kocka: felső és alsó
+// gerenda, oldalpofák és hátsó keret fogják közre a 0,20 x 0,20 m-es
+// nyílást, mögötte a kamra ürege folytonosan megy át a huzagolt
+// furatba. Az ék oldalra csúszik: nyugalomban nyitva áll, töltésre
+// kész állapotban, lövés előtt bezár, lövés után kinyit, és a hüvely
+// a nyíláson át vetődik ki.
+const breech=node(bar);
+// Kamrahüvely: üreges cső, belső fala a boreWall kamrarésze.
+const chamberSleeve=add(breech,latheGeo([[.088,-.98],[.175,-.98],[.175,-.50],[.088,-.50],[.088,-.98]],48),dark);
+chamberSleeve.rot[2]=-Math.PI/2;
+// Hátsó peremgyűrű a töltőnyílás körül.
+const breechRim=add(breech,latheGeo([[.088,-1.02],[.170,-1.02],[.180,-.94],[.088,-.94],[.088,-1.02]],48),steel);
+breechRim.rot[2]=-Math.PI/2;
+// Házkeret: felső és alsó gerenda, bal oldalpofa teljes, jobb oldalpofa
+// az ék csúszónyílásával megszakítva.
+box(breech,.52,.13,.46,dark,-.76,.165,0);
+box(breech,.52,.13,.46,dark,-.76,-.165,0);
+box(breech,.52,.20,.13,dark,-.76,0,-.165);
+box(breech,.28,.20,.13,dark,-.64,0,.165);
+box(breech,.04,.20,.13,dark,-1.00,0,.165);
+// Hátsó keretlapok a nyílás körül, közös éllel a gerendákhoz illesztve.
+box(breech,.05,.13,.46,steel,-1.005,.165,0);
+box(breech,.05,.13,.46,steel,-1.005,-.165,0);
+box(breech,.05,.20,.13,steel,-1.005,0,-.165);
+box(breech,.05,.20,.13,steel,-1.005,0,.165);
+// Csúszó ék: zárva a nyílást fedi, nyitva oldalra áll ki a házból.
+const breechWedge=node(breech);
+box(breechWedge,.16,.24,.36,steel,-.88,0,0);
+box(breechWedge,.035,.19,.27,dark,-.978,0,0);
+cyl(breechWedge,.060,.035,brass,-1.005,0,0,'x');
+rod(breechWedge,[-.90,.08,.18],[-.72,.28,.24],.022,steel);
+cyl(breechWedge,.038,.10,leather,-.72,.28,.25,'z');
+breechWedge.pos[2]=.30;
+// Töltőtálca a hátsó keret mögött, szabad nyílással.
+box(elev,.70,.025,.22,steel,-1.45,-.16,0);
+for(const s of[-1,1])box(elev,.70,.075,.02,paint,-1.45,-.12,s*.115);
 const ammoRoot=node(null);
 
 // 88 x 822 mm lőszerek és lőszerláda
