@@ -841,7 +841,7 @@
            Minden patch +0,01 (0.51, 0.52, ...), kivéve ha új tank
            kerül be, akkor +0,1 (például 0.5 után 0.6, a százados
            rész nullázódik). Minden módosításnál itt kell emelni. -->
-      <div class="version-tag" id="versionTag">Béta: 1.55</div>
+      <div class="version-tag" id="versionTag">Béta: 1.56</div>
       <p id="cardCountIntro">A saját 3D modelleid kártyaként kerülnek a csatatérre. Minden játékosnak egy hatalmas beton Flakturmja van. Törd át a három széles acélhíd valamelyikén, és rombold le az ellenség tornyát.</p>
       <p class="bridge-bonus-note"><b>Hídbónusz:</b> ha a három hídból legalább kettőt a csapatod tart, <b>+30% mana regenerációt</b> kaptok. Ugyanez az ellenségre is vonatkozik. Túlélő módban nincs hídbónusz.</p>
       <div class="row">
@@ -9096,7 +9096,7 @@ for(const s of[-1,1]){
 
 // Hosszú 88 mm L/71 cső, üreges furattal
 const bar=node(elev);
-const prof=[[0,-.58],[.175,-.58],[.175,-.18],[.158,-.10],[.150,1.05],[.132,1.12],[.124,2.45],[.136,2.48],[.136,2.58],[.108,2.62],[.092,4.05],[.098,4.08],[.098,4.15],[.086,4.18],[.076,5.18],[.082,5.22],[.082,5.34],[.070,5.38],[0,5.38]];
+const prof=[[0,-.58],[.175,-.58],[.175,-.18],[.158,-.10],[.150,1.05],[.132,1.12],[.124,2.45],[.136,2.48],[.136,2.58],[.108,2.62],[.092,4.05],[.098,4.08],[.098,4.15],[.086,4.18],[.076,5.18],[.082,5.22],[.082,5.34],[.070,5.38],[.052,5.38]];
 add(bar,latheGeo(prof,42),paint).rot[2]=-Math.PI/2;
 // Kétkamrás csőszájfék: gyűrűk és felső/alsó hidak, oldalt valódi nyílások
 function brakeRing(x){
@@ -9109,7 +9109,8 @@ for(const s of[-1,1]){
   box(bar,.58,.075,.035,paint,5.72,0,s*.098);
 }
 // Sötét belső cső és perem, zárt sapka nélkül
-const boreTube=add(bar,cylGeo(.047,.047,.72,28,true),bore,5.70,0,0);boreTube.rot[2]=-Math.PI/2;boreTube.material={...bore,twoSide:1};
+const boreTube=add(bar,cylGeo(.052,.052,.90,28,true),bore,5.59,0,0);boreTube.rot[2]=-Math.PI/2;boreTube.material={...bore,twoSide:1};
+add(bar,cylGeo(.052,.052,.02,28),bore,5.15,0,0).rot[2]=-Math.PI/2;
 add(bar,torusGeo(.068,.018,32,8),paint,6.04,0,0).rot[1]=Math.PI/2;
 // Félautomata függőleges ékzár, töltőtálca
 box(bar,.42,.42,.42,dark,-.72,0,0);box(bar,.18,.28,.50,steel,-.78,0,.02);
